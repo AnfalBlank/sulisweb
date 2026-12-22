@@ -1,13 +1,13 @@
 // Service worker untuk semua modul bahan ajar.
 // - Halaman: ambil dari jaringan dulu agar pembaruan langsung terlihat; kalau offline pakai salinan tersimpan.
 // - File aplikasi: pakai salinan tersimpan (cepat & offline), lalu perbarui diam-diam.
-// - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya, serta font portofolio
-//   (Google Fonts): disimpan saat pertama kali dimuat.
+// - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
+//   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v23";
+var VERSI = "v24";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
-var HOST_CDN = ["cdn.jsdelivr.net", "fonts.gstatic.com"];
+var HOST_CDN = ["cdn.jsdelivr.net"];
 var FILES = [
   "./",
   "index.html",
@@ -18,6 +18,10 @@ var FILES = [
   "assets/ikon/icon-192.png",
   "assets/ikon/icon-512.png",
   "assets/modul.css",
+  "assets/font/host-grotesk-latin.woff2",
+  "assets/font/host-grotesk-latin-ext.woff2",
+  "assets/font/playpen-sans-latin.woff2",
+  "assets/font/playwrite-us-modern.woff2",
   "modul/puluhan-satuan/index.html",
   "modul/puluhan-satuan/belajar.html",
   "modul/puluhan-satuan/style.css",
