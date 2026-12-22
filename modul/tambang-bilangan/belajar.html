@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tambang Bilangan</title>
+  <meta name="description" content="Bahan ajar matematika: penjumlahan dan pengurangan sampai 20 di dunia balok piksel.">
+  <meta name="theme-color" content="#8fd3ff">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Tambang <span>Bilangan</span></h1>
+    <p class="sub">Hitung baloknya, lalu gali bijih yang berisi jawaban benar!</p>
+  </header>
+
+  <main>
+    <section class="panel kendali" aria-label="Pengaturan">
+      <div class="mode" role="radiogroup" aria-label="Jenis soal">
+        <label><input type="radio" name="mode" value="tambah" checked><span>Tambah</span></label>
+        <label><input type="radio" name="mode" value="kurang"><span>Kurang</span></label>
+        <label><input type="radio" name="mode" value="campur"><span>Campur</span></label>
+      </div>
+      <div class="kendali-baris">
+        <span class="skor" id="skor">Level 1 · 💎 0</span>
+        <button type="button" id="saklarSuara" class="tombol" aria-pressed="true">🔊 Suara nyala</button>
+      </div>
+    </section>
+
+    <section class="dunia" aria-label="Soal">
+      <p class="soal" id="soal"></p>
+      <div class="tumpukan" id="tumpukan" aria-hidden="true"></div>
+    </section>
+
+    <section class="pilihan" id="pilihan" aria-label="Pilih balok bijih yang berisi jawaban benar"></section>
+
+    <p class="pesan" id="pesan" role="status" aria-live="polite"></p>
+    <p class="kalimat-hasil" id="kalimatHasil" hidden></p>
+
+    <div class="tombol-baris">
+      <button type="button" id="bantuan" class="tombol">💡 Hitung bersama</button>
+      <button type="button" id="lagi" class="tombol utama" hidden>Gali lagi →</button>
+    </div>
+
+    <section class="hotbar-wadah" aria-label="Permata terkumpul">
+      <p class="hotbar-judul">Permata terkumpul (10 permata = naik level)</p>
+      <div class="hotbar" id="hotbar"></div>
+    </section>
+
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi kalimatnya tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+  </main>
+
+  <div class="lapisan" id="lapisan" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
