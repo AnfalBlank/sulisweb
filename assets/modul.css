@@ -19,6 +19,7 @@
 .modul-urutkan { --sampul: #9be7a8; --sampul-gelap: #4fb867; --sampul-teks: #0d2a30; }
 .modul-bandingkan { --sampul: #ffc9a3; --sampul-gelap: #f08a5d; --sampul-teks: #0d2a30; }
 .modul-tambang { --sampul: #8fd3ff; --sampul-gelap: #3c7a1e; --sampul-teks: #0d2a30; }
+.modul-huruf { --sampul: #ffd98a; --sampul-gelap: #3c7a1e; --sampul-teks: #0d2a30; }
 .modul-ipas { --sampul: #1b1f4b; --sampul-gelap: #0b0e2a; --sampul-teks: #ffffff; }
 
 * { box-sizing: border-box; }

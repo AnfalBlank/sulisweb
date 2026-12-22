@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya, serta font portofolio
 //   (Google Fonts): disimpan saat pertama kali dimuat.
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v22";
+var VERSI = "v23";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net", "fonts.gstatic.com"];
@@ -34,6 +34,10 @@ var FILES = [
   "modul/tambang-bilangan/belajar.html",
   "modul/tambang-bilangan/style.css",
   "modul/tambang-bilangan/app.js",
+  "modul/tambang-huruf/index.html",
+  "modul/tambang-huruf/belajar.html",
+  "modul/tambang-huruf/style.css",
+  "modul/tambang-huruf/app.js",
   "modul/tata-surya/index.html",
   "modul/tata-surya/belajar.html",
   "modul/tata-surya/icons/icon-192.png",
@@ -41,7 +45,7 @@ var FILES = [
   "assets/portofolio/animasi.jpg",
   "assets/portofolio/balok-23.jpg",
   "assets/portofolio/balok-lebar.jpg",
-  "assets/portofolio/permen-47.jpg",
+  "assets/portofolio/tambang-huruf.jpg",
   "assets/portofolio/permen-lebar.jpg",
   "assets/portofolio/tambang-bilangan.jpg",
   "assets/portofolio/rak.jpg",

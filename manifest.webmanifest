@@ -1,7 +1,7 @@
 {
   "name": "Bahan Ajar Interaktif",
   "short_name": "Bahan Ajar",
-  "description": "Kumpulan modul bahan ajar interaktif untuk murid SD: Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, dan Jelajah Tata Surya.",
+  "description": "Kumpulan modul bahan ajar interaktif untuk murid SD: Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, dan Jelajah Tata Surya.",
   "lang": "id",
   "start_url": "bahan-ajar.html",
   "scope": "./",

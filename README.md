@@ -15,11 +15,11 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 | Bagian template | Isi di portofolio |
 |---|---|
 | Sketch to stitch (strip 4 langkah) | "Halo, saya Sulis" + 4 langkah membuat bahan ajar |
-| The crew wall (6 stiker) | Rak karya: Puluhan & Satuan (balok), permen & stik, Bandingkan Bilangan, Jelajah Tata Surya, Tambang Bilangan, Kereta Bilangan — tiap stiker membuka modulnya |
+| The crew wall (6 stiker) | Rak karya: Puluhan & Satuan, Tambang Huruf, Bandingkan Bilangan, Jelajah Tata Surya, Tambang Bilangan, Kereta Bilangan — tiap stiker membuka modulnya |
 | Made heavy (tur zoom 4 titik) | Lihat lebih dekat: kotak Keping, Puluhan, Satuan, Kesimpulan untuk angka 23 |
 | The brighter fund | Belajar di mana saja (tanpa akun, bisa offline) |
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
-| Drop calendar | Daftar isi: 5 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Jelajah Tata Surya & mode pilot) yang langsung membuka modul |
+| Drop calendar | Daftar isi: 6 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot) yang langsung membuka modul |
 | Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |
 | Say hi | Sapa saya: nama, panggilan, bidang, WhatsApp +62 822-9897-6569, Instagram @slsstw |
 
@@ -37,6 +37,7 @@ Gambar `kegiatan-*.jpg` di `assets/portofolio/` adalah foto dokumentasi dari Sul
 | Bandingkan Bilangan (membandingkan 2 bilangan) | Matematika · Kelas 1–2 SD (Fase A) | `modul/bandingkan-bilangan/` |
 | Kereta Bilangan (mengurutkan bilangan) | Matematika · Kelas 1–2 SD (Fase A) | `modul/urutkan-bilangan/` |
 | Tambang Bilangan (penjumlahan & pengurangan sampai 20) | Matematika · Kelas 1–2 SD (Fase A) | `modul/tambang-bilangan/` |
+| Tambang Huruf (membaca permulaan) | Bahasa Indonesia · Kelas 1 SD (Fase A) | `modul/tambang-huruf/` |
 | Jelajah Tata Surya | IPAS · Kelas 5–6 SD (Fase C) | `modul/tata-surya/` |
 
 ## Modul Bandingkan Bilangan
@@ -56,6 +57,17 @@ Penjumlahan dan pengurangan sampai 20 bertema dunia balok piksel. Gaya visualnya
 - Balok rumput untuk dihitung: dua kelompok pada soal tambah; satu kelompok dengan balok bertanda beliung (diambil) pada soal kurang. Disusun 5 per baris.
 - Tiga **balok bijih** berangka. Ketuk untuk menggali: beliung mengayun dan bijih retak. Benar → bijih pecah jadi serpihan, permata terbang ke **hotbar**, kalimat jawaban tampil dan dibacakan (hanya suara bahasa Indonesia). Salah → beliung memantul, bijih jadi abu-abu, coba lagi.
 - 10 permata = naik level. **Hitung bersama** menghitung balok satu per satu dengan nada.
+
+## Modul Tambang Huruf
+
+Membaca permulaan bertema dunia balok piksel yang sama dengan Tambang Bilangan (tekstur dibuat sendiri, tanpa nama, logo, atau aset resmi Minecraft). Empat tab:
+
+- **Huruf**: 26 balok a–z; vokal (a, i, u, e, o) memakai balok bijih, konsonan memakai balok rumput. Ketuk → tampil huruf besar-kecil, nama huruf, dan contoh kata dengan emoji; dibacakan “be” lalu “be, seperti bola”.
+- **Suku Kata**: pilih konsonan (b c d f g h j k l m n p r s t w y z) → lima balok ba bi bu be bo. Ketuk → balok konsonan dan vokal meluncur bergabung (“b dan a dibaca ba”) dan suku kata dibacakan. **Bacakan semua** membaca kelimanya berurutan.
+- **Kata**: 16 kata (bo-la, bu-ku, se-pa-tu, …) dibacakan per suku kata dengan sorotan, lalu kata utuhnya.
+- **Tebak Bunyi**: bunyi dibacakan, murid menggali bijih yang tulisannya sama (pengecoh dibuat mirip: konsonan sama atau vokal sama). Benar → permata ke hotbar, 10 permata naik level. **Lihat tulisannya** menampilkan bunyi yang dicari, sehingga tetap bisa dimainkan tanpa suara.
+
+Semua suara memakai suara bahasa Indonesia bawaan perangkat. Jika perangkat tidak punya, muncul pemberitahuan di atas halaman. Suara bawaan bisa sedikit berbeda antarperangkat, terutama bunyi huruf **e**.
 
 ## Modul Kereta Bilangan
 
@@ -133,6 +145,11 @@ modul/tambang-bilangan/index.html   Sampul modul
 modul/tambang-bilangan/belajar.html Isi modul (tambang balok piksel)
 modul/tambang-bilangan/style.css    Tampilan & tekstur piksel
 modul/tambang-bilangan/app.js       Soal, gali, permata, level, suara
+
+modul/tambang-huruf/index.html      Sampul modul
+modul/tambang-huruf/belajar.html    Isi modul (huruf, suku kata, kata, tebak bunyi)
+modul/tambang-huruf/style.css       Tampilan & tekstur piksel
+modul/tambang-huruf/app.js          Data huruf & kata, suara berurutan, permainan
 
 modul/urutkan-bilangan/index.html   Sampul modul
 modul/urutkan-bilangan/belajar.html Isi modul (kereta bilangan)

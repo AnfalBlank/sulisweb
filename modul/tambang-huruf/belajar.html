@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tambang Huruf</title>
+  <meta name="description" content="Bahan ajar membaca permulaan: huruf, suku kata, dan kata dengan suara, di dunia balok piksel.">
+  <meta name="theme-color" content="#8fd3ff">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Tambang <span>Huruf</span></h1>
+    <p class="sub">Ketuk balok huruf dan dengarkan cara membacanya!</p>
+  </header>
+
+  <main>
+    <p class="peringatan" id="tanpaSuara" hidden>🔇 Perangkat ini belum punya suara bahasa Indonesia, jadi huruf dan suku kata belum bisa dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <section class="panel kendali">
+      <div class="tab" role="tablist" aria-label="Bagian">
+        <button type="button" role="tab" id="tab-huruf" aria-controls="panel-huruf" aria-selected="true">Huruf</button>
+        <button type="button" role="tab" id="tab-suku" aria-controls="panel-suku" aria-selected="false">Suku Kata</button>
+        <button type="button" role="tab" id="tab-kata" aria-controls="panel-kata" aria-selected="false">Kata</button>
+        <button type="button" role="tab" id="tab-tebak" aria-controls="panel-tebak" aria-selected="false">Tebak Bunyi</button>
+      </div>
+      <div class="kendali-baris">
+        <span class="skor" id="skor">Level 1 · 💎 0</span>
+        <button type="button" id="saklarSuara" class="tombol" aria-pressed="true">🔊 Suara nyala</button>
+      </div>
+    </section>
+
+    <!-- Huruf -->
+    <section class="isi-tab" id="panel-huruf" role="tabpanel" aria-labelledby="tab-huruf">
+      <div class="dunia sorotan" id="sorotHuruf" aria-live="polite">
+        <div class="sorot-huruf" id="sorotHurufBesar">Aa</div>
+        <div class="sorot-info">
+          <p class="sorot-nama">Dibaca: <b id="sorotNama">a</b></p>
+          <p class="sorot-contoh"><span id="sorotEmoji">🐔</span> <span id="sorotKata">ayam</span></p>
+        </div>
+      </div>
+      <p class="keterangan"><span class="tanda-vokal"></span> Balok bijih berisi <b>huruf vokal</b> (a, i, u, e, o). Balok rumput berisi huruf konsonan.</p>
+      <div class="grid-huruf" id="gridHuruf"></div>
+    </section>
+
+    <!-- Suku kata -->
+    <section class="isi-tab" id="panel-suku" role="tabpanel" aria-labelledby="tab-suku" hidden>
+      <p class="judul-kecil">Pilih huruf konsonan:</p>
+      <div class="pilih-konsonan" id="pilihKonsonan"></div>
+      <div class="dunia gabung" aria-live="polite">
+        <div class="gabung-baris">
+          <span class="balok-huruf rumput" id="gabungKonsonan">b</span>
+          <span class="balok-huruf bijih-huruf" id="gabungVokal">a</span>
+          <span class="panah" aria-hidden="true">→</span>
+          <span class="balok-huruf hasil" id="gabungHasil">ba</span>
+        </div>
+        <p class="gabung-teks" id="gabungTeks">b dan a dibaca <b>ba</b></p>
+      </div>
+      <div class="baris-suku" id="barisSuku"></div>
+      <div class="tombol-baris">
+        <button type="button" class="tombol utama" id="bacaSemuaSuku">🔊 Bacakan semua</button>
+      </div>
+    </section>
+
+    <!-- Kata -->
+    <section class="isi-tab" id="panel-kata" role="tabpanel" aria-labelledby="tab-kata" hidden>
+      <div class="dunia kata-sorot" aria-live="polite">
+        <div class="kata-emoji" id="kataEmoji">⚽</div>
+        <div class="kata-suku" id="kataSuku"></div>
+        <p class="kata-utuh" id="kataUtuh">bola</p>
+      </div>
+      <p class="judul-kecil">Ketuk kata untuk membacanya per suku kata:</p>
+      <div class="grid-kata" id="gridKata"></div>
+    </section>
+
+    <!-- Tebak bunyi -->
+    <section class="isi-tab" id="panel-tebak" role="tabpanel" aria-labelledby="tab-tebak" hidden>
+      <div class="dunia tebak">
+        <p class="tebak-soal">Dengarkan, lalu gali bijih yang bunyinya sama!</p>
+        <button type="button" class="tombol utama besar" id="dengarSoal">🔊 Dengar bunyi</button>
+        <p class="tebak-petunjuk" id="tebakPetunjuk" hidden></p>
+      </div>
+      <div class="pilihan" id="pilihanTebak"></div>
+      <p class="pesan" id="pesanTebak" role="status" aria-live="polite"></p>
+      <div class="tombol-baris">
+        <button type="button" class="tombol" id="lihatTulisan">👀 Lihat tulisannya</button>
+        <button type="button" class="tombol utama" id="tebakLagi" hidden>Gali lagi →</button>
+      </div>
+      <section class="hotbar-wadah" aria-label="Permata terkumpul">
+        <p class="hotbar-judul">Permata terkumpul (10 permata = naik level)</p>
+        <div class="hotbar" id="hotbar"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="lapisan" id="lapisan" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
