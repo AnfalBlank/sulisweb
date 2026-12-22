@@ -1,0 +1,1136 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/scrawl/
+  Source: https://github.com/8bsite/streetwear-brand-website-template
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
+  Scroll motion: CSS scroll-driven animations and an inline script, no libraries. A GSAP build of this page: index.gsap.html.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulis — bahan ajar interaktif untuk murid SD</title>
+<meta name="description" content="Portofolio Sulistyowati (Sulis): bahan ajar interaktif untuk murid SD, dari Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, sampai Jelajah Tata Surya.">
+<meta name="generator" content="8B Templates">
+<meta name="theme-color" content="#e6e6e2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sulis — bahan ajar interaktif untuk murid SD">
+<meta property="og:description" content="Portofolio Sulistyowati (Sulis): bahan ajar interaktif untuk murid SD, dari Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, sampai Jelajah Tata Surya.">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/ikon/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/playwriteusmodern/v11/H4cMBWmRlMXPhla3hmMaveiYz8nSDkIFLNIYl2TXUwK62YohNg2G.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZqljm0U0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.1.woff2) format('woff2');
+  unicode-range: U+200d, U+2620, U+26a7, U+fe0f, U+1f308, U+1f38c, U+1f3c1, U+1f3f3-1f3f4, U+1f6a9, U+e0062-e0063, U+e0065, U+e0067, U+e006c, U+e006e, U+e0073-e0074, U+e0077, U+e007f;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.2.woff2) format('woff2');
+  unicode-range: U+23, U+2a, U+30-39, U+a9, U+ae, U+200d, U+203c, U+2049, U+20e3, U+2122, U+2139, U+2194-2199, U+21a9-21aa, U+23cf, U+23e9-23ef, U+23f8-23fa, U+24c2, U+25aa-25ab, U+25b6, U+25c0, U+25fb-25fe, U+2611, U+2622-2623, U+2626, U+262a, U+262e-262f, U+2638, U+2640, U+2642, U+2648-2653, U+2660, U+2663, U+2665-2666, U+2668, U+267b, U+267e-267f, U+2695, U+269b-269c, U+26a0, U+26a7, U+26aa-26ab, U+26ce, U+26d4, U+2705, U+2714, U+2716, U+271d, U+2721, U+2733-2734, U+2747, U+274c, U+274e, U+2753-2755, U+2757, U+2764, U+2795-2797, U+27a1, U+27b0, U+27bf, U+2934-2935, U+2b05-2b07, U+2b1b-2b1c, U+2b55, U+3030, U+303d, U+3297, U+3299, U+fe0f, U+1f170-1f171, U+1f17e-1f17f, U+1f18e, U+1f191-1f19a, U+1f201-1f202, U+1f21a, U+1f22f, U+1f232-1f23a, U+1f250-1f251, U+1f310, U+1f3a6, U+1f3b5-1f3b6, U+1f3bc, U+1f3e7, U+1f441, U+1f499-1f49c, U+1f49f-1f4a0, U+1f4a2, U+1f4ac-1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f50a, U+1f515, U+1f518-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef, U+1f6ab, U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7, U+1f6dc, U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9e1, U+1fa75-1fa77, U+1faaf;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.3.woff2) format('woff2');
+  unicode-range: U+231a-231b, U+2328, U+23f0-23f3, U+2602, U+260e, U+2692, U+2694, U+2696-2697, U+2699, U+26b0-26b1, U+26cf, U+26d1, U+26d3, U+2702, U+2709, U+270f, U+2712, U+fe0f, U+1f302, U+1f321, U+1f392-1f393, U+1f3a9, U+1f3bd, U+1f3ee, U+1f3f7, U+1f3fa, U+1f451-1f462, U+1f484, U+1f489-1f48a, U+1f48c-1f48e, U+1f4a1, U+1f4a3, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb-1f4da, U+1f4dc-1f4f1, U+1f4ff, U+1f50b-1f514, U+1f516-1f517, U+1f526-1f529, U+1f52c-1f52e, U+1f550-1f567, U+1f56f-1f570, U+1f576, U+1f587, U+1f58a-1f58d, U+1f5a5, U+1f5a8, U+1f5b1-1f5b2, U+1f5c2-1f5c4, U+1f5d1-1f5d3, U+1f5dc-1f5de, U+1f5e1, U+1f5f3, U+1f6aa, U+1f6ac, U+1f6bd, U+1f6bf, U+1f6c1, U+1f6cb, U+1f6cd-1f6cf, U+1f6d2, U+1f6e0-1f6e1, U+1f6f0, U+1f97b-1f97f, U+1f9af, U+1f9ba, U+1f9e2-1f9e6, U+1f9ea-1f9ec, U+1f9ee-1f9f4, U+1f9f7-1f9ff, U+1fa71-1fa74, U+1fa79-1fa7b, U+1fa86, U+1fa91-1fa93, U+1fa96, U+1fa99-1faa0, U+1faa2-1faa7, U+1faaa-1faae;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.4.woff2) format('woff2');
+  unicode-range: U+265f, U+26bd-26be, U+26f3, U+26f8, U+fe0f, U+1f004, U+1f0cf, U+1f380-1f384, U+1f386-1f38b, U+1f38d-1f391, U+1f396-1f397, U+1f399-1f39b, U+1f39e-1f39f, U+1f3a3-1f3a5, U+1f3a7-1f3a9, U+1f3ab-1f3b4, U+1f3b7-1f3bb, U+1f3bd-1f3c0, U+1f3c5-1f3c6, U+1f3c8-1f3c9, U+1f3cf-1f3d3, U+1f3f8-1f3f9, U+1f47e, U+1f4e2, U+1f4f7-1f4fd, U+1f52b, U+1f579, U+1f58c-1f58d, U+1f5bc, U+1f6f7, U+1f6f9, U+1f6fc, U+1f93f, U+1f941, U+1f945, U+1f947-1f94f, U+1f9e7-1f9e9, U+1f9f5-1f9f6, U+1fa70-1fa71, U+1fa80-1fa81, U+1fa83-1fa85, U+1fa87-1fa88, U+1fa94-1fa95, U+1fa97-1fa98, U+1faa1, U+1faa9;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.5.woff2) format('woff2');
+  unicode-range: U+2693, U+26e9-26ea, U+26f1-26f2, U+26f4-26f5, U+26fa, U+26fd, U+2708, U+fe0f, U+1f301, U+1f303, U+1f306-1f307, U+1f309, U+1f310, U+1f3a0-1f3a2, U+1f3aa, U+1f3cd-1f3ce, U+1f3d5, U+1f3d7-1f3db, U+1f3df-1f3e6, U+1f3e8-1f3ed, U+1f3ef-1f3f0, U+1f488, U+1f492, U+1f4ba, U+1f54b-1f54d, U+1f5fa-1f5ff, U+1f680-1f6a2, U+1f6a4-1f6a8, U+1f6b2, U+1f6d1, U+1f6d5-1f6d6, U+1f6dd-1f6df, U+1f6e2-1f6e5, U+1f6e9, U+1f6eb-1f6ec, U+1f6f3-1f6f6, U+1f6f8, U+1f6fa-1f6fb, U+1f9bc-1f9bd, U+1f9ed, U+1f9f3, U+1fa7c;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.6.woff2) format('woff2');
+  unicode-range: U+2615, U+fe0f, U+1f32d-1f330, U+1f336, U+1f33d, U+1f345-1f37f, U+1f382, U+1f52a, U+1f942-1f944, U+1f950-1f96f, U+1f99e, U+1f9aa, U+1f9c0-1f9cb, U+1fad0-1fadb;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.7.woff2) format('woff2');
+  unicode-range: U+200d, U+2600-2601, U+2603-2604, U+2614, U+2618, U+26a1, U+26c4-26c5, U+26c8, U+26f0, U+2728, U+2744, U+2b1b, U+2b50, U+fe0f, U+1f300, U+1f304-1f305, U+1f308, U+1f30a-1f30f, U+1f311-1f321, U+1f324-1f32c, U+1f331-1f335, U+1f337-1f33c, U+1f33e-1f344, U+1f3d4, U+1f3d6, U+1f3dc-1f3de, U+1f3f5, U+1f400-1f43f, U+1f490, U+1f4a7, U+1f4ab, U+1f4ae, U+1f525, U+1f54a, U+1f573, U+1f577-1f578, U+1f648-1f64a, U+1f940, U+1f980-1f9ae, U+1f9ba, U+1fa90, U+1faa8, U+1fab0-1fabd, U+1fabf, U+1face-1facf, U+1fae7;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.8.woff2) format('woff2');
+  unicode-range: U+200d, U+2640, U+2642, U+2695-2696, U+26f7, U+26f9, U+2708, U+2764, U+fe0f, U+1f33e, U+1f373, U+1f37c, U+1f384-1f385, U+1f393, U+1f3a4, U+1f3a8, U+1f3c2-1f3c4, U+1f3c7, U+1f3ca-1f3cc, U+1f3eb, U+1f3ed, U+1f3fb-1f3ff, U+1f466-1f478, U+1f47c, U+1f481-1f483, U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb-1f4bc, U+1f527, U+1f52c, U+1f574-1f575, U+1f57a, U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f680, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0, U+1f6cc, U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3, U+1f9b8-1f9b9, U+1f9bc-1f9bd, U+1f9cc-1f9cf, U+1f9d1-1f9df, U+1fa82, U+1fac3-1fac5;
+}
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c8NTkAviSjcK1OSSywi.9.woff2) format('woff2');
+  unicode-range: U+200d, U+261d, U+2620, U+2639-263a, U+2665, U+270a-270d, U+2728, U+2763-2764, U+2b50, U+fe0f, U+1f31a-1f31f, U+1f32b, U+1f383, U+1f389, U+1f3fb-1f3ff, U+1f440-1f450, U+1f463-1f465, U+1f479-1f47b, U+1f47d-1f480, U+1f485, U+1f48b-1f48c, U+1f493-1f49f, U+1f4a4-1f4a6, U+1f4a8-1f4ab, U+1f4af, U+1f525, U+1f573, U+1f590, U+1f595-1f596, U+1f5a4, U+1f5e3, U+1f600-1f644, U+1f648-1f64a, U+1f64c, U+1f64f, U+1f90c-1f925, U+1f927-1f92f, U+1f932-1f933, U+1f970-1f976, U+1f978-1f97a, U+1f9a0, U+1f9b4-1f9b7, U+1f9bb, U+1f9be-1f9bf, U+1f9d0, U+1f9e0-1f9e1, U+1fa75-1fa79, U+1fac0-1fac2, U+1fae0-1fae6, U+1fae8, U+1faf0-1faf8;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89QSIjuyw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89SCIjuyw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89TyIjuyw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89MCIjuyw.woff2) format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89QyIjuyw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89QiIjuyw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playpensans/v22/dg4i_pj1p6gXP0gzAZgm4c89TCIj.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* fallback */
+@font-face {
+  font-family: 'Playwrite US Modern';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/playwriteusmodern/v11/H4cMBWmRlMXPhla3hmMaveiYz8nSDkIFLNIYl2TXUwK62YohNg2G.woff2) format('woff2');
+}
+</style>
+<style data-8b-part="layers">
+@layer tokens, base, atoms, layout, sections, scenes;
+</style>
+<style data-8b-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #e6e6e2;
+  --color-2: #121212;
+  --color-3: #2b48e0;
+  --color-4: #f8cc2e;
+  --color-5: #f25c1f;
+  --color-6: #ffffff;
+  --color-7: #d2d2cc;
+  --color-8: #4a4a46;
+  --font-1: "Playpen Sans", "Playpen Sans Fallback", "Comic Sans MS", system-ui, Arial, sans-serif;
+  --font-2: "Host Grotesk", "Host Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-3: "Playwrite US Modern", "Segoe Script", cursive;
+  --radius-1: 999px;
+  --shadow-1: 0 18px 34px -22px color-mix(in srgb, var(--color-2) 70%, transparent);
+  --shadow-2: 0 0 0 4px var(--color-4);
+  --space-1: clamp(16px, 3.2vw, 48px);
+  --space-2: clamp(72px, 9vw, 132px);
+}
+}
+</style>
+<style data-8b-part="base">
+@layer base {
+@font-face { font-family: "Playpen Sans Fallback"; src: local("Arial Black"), local("Arial-Black"), local("Arial Bold"); font-weight: 800 1000; size-adjust: 92.3%; ascent-override: 126.8%; descent-override: 36.9%; line-gap-override: 0%; }
+@font-face { font-family: "Playpen Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 102.5%; ascent-override: 114.2%; descent-override: 33.2%; line-gap-override: 0%; }
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 104.6%; ascent-override: 97.5%; descent-override: 30.6%; line-gap-override: 0%; }
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 98.6%; ascent-override: 103.5%; descent-override: 32.5%; line-gap-override: 0%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--color-1);
+  color: var(--color-2);
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(color-mix(in srgb, var(--color-2) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-2) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-3); outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 100; transform: translateY(-160%); background: var(--color-2); color: var(--color-6); padding: 10px 16px; border-radius: var(--radius-1); }
+.skip:focus-visible { transform: none; }
+}
+</style>
+<style data-8b-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-size: clamp(44px, 6vw, 88px); font-weight: 800; line-height: .9; letter-spacing: -.01em; text-transform: uppercase; font-style: normal; }
+.m-text-3 { font-family: var(--font-1); font-size: 20px; font-weight: 700; line-height: 1.02; letter-spacing: 0; text-transform: uppercase; font-style: normal; }
+.m-text-4 { font-family: var(--font-3); font-size: 22px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-5 { font-family: var(--font-2); font-size: 13px; font-weight: 500; line-height: 1.35; letter-spacing: .01em; text-transform: none; font-style: normal; }
+.m-text-6 { font-family: var(--font-2); font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-7 { font-family: var(--font-2); font-size: clamp(18px, 1.6vw, 21px); font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px 0 24px; border: 0; border-radius: var(--radius-1); background: var(--color-2); color: var(--color-6); font-family: var(--font-2); font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none; cursor: pointer; overflow: hidden; transition: color .25s; }
+.m-btn::before { content: ""; position: absolute; z-index: -1; right: -25%; top: 50%; translate: 0 -50%; width: 150%; aspect-ratio: 1; border-radius: 46% 54% 41% 59% / 55% 43% 57% 45%; background: var(--color-4); transform: scale(0) rotate(-30deg); transform-origin: 85% 50%; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.m-btn__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+@media (hover: hover) {
+  .m-btn:hover { color: var(--color-2); background-color: var(--color-4); transition: color .25s, background-color 0s .3s; }
+  .m-btn:hover::before { transform: scale(1) rotate(0deg); }
+  .m-btn:hover .m-btn__icon { transform: translateX(3px) rotate(-8deg); }
+}
+.m-btn-2 { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 10px; border: 1.5px solid var(--color-2); border-radius: var(--radius-1); background: transparent; color: var(--color-2); font-family: var(--font-2); font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none; cursor: pointer; overflow: hidden; }
+.m-btn-2::before { content: ""; position: absolute; z-index: -1; left: -25%; top: 50%; translate: 0 -50%; width: 150%; aspect-ratio: 1; border-radius: 54% 46% 59% 41% / 43% 55% 45% 57%; background: var(--color-4); transform: scale(0) rotate(30deg); transform-origin: 12% 50%; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.m-btn-2__icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid currentColor; border-radius: 50%; }
+.m-btn-2__icon svg { width: 12px; height: 12px; fill: currentColor; }
+@media (hover: hover) {
+  .m-btn-2:hover::before { transform: scale(1) rotate(0deg); }
+}
+.m-btn-3 { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--color-2); border-radius: 50%; background: var(--color-6); color: var(--color-2); cursor: pointer; transition: background-color .25s; }
+.m-btn-3 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+@media (hover: hover) {
+  .m-btn-3:hover { background: var(--color-4); }
+  .m-btn-3:hover svg { transform: rotate(-90deg) scale(1.12); }
+}
+.m-link { position: relative; display: inline-flex; flex-direction: column; gap: 2px; font-family: var(--font-2); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-decoration: none; }
+.m-link__line { width: 100%; height: 8px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 140; stroke-dashoffset: 92; transition: stroke-dashoffset .5s ease; }
+@media (hover: hover) { .m-link:hover .m-link__line { stroke-dashoffset: 0; } }
+.m-link:focus-visible .m-link__line { stroke-dashoffset: 0; }
+
+.m-sticker { --m-sticker-shape: polygon(3% 5%, 19% 2%, 35% 4%, 52% 0%, 70% 3%, 88% 1%, 98% 7%, 96% 26%, 100% 45%, 97% 63%, 99% 82%, 95% 98%, 75% 96%, 55% 100%, 36% 97%, 17% 99%, 2% 96%, 4% 76%, 0% 57%, 3% 38%, 1% 20%); position: relative; display: block; padding: 8px; background: var(--color-6); clip-path: var(--m-sticker-shape); }
+.m-sticker img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; clip-path: var(--m-sticker-shape); }
+
+.m-surface { background: var(--color-6); color: var(--color-2); border-radius: 14px; }
+.m-tape { display: inline-block; padding: 7px 14px 8px; background: var(--color-6); color: var(--color-2); clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%); }
+.m-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: var(--radius-1); font-family: var(--font-2); font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-style: normal; white-space: nowrap; }
+.m-field { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 6px 6px 20px; border-radius: var(--radius-1); background: var(--color-6); color: var(--color-2); }
+.m-field__input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.2; outline-offset: 2px; }
+.m-field__input::placeholder { color: var(--color-8); opacity: 1; }
+}
+</style>
+<style data-8b-part="section:nav">
+@layer sections {
+#nav { position: fixed; z-index: 50; inset: 0 0 auto; transition: transform .45s cubic-bezier(.3, .7, .2, 1), background-color .3s; }
+#nav[data-hidden] { transform: translateY(-110%); }
+#nav[data-scrolled] { background: color-mix(in srgb, var(--color-1) 92%, transparent); }
+#nav .nav-bar { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--space-1); }
+#nav .nav-logo { display: inline-flex; flex-direction: column; text-decoration: none; transform: rotate(-4deg); }
+#nav .nav-logo .m-text-3 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+#nav .nav-logo svg { width: 100%; height: 8px; margin-top: -2px; fill: none; stroke: var(--color-5); stroke-width: 3; stroke-linecap: round; }
+#nav .nav-links { display: flex; gap: 30px; margin-left: 48px; }
+#nav .nav-links a { text-decoration: none; }
+#nav .nav-links .m-link__line { position: absolute; left: 0; top: 100%; stroke-dashoffset: 140; }
+#nav .nav-links .m-link:focus-visible .m-link__line { stroke-dashoffset: 0; }
+@media (hover: hover) { #nav .nav-links .m-link:hover .m-link__line { stroke-dashoffset: 0; } }
+#nav .nav-tools { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+#nav .nav-icon { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+#nav .nav-icon::before { content: ""; position: absolute; z-index: -1; left: -6px; top: 50%; translate: 0 -50%; width: 34px; aspect-ratio: 1; border-radius: 46% 54% 41% 59% / 55% 43% 57% 45%; background: var(--color-4); transform: scale(0) rotate(-30deg); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+#nav .nav-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+@media (hover: hover) {
+  #nav .nav-icon:hover::before { transform: scale(1) rotate(0deg); }
+  #nav .nav-icon:hover svg { transform: rotate(-12deg) scale(1.12); }
+}
+#nav .nav-cta { min-height: 42px; }
+#nav .nav-menu { display: none; }
+#nav .nav-sheet { display: none; }
+@media (max-width: 899px) {
+  #nav .nav-bar { height: 64px; gap: 14px; }
+  #nav .nav-links, #nav .nav-cta, #nav .nav-search { display: none; }
+  #nav .nav-menu { display: inline-grid; }
+  #nav .nav-sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 26px; padding: 96px var(--space-1) 40px; background: var(--color-3); color: var(--color-6); overflow-y: auto; visibility: hidden; transform: translateY(-100%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), visibility 0s .5s; }
+  #nav .nav-sheet[data-open] { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+  #nav .nav-sheet a { text-decoration: none; font-size: 48px; }
+  #nav .nav-sheet :focus-visible { outline-color: var(--color-4); }
+  #nav .nav-close { position: absolute; top: 12px; right: var(--space-1); }
+}
+}
+</style>
+
+
+
+<style data-8b-part="section:process">
+@layer sections {
+#process { position: relative; padding: var(--space-2) 0; overflow-x: clip; }
+#process .pr-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 26px; padding: 0 var(--space-1); }
+#process .pr-intro { grid-column: 1 / -1; display: grid; gap: 20px; justify-items: start; max-width: 620px; }
+#process .pr-intro .m-text-2 { transform: rotate(-3deg); }
+#process .pr-intro .m-text-4 { transform: rotate(-4deg); }
+#process .pr-steps { display: contents; }
+#process .pr-step { position: relative; display: grid; gap: 12px; align-content: start; }
+#process .pr-num { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-2); color: var(--color-6); font-size: 26px; }
+#process .pr-step:nth-child(2) .pr-num { background: var(--color-4); color: var(--color-2); }
+#process .pr-step:nth-child(3) .pr-num { background: var(--color-5); color: var(--color-2); }
+#process .pr-step:nth-child(4) .pr-num { background: var(--color-3); color: var(--color-6); }
+#process .pr-photo { aspect-ratio: 4 / 3; transform: rotate(-2.5deg); }
+#process .pr-step:nth-child(even) .pr-photo { transform: rotate(2.5deg); }
+#process .pr-step .m-text { max-width: 34ch; }
+#process .pr-line { display: none; }
+@media (max-width: 899px) {
+  #process .pr-track { grid-template-columns: minmax(0, 1fr); }
+}
+#process .pr-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  #process .pr-intro > * { animation: process-up .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #process .pr-intro > :nth-child(2) { animation-delay: .1s; }
+  #process .pr-intro > :nth-child(3) { animation-delay: .2s; }
+  #process .pr-intro > :nth-child(4) { animation-delay: .26s; }
+  #process .pr-step { animation: process-up .8s cubic-bezier(.2, .8, .2, 1) .3s backwards; }
+  #process .pr-step:nth-child(2) { animation-delay: .4s; }
+}
+@keyframes process-up { from { translate: 0 26px; opacity: 0; } }
+}
+</style>
+<style data-8b-part="section:crew">
+@layer sections {
+#crew { display: grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr); gap: 40px; align-items: center; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#crew .cw-head { display: grid; gap: 22px; justify-items: start; }
+#crew .cw-title { position: relative; }
+#crew .cw-title svg { width: 72%; height: 14px; margin-top: 6px; fill: none; stroke: var(--color-5); stroke-width: 4; stroke-linecap: round; }
+#crew .cw-wall { position: relative; height: clamp(560px, 56vw, 740px); }
+#crew .cw-item { position: absolute; left: var(--cw-x); top: var(--cw-y); width: var(--cw-w); transform: rotate(var(--cw-r)); }
+#crew .cw-item .m-sticker { aspect-ratio: 3 / 4; }
+#crew .cw-link { display: block; text-decoration: none; }
+#crew .cw-item .m-tape { position: absolute; left: 8%; bottom: -14px; max-width: 92%; transform: rotate(-3deg); box-shadow: var(--shadow-1); }
+#crew .cw-item:nth-child(even) .m-tape { left: auto; right: 6%; transform: rotate(3deg); }
+#crew .cw-item .m-tape .m-text-5 { display: block; }
+@media (max-width: 899px) {
+  #crew { grid-template-columns: minmax(0, 1fr); }
+  #crew .cw-wall { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
+  #crew .cw-item { position: relative; left: auto; top: auto; width: auto; }
+  #crew .cw-item:nth-child(even) { margin-top: 28px; }
+}
+}
+</style>
+<style data-8b-part="section:heavy">
+@layer sections {
+#heavy { position: relative; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#heavy .hv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 20px 48px; margin-bottom: 40px; }
+#heavy .hv-head .m-text-2 { transform: rotate(-3deg); }
+#heavy .hv-stage { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+#heavy .hv-list { display: grid; gap: 6px; }
+#heavy .hv-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 14px; padding: 16px 18px; border-radius: 16px; transition: background-color .35s, transform .35s; }
+#heavy .hv-item .hv-num { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--color-2); border-radius: 50%; font-size: 20px; }
+#heavy .hv-item[data-active] { background: var(--color-4); transform: rotate(-1.5deg); }
+#heavy .hv-frame { position: relative; justify-self: center; width: min(100%, 62svh); aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: var(--color-7); }
+#heavy .hv-zoom { position: absolute; inset: 0; transform-origin: 0 0; }
+#heavy .hv-zoom img { width: 100%; height: 100%; object-fit: cover; }
+#heavy .hv-marks { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-5); stroke-width: 3.5; stroke-linecap: round; }
+#heavy .hv-pin { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--color-5); color: var(--color-2); font-size: 16px; }
+@media (max-width: 899px) {
+  #heavy .hv-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 24px; }
+  #heavy .hv-stage { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #heavy .hv-frame { order: -1; width: min(100%, 44svh); }
+  #heavy .hv-item { grid-template-columns: 40px minmax(0, 1fr); padding: 8px 12px; }
+  #heavy .hv-item .hv-num { width: 34px; height: 34px; font-size: 16px; }
+  #heavy .hv-item .m-text { font-size: 14px; line-height: 1.4; }
+}
+}
+</style>
+<style data-8b-part="section:fund">
+@layer sections {
+#fund { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#fund .fd-splash { position: relative; display: grid; gap: 22px; justify-items: start; padding: 11% 13% 13% 11%; }
+#fund .fd-splash > .fd-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--color-5); }
+#fund .fd-splash > *:not(.fd-bg) { position: relative; }
+#fund .fd-splash .m-text-2 { font-size: clamp(42px, 4.8vw, 72px); transform: rotate(-3deg); }
+#fund .fd-under { width: 60%; height: 14px; margin-top: -10px; fill: none; stroke: var(--color-2); stroke-width: 3.5; stroke-linecap: round; }
+#fund .fd-splash .m-text-7 { max-width: 30ch; }
+#fund .fd-photos { position: relative; height: clamp(440px, 42vw, 580px); }
+#fund .fd-photo { position: absolute; width: 64%; aspect-ratio: 4 / 3.2; }
+#fund .fd-photo:nth-child(1) { left: 0; top: 2%; transform: rotate(-5deg); }
+#fund .fd-photo:nth-child(2) { right: 0; top: 40%; transform: rotate(4deg); }
+#fund .fd-note { position: absolute; left: 4%; bottom: 0; max-width: 270px; padding: 20px 24px 24px; background: var(--color-7); clip-path: polygon(0 4%, 20% 0, 46% 3%, 70% 0, 100% 3%, 98% 52%, 100% 97%, 76% 100%, 48% 96%, 22% 100%, 0 97%, 2% 50%); transform: rotate(-3deg); }
+#fund .fd-note .m-text { color: var(--color-8); }
+#fund .fd-note .m-text-6 { margin-bottom: 4px; }
+@media (max-width: 899px) {
+  #fund { grid-template-columns: minmax(0, 1fr); }
+  #fund .fd-splash { padding: 16% 12% 18%; }
+  #fund .fd-photos { height: 118vw; max-height: 620px; }
+  #fund .fd-photo { width: 76%; }
+  #fund .fd-photo:nth-child(2) { top: 36%; }
+}
+}
+</style>
+<style data-8b-part="section:dokumentasi">
+@layer sections {
+#dokumentasi { display: grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr); gap: 40px; align-items: center; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#dokumentasi .dk-head { display: grid; gap: 22px; justify-items: start; }
+#dokumentasi .dk-head .m-text-2 { font-size: clamp(36px, 3.9vw, 58px); transform: rotate(-3deg); }
+#dokumentasi .dk-head svg { width: 72%; height: 14px; margin-top: -10px; fill: none; stroke: var(--color-5); stroke-width: 4; stroke-linecap: round; }
+#dokumentasi .dk-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px 22px; }
+#dokumentasi .dk-item { position: relative; grid-column: span 4; }
+#dokumentasi .dk-item .m-sticker { aspect-ratio: 3 / 2; rotate: var(--slap-rotate-to, 0deg); }
+#dokumentasi .dk-item:nth-child(1) { grid-column: span 4; }
+#dokumentasi .dk-item:nth-child(1) .m-sticker { aspect-ratio: 3 / 4; }
+#dokumentasi .dk-item:nth-child(2) { grid-column: span 8; align-self: center; }
+#dokumentasi .dk-item .m-sticker img { object-position: 50% 40%; }
+#dokumentasi .dk-item:nth-child(1) .m-sticker img { object-position: 50% 62%; }
+#dokumentasi .dk-item .m-tape { position: absolute; left: 8%; bottom: -16px; max-width: 92%; transform: rotate(-3deg); box-shadow: var(--shadow-1); }
+#dokumentasi .dk-item:nth-child(even) .m-tape { left: auto; right: 6%; transform: rotate(3deg); }
+#dokumentasi .dk-item .m-tape .m-text-5 { display: block; }
+@media (max-width: 899px) {
+  #dokumentasi { grid-template-columns: minmax(0, 1fr); }
+  #dokumentasi .dk-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 14px; }
+  #dokumentasi .dk-item, #dokumentasi .dk-item:nth-child(2) { grid-column: span 1; }
+  #dokumentasi .dk-item:nth-child(1), #dokumentasi .dk-item:nth-child(2), #dokumentasi .dk-item:nth-child(5) { grid-column: 1 / -1; }
+  #dokumentasi .dk-item:nth-child(1) .m-sticker { aspect-ratio: 4 / 5; }
+}
+}
+</style>
+<style data-8b-part="section:drops">
+@layer sections {
+#drops { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 40px 56px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#drops .ds-head { display: grid; gap: 20px; justify-items: start; }
+#drops .ds-head .m-text-2 { font-size: clamp(40px, 4.2vw, 62px); transform: rotate(-3deg); }
+#drops .ds-head svg { width: 110px; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#drops .ds-board { position: relative; }
+#drops .ds-list { position: relative; z-index: 1; display: grid; border-bottom: 1.5px solid var(--color-2); }
+#drops .ds-row { position: relative; z-index: 1; display: grid; grid-template-columns: 70px minmax(0, 1fr) 130px 110px 80px; align-items: center; gap: 18px; min-height: 92px; padding: 16px 12px; border-top: 1.5px solid var(--color-2); }
+#drops .ds-row[data-next] { background: var(--color-4); }
+#drops .ds-date { font-size: 26px; }
+#drops .ds-row .m-text-6 { font-size: 19px; }
+#drops .ds-row .m-text-5 { color: var(--color-8); }
+#drops .ds-row[data-next] .m-text-5 { color: var(--color-2); }
+#drops .ds-mark { display: none; }
+@media (max-width: 899px) {
+  #drops { grid-template-columns: minmax(0, 1fr); }
+  #drops .ds-row { grid-template-columns: 86px minmax(0, 1fr) auto; grid-template-areas: "date name name" "date mood act" "date count act"; gap: 6px 12px; padding: 16px 8px; }
+  #drops .ds-date { grid-area: date; font-size: 22px; }
+  #drops .ds-row .m-text-6 { grid-area: name; font-size: 17px; }
+  #drops .ds-row .m-badge { grid-area: mood; justify-self: start; }
+  #drops .ds-row .ds-count { grid-area: count; }
+  #drops .ds-row .m-link { grid-area: act; justify-self: end; }
+}
+}
+</style>
+<style data-8b-part="section:faq">
+@layer sections {
+#faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#faq .fq-splash { position: relative; display: grid; gap: 16px; justify-items: start; align-content: center; aspect-ratio: 1.05; padding: 14% 12% 22% 24%; color: var(--color-6); }
+#faq .fq-splash > .fq-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--color-3); }
+#faq .fq-splash > *:not(.fq-bg) { position: relative; }
+#faq .fq-splash .m-text-2 { font-size: clamp(34px, 4vw, 58px); transform: rotate(-4deg); }
+#faq .fq-splash .fq-arrow { width: 90px; fill: none; stroke: var(--color-6); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#faq .fq-splash a { color: var(--color-6); }
+#faq .fq-splash :focus-visible { outline-color: var(--color-2); outline-offset: 6px; box-shadow: var(--shadow-2); }
+#faq .fq-list { display: grid; gap: 12px; }
+#faq details { border-radius: 16px; background: var(--color-6); }
+#faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 12px 14px 12px 22px; cursor: pointer; list-style: none; border-radius: 16px; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary .m-btn-3 { pointer-events: none; }
+#faq summary .m-btn-3 svg { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+#faq details[open] summary .m-btn-3 svg { transform: rotate(45deg); }
+#faq details .m-text { padding: 0 22px 22px; color: var(--color-8); max-width: 62ch; }
+@media (max-width: 899px) {
+  #faq { grid-template-columns: minmax(0, 1fr); }
+  #faq .fq-splash { width: min(100%, 420px); }
+}
+}
+</style>
+<style data-8b-part="section:contact">
+@layer sections {
+#contact { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "say say" "tapes photo"; gap: 28px 56px; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#contact .ct-say { grid-area: say; font-size: min(30vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .7))); line-height: .82; transform-origin: 0 0; }
+#contact .ct-say svg { display: inline-block; width: .5em; vertical-align: .05em; fill: var(--color-4); stroke: var(--color-2); stroke-width: 1.2; }
+#contact .ct-tapes { grid-area: tapes; display: grid; gap: 14px; align-content: start; justify-items: start; }
+#contact .ct-tapes .m-tape { display: grid; gap: 2px; padding: 14px 22px 16px; background: var(--color-6); }
+#contact .ct-tapes .m-tape:nth-child(odd) { transform: rotate(-2deg); }
+#contact .ct-tapes .m-tape:nth-child(even) { transform: rotate(1.5deg); margin-left: 6%; }
+#contact .ct-tapes .m-text-5 { color: var(--color-8); }
+#contact .ct-tapes a { text-decoration: none; }
+#contact .ct-tapes .m-text-4 { margin-top: 10px; font-size: 20px; transform: rotate(-4deg); }
+#contact .ct-photo { grid-area: photo; align-self: start; aspect-ratio: 4 / 3; transform: rotate(3deg); }
+@media (max-width: 899px) {
+  #contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "photo" "tapes"; }
+}
+}
+</style>
+<style data-8b-part="section:footer">
+@layer sections {
+#footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 24px 48px; padding: 44px var(--space-1) 40px; border-top: 1.5px solid var(--color-2); }
+#footer .ft-logo { display: inline-grid; text-decoration: none; transform: rotate(-4deg); }
+#footer .ft-logo .m-text-3 { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+#footer .ft-logo svg { width: 100%; height: 10px; fill: none; stroke: var(--color-5); stroke-width: 3; stroke-linecap: round; }
+#footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+#footer nav a, #footer .ft-social a { text-decoration: none; }
+#footer .ft-social { display: flex; gap: 18px; }
+#footer .m-link__line { position: absolute; left: 0; top: 100%; stroke-dashoffset: 140; }
+#footer .m-link:focus-visible .m-link__line { stroke-dashoffset: 0; }
+@media (hover: hover) { #footer .m-link:hover .m-link__line { stroke-dashoffset: 0; } }
+#footer .ft-copy { color: var(--color-8); }
+@media (min-width: 1100px) and (max-width: 1499px) {
+  #footer { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo tag tag" "nav social copy"; }
+  #footer .ft-logo { grid-area: logo; justify-self: start; }
+  #footer > .m-text-6 { grid-area: tag; }
+  #footer > nav { grid-area: nav; }
+  #footer .ft-social { grid-area: social; justify-self: end; }
+  #footer .ft-copy { grid-area: copy; }
+}
+@media (max-width: 1099px) {
+  #footer { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+}
+</style>
+<style data-8b-part="motion">
+@layer scenes {
+[data-8b-live] { --ease-6a9d03: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); }
+[data-8b-live] [data-8b-motion~="slap"] { animation-name: motion-slap-scale, motion-slap-rotate, motion-slap-translate, motion-slap-opacity, motion-slap-visibility; animation-duration: 0.55s; animation-delay: calc(0s + var(--slap-delay, 0s)); animation-timing-function: var(--ease-6a9d03), var(--ease-6a9d03), var(--ease-6a9d03), var(--ease-6a9d03), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="slap"].is-in { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="scrawl"] :is(path, line, polyline, circle) { animation: motion-scrawl 0.7s cubic-bezier(0.645, 0.045, 0.355, 1) backwards paused; }
+[data-8b-live] [data-8b-motion~="scrawl"].is-in :is(path, line, polyline, circle) { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="peel"] { view-timeline: --motion-peel block; view-timeline-inset: 0; animation-name: motion-peel-rotate, motion-peel-translate; animation-timeline: --motion-peel; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes motion-slap-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
+@keyframes motion-slap-rotate { 0% { rotate: var(--slap-rotate-from, -17deg); } 100% { rotate: var(--slap-rotate-to, -5deg); } }
+@keyframes motion-slap-translate { 0% { translate: 0px -26px; } 100% { translate: 0px 0px; } }
+@keyframes motion-slap-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes motion-slap-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); } 100% { visibility: visible; } }
+@keyframes motion-scrawl { from { stroke-dasharray: var(--scrawl-len); stroke-dashoffset: var(--scrawl-len); } to { stroke-dasharray: var(--scrawl-len); stroke-dashoffset: 0; } }
+@keyframes motion-peel-rotate { 0% { rotate: 5deg; } 100% { rotate: -3deg; } }
+@keyframes motion-peel-translate { 0% { translate: 0px 14%; } 100% { translate: 0px 0px; } }
+}
+</style>
+<style data-8b-part="scene:process-track">
+@layer scenes {
+[data-8b-live] #process { padding: 0; height: calc(100svh + var(--process-run, 0px)); view-timeline: --process-t block; view-timeline-inset: 0; }
+[data-8b-live] #process .pr-stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: hidden; }
+[data-8b-live] #process .pr-track { display: flex; align-items: center; gap: 7vw; width: max-content; padding: 0 10vw 0 var(--space-1); animation: process-strip linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing var(--process-run, 1px); }
+[data-8b-live] #process .pr-intro { flex: none; width: min(38vw, 540px); }
+[data-8b-live] #process .pr-steps { display: flex; align-items: center; gap: 7vw; }
+[data-8b-live] #process .pr-step { flex: none; width: min(28vw, 380px); }
+[data-8b-live] #process .pr-step:nth-child(odd) { margin-top: -16vh; }
+[data-8b-live] #process .pr-step:nth-child(even) { margin-top: 16vh; }
+[data-8b-live] #process .pr-line { display: block; position: absolute; z-index: -1; left: min(30vw, 420px); right: 6vw; top: 22%; width: auto; height: 56%; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; animation: process-line linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing calc(var(--process-run, 1px) * .9); }
+[data-8b-live] #process .pr-photo { animation: process-photo linear both; animation-timeline: --process-t; animation-range: exit-crossing var(--process-from, 0px) exit-crossing var(--process-to, 1px); }
+@keyframes process-strip { from { translate: 0px 0px; } to { translate: calc(-1 * var(--process-run, 1px)) 0px; } }
+@keyframes process-line { from { clip-path: inset(0% 100% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
+@keyframes process-photo { from { rotate: calc(var(--process-turn, 0deg) * var(--process-left, 1)); scale: calc(1 - .16 * var(--process-left, 1)); } to { rotate: calc(var(--process-turn, 0deg) * var(--process-rest, 0)); scale: calc(1 - .16 * var(--process-rest, 0)); } }
+@media (max-width: 899px) {
+  /* phones: the intro fills the first screen, so no sliver of step one shows at the edge */
+  [data-8b-live] #process .pr-intro { width: calc(100vw - 2 * var(--space-1)); }
+  [data-8b-live] #process .pr-step { width: 74vw; }
+  [data-8b-live] #process .pr-step:nth-child(odd), [data-8b-live] #process .pr-step:nth-child(even) { margin-top: 0; }
+}
+}
+</style>
+<style data-8b-part="scene:crew-unpack">
+@layer scenes {
+[data-8b-live] #crew .cw-wall { view-timeline: --crew-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #crew .cw-wall > li { animation-timeline: --crew-t1; animation-range: cover calc(15vh - 1.5vh * var(--i) + 3.75% * var(--i)) cover calc(31.25% + 3.75% * var(--i) + 2.5vh - 1.5vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes crew-li-cw-item-translate { 0% { translate: var(--crew-x, 0px) var(--crew-y, 0px); } 100% { translate: 0px 0px; } }
+@keyframes crew-li-cw-item-rotate { 0% { rotate: var(--crew-li-cw-item-rotate-from, -24deg); } 100% { rotate: var(--crew-li-cw-item-rotate-to, -6deg); } }
+@keyframes crew-li-cw-item-scale { 0% { scale: 0.8; } 100% { scale: 1; } }
+[data-8b-live] #crew .cw-wall > li { animation-name: crew-li-cw-item-translate, crew-li-cw-item-rotate, crew-li-cw-item-scale; }
+}
+</style>
+<style data-8b-part="scene:heavy-tour">
+@layer scenes {
+[data-8b-live] #heavy { --heavy-top: calc(50vh - var(--heavy-stage, 0px) / 2); view-timeline: --heavy-t block; view-timeline-inset: 0; }
+[data-8b-live] #heavy::after { content: ""; display: block; height: 300vh; }
+[data-8b-live] #heavy .hv-stage { position: sticky; top: var(--heavy-top); }
+[data-8b-live] #heavy .hv-zoom { animation: heavy-zoom linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1) both; animation-timeline: --heavy-t; animation-range: exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top)) exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh); }
+[data-8b-live] #heavy .hv-marks ellipse { stroke-dasharray: var(--heavy-len, none); animation: heavy-ring linear both; animation-timeline: --heavy-t; animation-range: exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh * (1.6 * var(--heavy-ring, 0) + .6) / 7.4) exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh * (1.6 * var(--heavy-ring, 0) + 1.1) / 7.4); }
+@keyframes heavy-zoom {
+  0%, 100% { translate: 0% 0%; scale: 1; }
+  13.5135%, 21.6216% { translate: var(--heavy-x0) var(--heavy-y0); scale: 2.2; }
+  35.1351%, 43.2432% { translate: var(--heavy-x1) var(--heavy-y1); scale: 2.2; }
+  56.7568%, 64.8649% { translate: var(--heavy-x2) var(--heavy-y2); scale: 2.2; }
+  78.3784%, 86.4865% { translate: var(--heavy-x3) var(--heavy-y3); scale: 2.2; }
+}
+@keyframes heavy-ring { from { stroke-dashoffset: var(--heavy-len); } to { stroke-dashoffset: 0; } }
+@media (max-width: 899px) {
+  [data-8b-live] #heavy { --heavy-top: 16px; }
+}
+}
+</style>
+<style data-8b-part="scene:drops-marker">
+@layer scenes {
+[data-8b-live] #drops .ds-row[data-next] { background: none; }
+[data-8b-live] #drops .ds-mark { display: block; position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 100px; background: var(--color-4); clip-path: polygon(0 8%, 30% 0, 62% 6%, 100% 0, 99% 50%, 100% 94%, 70% 100%, 36% 93%, 0 100%, 1% 50%); transform-origin: 0 0; }
+}
+</style>
+<style data-8b-part="scene:contact-say">
+@layer scenes {
+[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #contact .ct-say, [data-8b-live] #contact .ct-photo, [data-8b-live] #contact .ct-tapes > li { animation-timeline: --contact-t1; animation-fill-mode: both; transform: none; }
+[data-8b-live] #contact .ct-say { animation-range: cover 10vh cover calc(44.6429% - 3.3929vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #contact .ct-photo { animation-name: contact-figure-ct-photo-translate, contact-figure-ct-photo-rotate; animation-range: cover calc(5.3571% + 8.3929vh) cover calc(36.6071% - 0.9821vh); animation-timing-function: linear; }
+[data-8b-live] #contact .ct-tapes > li { animation-range: cover calc(8.9286% + 3.5714% * var(--i) + 7.3214vh - 1.0714vh * var(--i)) cover calc(35.7143% + 3.5714% * var(--i) - 0.7143vh - 1.0714vh * var(--i)); animation-timing-function: linear; }
+@keyframes contact-h2-ct-say-scale-d { 0% { scale: 2.3; } 100% { scale: 1; } }
+@keyframes contact-h2-ct-say-scale-m { 0% { scale: 1.7; } 100% { scale: 1; } }
+@keyframes contact-figure-ct-photo-translate { 0% { translate: 0px 140px; } 100% { translate: 0px 0px; } }
+@keyframes contact-figure-ct-photo-rotate { 0% { rotate: 15deg; } 100% { rotate: 3deg; } }
+@keyframes contact-li-m-tape-translate-d { 0% { translate: -220px 0px; } 100% { translate: 0px 0px; } }
+@keyframes contact-li-m-tape-translate-m { 0% { translate: -30vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes contact-li-m-tape-rotate { 0% { rotate: -16deg; } 100% { rotate: -2deg; } }
+@keyframes contact-li-m-tape-translate-2-d { 0% { translate: 220px 0px; } 100% { translate: 0px 0px; } }
+@keyframes contact-li-m-tape-translate-2-m { 0% { translate: 30vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes contact-li-m-tape-rotate-2 { 0% { rotate: 17.5deg; } 100% { rotate: 1.5deg; } }
+@media (min-width: 900px) {
+  [data-8b-live] #contact .ct-say { animation-name: contact-h2-ct-say-scale-d; }
+  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-d, contact-li-m-tape-rotate; }
+  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-d, contact-li-m-tape-rotate-2; }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #contact .ct-say { animation-name: contact-h2-ct-say-scale-m; }
+  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-m, contact-li-m-tape-rotate; }
+  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-m, contact-li-m-tape-rotate-2; }
+}
+}
+</style>
+<script data-8b-part="motion-gate">
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
+</script>
+</head>
+<body>
+<a class="skip m-text-5" href="#main">Lewati ke isi</a>
+<!-- navigation: top bar: wordmark, four links, bahan ajar icon, Buka bahan ajar button; phone menu sheet -->
+<header id="nav" data-8b-section="navigation">
+  <div class="nav-bar">
+    <a class="nav-logo" href="#process" aria-label="Sulis, kembali ke atas">
+      <span class="m-text-3">Sulis</span>
+      <svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6c18-4 30 3 48 0s34-4 66 1"/></svg>
+    </a>
+    <nav class="nav-links" aria-label="Utama">
+      <a class="m-link" href="#process"><span class="m-link__label">Proses</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#crew"><span class="m-link__label">Karya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#dokumentasi"><span class="m-link__label">Kegiatan</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#drops"><span class="m-link__label">Daftar isi</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#contact"><span class="m-link__label">Kontak</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-icon nav-search" href="bahan-ajar.html" aria-label="Buka rak bahan ajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg></a>
+      <a class="m-btn nav-cta" href="bahan-ajar.html"><span class="m-btn__label">Buka bahan ajar</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <button class="m-btn-3 nav-menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-sheet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" aria-label="Menu">
+    <button class="m-btn-3 nav-close" type="button" aria-label="Tutup menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    <a class="m-text-2" href="#process">Proses</a>
+    <a class="m-text-2" href="#crew">Karya</a>
+    <a class="m-text-2" href="#dokumentasi">Kegiatan</a>
+    <a class="m-text-2" href="#drops">Daftar isi</a>
+    <a class="m-text-2" href="#contact">Kontak</a>
+    <a class="m-text-2" href="bahan-ajar.html">Buka bahan ajar</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- process: first screen: the headline "Halo, saya Sulis" with intro and two buttons, then a pinned sideways strip of four photo steps (animation: scene:process-track) -->
+<section id="process" data-8b-section="process: cara membuat bahan ajar">
+  <div class="pr-stage">
+    <div class="pr-track">
+      <div class="pr-intro">
+        <h1 class="m-text-2">Halo,<br>saya Sulis</h1>
+        <p class="m-text-7">Nama lengkap saya Sulistyowati. Saya membuat bahan ajar interaktif untuk murid SD: benda yang bisa dihitung, dikelompokkan, dan didengar langsung dari layar.</p>
+        <p class="m-text-4">belajar sambil main</p>
+        <div class="pr-actions"><a class="m-btn" href="bahan-ajar.html"><span class="m-btn__label">Buka bahan ajar</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><a class="m-btn-2" href="#crew"><span class="m-btn-2__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z"/></svg></span><span class="m-btn-2__label">Lihat karya</span></a></div>
+      </div>
+      <ol class="pr-steps" data-8b-items=":scope > li" data-8b-fixed="4">
+        <li class="pr-step">
+          <span class="pr-num m-text-3">1</span>
+          <figure class="pr-photo m-sticker"><img fetchpriority="high" src="assets/portofolio/sampul-tujuan.jpg" alt="Sampul modul Puluhan dan Satuan dengan daftar tujuan pembelajaran dan cara menggunakan" width="1800" height="1280"></figure>
+          <h3 class="m-text-6">Mulai dari tujuan</h3>
+          <p class="m-text">Setiap modul berangkat dari tujuan pembelajaran yang jelas, sesuai fase dan kelas murid.</p>
+        </li>
+        <li class="pr-step">
+          <span class="pr-num m-text-3">2</span>
+          <figure class="pr-photo m-sticker"><img src="assets/portofolio/permen-lebar.jpg" alt="Angka 47 digambarkan sebagai 4 toples berisi 10 permen dan 7 permen satuan" width="1280" height="960"></figure>
+          <h3 class="m-text-6">Benda yang konkret</h3>
+          <p class="m-text">Murid belajar lewat benda yang mudah dibayangkan: balok, permen, dan stik. Satu warna, supaya fokus pada banyaknya.</p>
+        </li>
+        <li class="pr-step">
+          <span class="pr-num m-text-3">3</span>
+          <figure class="pr-photo m-sticker"><img src="assets/portofolio/animasi.jpg" alt="Balok dipindah satu per satu dari kotak keping ke kotak satuan sambil dihitung" width="1280" height="960"></figure>
+          <h3 class="m-text-6">Hidup dengan gerak dan suara</h3>
+          <p class="m-text">Benda berpindah satu per satu, dihitung dengan bunyi, lalu kesimpulannya ditulis dan dibacakan.</p>
+        </li>
+        <li class="pr-step">
+          <span class="pr-num m-text-3">4</span>
+          <figure class="pr-photo m-sticker"><img src="assets/portofolio/rak.jpg" alt="Rak bahan ajar berisi modul Puluhan dan Satuan serta Jelajah Tata Surya" width="1800" height="1280"></figure>
+          <h3 class="m-text-6">Siap dipakai di kelas</h3>
+          <p class="m-text">Dibuka di HP, tablet, atau proyektor. Tanpa login, dan tetap jalan saat sinyal hilang.</p>
+        </li>
+      </ol>
+      <svg class="pr-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C80 0 160 100 250 50S420 0 500 50 670 100 750 50 920 0 1000 50"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- rak karya: heading, intro and button above a collage of six sticker screenshots with taped captions (animation: scene:crew-unpack) -->
+<section id="crew" data-8b-section="rak karya">
+  <div class="cw-head">
+    <h2 class="cw-title m-text-2">Rak<br>karya<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg></h2>
+    <p class="m-text-7">Empat modul: puluhan &amp; satuan dengan tiga alat peraga, bandingkan bilangan, kereta bilangan, dan tata surya yang bisa diterbangi. Ketuk salah satu untuk langsung mencobanya.</p>
+    <a class="m-btn" href="bahan-ajar.html"><span class="m-btn__label">Buka rak bahan ajar</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+  <ul class="cw-wall" data-8b-items=":scope > li">
+    <li class="cw-item" style="--cw-x:0%;--cw-y:3%;--cw-w:30%;--cw-r:-6deg; --crew-li-cw-item-rotate-from: -24deg; --crew-li-cw-item-rotate-to: -6deg"><a class="cw-link" href="modul/puluhan-satuan/belajar.html?angka=23&amp;gambar=balok"><figure class="m-sticker"><img src="assets/portofolio/balok-23.jpg" alt="Angka 23: dua batang berisi 10 balok dan 3 balok satuan" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Puluhan &amp; Satuan</span><span class="m-text-5">10 balok = 1 batang</span></p></a></li>
+    <li class="cw-item" style="--cw-x:34%;--cw-y:0%;--cw-w:27%;--cw-r:4deg; --crew-li-cw-item-rotate-from: 18deg; --crew-li-cw-item-rotate-to: 4deg"><a class="cw-link" href="modul/puluhan-satuan/belajar.html?angka=47&amp;gambar=permen"><figure class="m-sticker"><img src="assets/portofolio/permen-47.jpg" alt="Angka 47: empat toples berisi 10 permen dan 7 permen satuan" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Permen &amp; stik</span><span class="m-text-5">10 permen = 1 toples</span></p></a></li>
+    <li class="cw-item" style="--cw-x:66%;--cw-y:6%;--cw-w:31%;--cw-r:-3deg; --crew-li-cw-item-rotate-from: -13deg; --crew-li-cw-item-rotate-to: -3deg"><a class="cw-link" href="modul/bandingkan-bilangan/index.html"><figure class="m-sticker"><img src="assets/portofolio/bandingkan-bilangan.jpg" alt="Bandingkan Bilangan: kartu 89 dan 39, kartu 89 disorot, dengan kalimat 89 lebih besar dari 39" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Bandingkan Bilangan</span><span class="m-text-5">lebih besar dari, lebih kecil dari</span></p></a></li>
+    <li class="cw-item" style="--cw-x:4%;--cw-y:50%;--cw-w:27%;--cw-r:5deg; --crew-li-cw-item-rotate-from: 21deg; --crew-li-cw-item-rotate-to: 5deg"><a class="cw-link" href="modul/tata-surya/index.html"><figure class="m-sticker"><img src="assets/portofolio/tata-surya-hp.jpg" alt="Model 3D tata surya dengan Matahari dan planet-planet di orbitnya" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Jelajah Tata Surya</span><span class="m-text-5">IPAS · Kelas 5–6 SD</span></p></a></li>
+    <li class="cw-item" style="--cw-x:36%;--cw-y:45%;--cw-w:30%;--cw-r:-4deg; --crew-li-cw-item-rotate-from: -17deg; --crew-li-cw-item-rotate-to: -4deg"><a class="cw-link" href="modul/tata-surya/belajar.html"><figure class="m-sticker"><img src="assets/portofolio/planet-kartu.jpg" alt="Kartu data planet Saturnus dengan tombol Bacakan" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Kartu planet</span><span class="m-text-5">bisa dibacakan</span></p></a></li>
+    <li class="cw-item" style="--cw-x:70%;--cw-y:53%;--cw-w:27%;--cw-r:7deg; --crew-li-cw-item-rotate-from: 17deg; --crew-li-cw-item-rotate-to: 7deg"><a class="cw-link" href="modul/urutkan-bilangan/index.html"><figure class="m-sticker"><img src="assets/portofolio/kereta-bilangan.jpg" alt="Kereta Bilangan: kartu 8, 35, dan 37 sudah masuk gerbong, kartu 90 dan 95 menunggu di meja" width="800" height="1120" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Kereta Bilangan</span><span class="m-text-5">urutkan 5 bilangan</span></p></a></li>
+  </ul>
+</section>
+
+<!-- lihat lebih dekat: one module screen with four numbered details (animation: scene:heavy-tour) -->
+<section id="heavy" data-8b-section="lihat lebih dekat">
+  <div class="hv-head">
+    <h2 class="m-text-2">Lihat<br>lebih dekat</h2>
+    <p class="m-text-7">Satu layar modul Puluhan &amp; Satuan untuk angka 23, dan apa yang terjadi di tiap kotaknya.</p>
+  </div>
+  <div class="hv-stage">
+    <ol class="hv-list" data-8b-items=":scope > li" data-8b-fixed="4">
+      <li class="hv-item" data-x="50" data-y="23"><span class="hv-num m-text-3">1</span><h3 class="m-text-6">Kotak Keping</h3><p class="m-text">Semua 23 balok satuan muncul di sini dulu, lalu dipindah satu per satu.</p></li>
+      <li class="hv-item" data-x="14" data-y="52"><span class="hv-num m-text-3">2</span><h3 class="m-text-6">Kotak Puluhan</h3><p class="m-text">Setiap 10 balok tersusun ke atas menjadi satu batang, lalu pindah ke kiri.</p></li>
+      <li class="hv-item" data-x="86" data-y="57"><span class="hv-num m-text-3">3</span><h3 class="m-text-6">Kotak Satuan</h3><p class="m-text">Cetakan putus-putus menunjukkan berapa lagi sampai genap sepuluh.</p></li>
+      <li class="hv-item" data-x="50" data-y="92"><span class="hv-num m-text-3">4</span><h3 class="m-text-6">Kesimpulan</h3><p class="m-text">“23 terdiri dari 2 puluhan dan 3 satuan”, ditulis lalu dibacakan.</p></li>
+    </ol>
+    <div class="hv-frame">
+      <div class="hv-zoom">
+        <img src="assets/portofolio/tur-23.jpg" alt="Layar modul Puluhan dan Satuan untuk angka 23: kotak keping, kotak puluhan dengan dua batang, kotak satuan dengan tiga balok, dan kesimpulan" width="960" height="1200" loading="lazy">
+        <svg class="hv-marks" viewBox="0 0 400 500" aria-hidden="true">
+          <ellipse cx="200" cy="114" rx="190" ry="44"/>
+          <ellipse cx="48" cy="262" rx="42" ry="82"/>
+          <ellipse cx="352" cy="272" rx="40" ry="108"/>
+          <ellipse cx="200" cy="462" rx="188" ry="40"/>
+        </svg>
+        <span class="hv-pin m-text-3" style="left:88%;top:12%" aria-hidden="true">1</span>
+        <span class="hv-pin m-text-3" style="left:27%;top:58%" aria-hidden="true">2</span>
+        <span class="hv-pin m-text-3" style="left:74%;top:52%" aria-hidden="true">3</span>
+        <span class="hv-pin m-text-3" style="left:90%;top:84%" aria-hidden="true">4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- belajar di mana saja: splash: heading, line, link, two sticker screenshots and a note -->
+<section id="fund" data-8b-section="belajar di mana saja">
+  <div class="fd-splash">
+    <svg class="fd-bg" viewBox="0 0 640 420" preserveAspectRatio="none" aria-hidden="true"><path d="M596.5 187.2C596.8 220.5 584.3 267.2 566.7 301.1C549.2 335.1 542 339.5 508.7 357.2C475.4 374.8 442.4 385.4 400.2 389.3C358 393.3 337.3 380.5 297.6 376.9C257.9 373.4 229.8 378.2 201.6 371.5C173.3 364.7 182.3 359.1 156.4 343.3C130.5 327.6 90.3 319.4 72 292.6C53.7 265.8 65.8 241.7 65 209.3C64.2 176.9 58 152.6 68.1 130.6C78.2 108.6 87.8 112 115.5 99.3C143.2 86.6 163 80.7 206.6 67.3C250.1 53.8 285.2 36.8 333.1 32C381 27.2 413.6 36.4 445.9 43.3C478.3 50.2 471 48.2 494.8 66.5C518.6 84.8 544.7 110.8 565 134.9C585.3 159.1 596.1 154 596.5 187.2Z"/></svg>
+    <h2 class="m-text-2">Belajar di<br>mana saja</h2>
+    <svg class="fd-under" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 8c30-6 60 4 96 0s64-6 98 1"/></svg>
+    <p class="m-text-7">Tanpa akun dan tanpa iklan. Setelah dibuka sekali, bahan ajar tetap bisa dipakai walau sinyal hilang.</p>
+    <a class="m-link" href="bahan-ajar.html"><span class="m-link__label">Buka bahan ajar</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+  </div>
+  <div class="fd-photos">
+    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="-12" style="--slap-rotate-from: -17deg; --slap-rotate-to: -5deg; --slap-delay: 0s"><img src="assets/portofolio/tata-surya.jpg" alt="Modul Jelajah Tata Surya di layar lebar" width="1800" height="1280" loading="lazy"></figure>
+    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="10" style="--slap-rotate-from: 14deg; --slap-rotate-to: 4deg; --slap-delay: 0.08s"><img src="assets/portofolio/balok-lebar.jpg" alt="Modul Puluhan dan Satuan untuk angka 58 di layar lebar" width="1800" height="1280" loading="lazy"></figure>
+    <div class="fd-note" data-8b-motion="peel" data-turn="8"><p class="m-text-6">Untuk guru</p><p class="m-text">Setiap modul punya sampul berisi tujuan pembelajaran, cara memakai, dan catatan untuk guru.</p></div>
+  </div>
+</section>
+
+<!-- dokumentasi kegiatan: heading, intro and five sticker photos with taped captions that slap in as they arrive -->
+<section id="dokumentasi" data-8b-section="dokumentasi kegiatan">
+  <div class="dk-head">
+    <h2 class="m-text-2">Dokumentasi<br>kegiatan</h2>
+    <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg>
+    <p class="m-text-7">Momen kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dari Al-Izhar Cup 2026 sampai foto bersama.</p>
+    <p class="m-text-4">seru bareng-bareng</p>
+  </div>
+  <ul class="dk-wall" data-8b-items=":scope > li">
+    <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -14deg; --slap-rotate-to: -3deg; --slap-delay: 0s"><img src="assets/portofolio/kegiatan-podium.jpg" alt="Tiga orang berpose di podium juara Al-Izhar Cup 2026 di depan spanduk acara" width="788" height="1400" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Al-Izhar Cup 2026</span><span class="m-text-5">di podium juara</span></p></li>
+    <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 12deg; --slap-rotate-to: 2deg; --slap-delay: .08s"><img src="assets/portofolio/kegiatan-panggung.jpg" alt="Empat orang berfoto di panggung Al-Izhar Cup 2026, dua di antaranya memakai kebaya" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Al-Izhar Cup 2026</span><span class="m-text-5">2–5 November</span></p></li>
+    <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s"><img src="assets/portofolio/kegiatan-foto-putih.jpg" alt="Foto bersama puluhan orang berbaju putih di depan gedung sekolah" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Foto bersama</span><span class="m-text-5">serba putih</span></p></li>
+    <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 14deg; --slap-rotate-to: 3deg; --slap-delay: .08s"><img src="assets/portofolio/kegiatan-kostum.jpg" alt="Foto bersama puluhan orang memakai kostum dan aksesori lucu di depan gedung sekolah" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Foto bersama</span><span class="m-text-5">berkostum seru</span></p></li>
+    <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -10deg; --slap-rotate-to: -1deg; --slap-delay: .16s"><img src="assets/portofolio/kegiatan-foto-bersama.jpg" alt="Foto bersama puluhan orang berpose ceria di depan gedung sekolah" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Foto bersama</span><span class="m-text-5">penuh tawa</span></p></li>
+  </ul>
+</section>
+
+<!-- daftar isi: five rows in a list, the first one highlighted, each with a number, name, subject badge, class and an open link (animation: scene:drops-marker) -->
+<section id="drops" data-8b-section="daftar isi">
+  <div class="ds-head">
+    <h2 class="m-text-2">Daftar<br>isi</h2>
+    <p class="m-text-7">Semua yang ada di dalam bahan ajar, siap dibuka langsung.</p>
+    <svg viewBox="0 0 120 50" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 143px"><path d="M4 10c30 4 70 12 100 30M88 42l18 0-6-16"/></svg>
+  </div>
+  <div class="ds-board">
+  <ol class="ds-list" data-8b-items=":scope > li">
+    <li class="ds-row" data-next><span class="ds-date m-text-3">01</span><span class="m-text-6">Puluhan &amp; Satuan: balok, permen, stik</span><span class="m-badge">Matematika</span><span class="ds-count m-text-5">Kelas 1–2 SD</span><a class="m-link" href="modul/puluhan-satuan/index.html"><span class="m-link__label">Buka</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+    <li class="ds-row"><span class="ds-date m-text-3">02</span><span class="m-text-6">Bandingkan Bilangan: bandingkan 2 bilangan</span><span class="m-badge">Matematika</span><span class="ds-count m-text-5">Kelas 1–2 SD</span><a class="m-link" href="modul/bandingkan-bilangan/index.html"><span class="m-link__label">Buka</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+    <li class="ds-row"><span class="ds-date m-text-3">03</span><span class="m-text-6">Kereta Bilangan: urutkan 5 bilangan</span><span class="m-badge">Matematika</span><span class="ds-count m-text-5">Kelas 1–2 SD</span><a class="m-link" href="modul/urutkan-bilangan/index.html"><span class="m-link__label">Buka</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+    <li class="ds-row"><span class="ds-date m-text-3">04</span><span class="m-text-6">Jelajah Tata Surya</span><span class="m-badge">IPAS</span><span class="ds-count m-text-5">Kelas 5–6 SD</span><a class="m-link" href="modul/tata-surya/index.html"><span class="m-link__label">Buka</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+    <li class="ds-row"><span class="ds-date m-text-3">05</span><span class="m-text-6">Mode pilot: terbang ke planet</span><span class="m-badge">IPAS</span><span class="ds-count m-text-5">Kelas 5–6 SD</span><a class="m-link" href="modul/tata-surya/belajar.html"><span class="m-link__label">Buka</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+  </ol>
+  <span class="ds-mark" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- questions: heading splash with an email link beside five native details questions -->
+<section id="faq" data-8b-section="tanya jawab">
+  <div class="fq-splash" data-8b-motion="slap" data-turn="-8" style="--slap-rotate-from: -8deg; --slap-rotate-to: 0deg; --slap-delay: 0s">
+    <svg class="fq-bg" viewBox="0 0 420 420" preserveAspectRatio="none" aria-hidden="true"><path d="M376.1 189.1C374.8 212.9 360 241.4 349 273.7C338 306 342.2 335.1 321.2 350.5C300.1 366 270.7 337.5 243.7 350.9C216.7 364.3 213.5 424.5 186.3 417.5C159 410.5 129.6 346.4 107.3 315.9C84.9 285.3 86.4 287.2 74.5 264.7C62.6 242.3 51 232.1 47.9 203.6C44.7 175.1 42.3 145.6 58.7 122.3C75.2 99.1 103.6 101 130.3 87.5C157 74 170.4 66.2 192.3 54.8C214.1 43.4 215.7 29.1 239.7 30.7C263.6 32.2 289 37.8 312.1 62.7C335.2 87.5 342.5 129.8 355.3 155.1C368.1 180.4 377.4 165.4 376.1 189.1Z"/></svg>
+    <h2 class="m-text-2">Tanya<br>saja</h2>
+    <svg class="fq-arrow" viewBox="0 0 90 40" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="82.5%" style="--scrawl-len: 118px"><path d="M4 30c24-14 46-18 76-14M66 4l14 12-14 12"/></svg>
+    <a class="m-link" href="https://wa.me/6282298976569"><span class="m-link__label">Chat WhatsApp</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+  </div>
+  <div class="fq-list" data-8b-items=":scope > details">
+    <details><summary><span class="m-text-6">Perlu akun atau login?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Tidak. Murid langsung bisa memakai bahan ajar tanpa mendaftar, dan tidak ada data murid yang disimpan.</p></details>
+    <details><summary><span class="m-text-6">Bisa dipakai tanpa internet?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Bisa, setelah dibuka sekali saat online. Modul Jelajah Tata Surya perlu internet pada pembukaan pertama untuk memuat model 3D dan gambar planet.</p></details>
+    <details><summary><span class="m-text-6">Perangkat apa saja yang bisa dipakai?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">HP, tablet, laptop, dan proyektor kelas, cukup lewat browser. Bahan ajar juga bisa dipasang ke layar utama HP seperti aplikasi.</p></details>
+    <details><summary><span class="m-text-6">Kenapa suaranya tidak keluar?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Kesimpulan dibacakan dengan suara bahasa Indonesia bawaan perangkat. Jika belum ada, pasang “Bahasa Indonesia” di pengaturan Text-to-Speech, atau buka lewat Chrome atau Edge yang tersambung internet.</p></details>
+    <details><summary><span class="m-text-6">Kenapa bendanya hanya satu warna?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Dalam matematika, benda konkret yang dihitung sebaiknya seragam, supaya murid fokus pada banyaknya, bukan pada warnanya.</p></details>
+  </div>
+</section>
+
+<!-- kontak: a giant "Sapa saya" over five taped strips (nama, panggilan, bidang, email, WhatsApp) and a screenshot (animation: scene:contact-say) -->
+<section id="contact" data-8b-section="kontak">
+  <h2 class="ct-say m-text-2" style="--len:9">Sapa saya<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg></h2>
+  <ul class="ct-tapes" data-8b-items=":scope > li">
+    <li class="m-tape"><span class="m-text-5">Nama lengkap</span><span class="m-text-6">Sulistyowati</span></li>
+    <li class="m-tape"><span class="m-text-5">Panggilan</span><span class="m-text-6">Sulis</span></li>
+    <li class="m-tape"><span class="m-text-5">Bidang</span><span class="m-text-6">Bahan ajar interaktif untuk SD</span></li>
+    <li class="m-tape"><span class="m-text-5">WhatsApp</span><a class="m-text-6" href="https://wa.me/6282298976569">+62 822-9897-6569</a></li>
+    <li class="m-tape"><span class="m-text-5">Instagram</span><a class="m-text-6" href="https://www.instagram.com/slsstw/">@slsstw</a></li>
+  </ul>
+  <figure class="ct-photo m-sticker"><img src="assets/portofolio/sampul-puluhan.jpg" alt="Sampul modul Puluhan dan Satuan" width="1800" height="1280" loading="lazy"></figure>
+</section>
+</main>
+
+<!-- footer: wordmark, tagline, five links, copyright with the Design: 8B credit -->
+<footer id="footer" data-8b-section="footer">
+  <a class="ft-logo" href="#process" aria-label="Sulis, kembali ke atas"><span class="m-text-3">Sulis</span><span data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 117px"><svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6c18-4 30 3 48 0s34-4 66 1"/></svg></span></a>
+  <p class="m-text-6">Belajar dari benda yang bisa dihitung.</p>
+  <nav aria-label="Kaki halaman">
+    <a class="m-link" href="#process"><span class="m-link__label">Proses</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="#crew"><span class="m-link__label">Karya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="#drops"><span class="m-link__label">Daftar isi</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="#dokumentasi"><span class="m-link__label">Kegiatan</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="#faq"><span class="m-link__label">Tanya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="bahan-ajar.html"><span class="m-link__label">Bahan ajar</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+  </nav>
+  <div class="ft-social">
+    <a class="m-link" href="https://www.instagram.com/slsstw/"><span class="m-link__label">Instagram</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+    <a class="m-link" href="https://wa.me/6282298976569"><span class="m-link__label">WhatsApp</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+  </div>
+  <p class="ft-copy m-text-5">© 2026 Sulistyowati · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
+</footer>
+
+<script data-8b-part="section-script:nav">
+(() => {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const sheet = nav.querySelector('.nav-sheet'), open = nav.querySelector('.nav-menu'), close = nav.querySelector('.nav-close');
+  const setOpen = state => {
+    if (state) { sheet.setAttribute('data-open', ''); window.motionKit?.wheel?.stop(); close.focus(); }
+    else { sheet.removeAttribute('data-open'); window.motionKit?.wheel?.start(); }
+    open.setAttribute('aria-expanded', String(state));
+  };
+  open.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => { setOpen(false); open.focus(); });
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.hasAttribute('data-open')) { setOpen(false); open.focus(); } });
+  let last = scrollY, travel = 0;
+  const onScroll = () => {
+    const y = scrollY, d = y - last;
+    last = y;
+    if (y > 8) nav.setAttribute('data-scrolled', ''); else nav.removeAttribute('data-scrolled');
+    if (d === 0) return;
+    travel = Math.sign(d) === Math.sign(travel) ? travel + d : d;
+    if (y < 140 || travel < -12) nav.removeAttribute('data-hidden');
+    else if (travel > 12 && !nav.contains(document.activeElement)) nav.setAttribute('data-hidden', '');
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  nav.addEventListener('focusin', () => nav.removeAttribute('data-hidden'));
+})();
+</script>
+
+
+
+
+<script data-8b-part="motion-kit">
+(() => {
+const live = document.documentElement.hasAttribute('data-8b-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
+};
+const realign = () => document.getAnimations().forEach(animation => {
+if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+});
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+requestAnimationFrame(realign);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts?.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
+return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+const kit = window.motionKit;
+kit.track = () => {};
+if (!kit.live) return;
+const named = { top: 0, center: 0.5, bottom: 1 };
+const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
+kit.track = (element, start, end, fn) => {
+const [s0, v0] = point(start), [s1, v1] = point(end);
+let queued = false;
+const run = () => {
+queued = false;
+const box = element.getBoundingClientRect(), vh = innerHeight;
+const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
+fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+};
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+kit.measure(run);
+};
+})();
+</script>
+<script data-8b-part="scene-script:process-track">
+motionKit.scene('process-track', () => {
+  const section = document.getElementById('process');
+  const track = section.querySelector('.pr-track'), steps = [...section.querySelectorAll('.pr-step')];
+  motionKit.measure(() => {
+    const run = Math.max(1, track.scrollWidth - innerWidth);
+    motionKit.set(section, { '--process-run': run + 'px' });
+    steps.forEach((step, i) => {
+      const start = step.offsetLeft - innerWidth * .96, end = step.offsetLeft + step.offsetWidth / 2 - innerWidth * .52;
+      const from = Math.min(run - 1, Math.max(0, start)), to = Math.max(from + 1, Math.min(run, end));
+      motionKit.set(step.querySelector('.pr-photo'), {
+        '--process-turn': (i % 2 ? 12 : -12) + 'deg',
+        '--process-left': (end - from) / (end - start),
+        '--process-rest': (end - to) / (end - start),
+        '--process-from': from + 'px',
+        '--process-to': to + 'px'
+      });
+    });
+  });
+});
+</script>
+<script data-8b-part="scene-script:crew-unpack">
+motionKit.scene('crew-unpack', () => {
+  const wall = document.querySelector('#crew .cw-wall'), items = [...wall.querySelectorAll('.cw-item')];
+  motionKit.measure(() => items.forEach(item => motionKit.set(item, {
+    '--crew-x': (wall.offsetWidth / 2 - (item.offsetLeft + item.offsetWidth / 2)) * .9 + 'px',
+    '--crew-y': (Math.min(wall.offsetHeight, innerHeight) / 2 - (item.offsetTop + item.offsetHeight / 2)) * .9 + 'px'
+  })));
+});
+</script>
+<script data-8b-part="scene-script:heavy-tour">
+motionKit.scene('heavy-tour', () => {
+  const section = document.getElementById('heavy');
+  const head = section.querySelector('.hv-head'), stage = section.querySelector('.hv-stage'), zoom = section.querySelector('.hv-zoom');
+  const items = [...section.querySelectorAll('.hv-item')], rings = [...section.querySelectorAll('.hv-marks ellipse')];
+  const S = 2.2, step = 1.6, duration = items.length * step + 1;
+  const pan = percent => Math.min(0, Math.max(100 - 100 * S, 100 * (.5 - percent / 100 * S))) + '%';
+  items.forEach((item, i) => motionKit.set(zoom, { ['--heavy-x' + i]: pan(+item.dataset.x), ['--heavy-y' + i]: pan(+item.dataset.y) }));
+  rings.forEach((ring, i) => motionKit.set(ring, { '--heavy-len': Math.ceil(ring.getTotalLength()) + 2 + 'px', '--heavy-ring': i }));
+  let before = 0, active = -1;
+  motionKit.measure(() => {
+    const place = head.offsetTop + head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom);
+    motionKit.set(section, { '--heavy-head': place + 'px', '--heavy-stage': stage.offsetHeight + 'px' });
+    before = place - parseFloat(getComputedStyle(stage).top);
+  });
+  const setActive = index => {
+    if (index === active) return;
+    items.forEach((item, i) => i === index ? item.setAttribute('data-active', '') : item.removeAttribute('data-active'));
+    active = index;
+  };
+  motionKit.track(section, 'top 0%', 'bottom 100%', progress => {
+    const time = (progress * (section.offsetHeight - innerHeight) - before) / (innerHeight * 3) * duration;
+    const index = Math.floor((time - .5) / step);
+    setActive(time > .5 && index < items.length && (time - .5) % step < step - .2 ? index : -1);
+  });
+});
+</script>
+<script data-8b-part="scene-script:drops-marker">
+motionKit.scene('drops-marker', () => {
+  const list = document.querySelector('#drops .ds-list'), mark = document.querySelector('#drops .ds-mark');
+  const rows = [...list.querySelectorAll('.ds-row')];
+  let current = -1, progress = 0, sweep;
+  const indexAt = value => Math.min(rows.length - 1, Math.max(0, Math.floor(value * rows.length)));
+  const rest = index => ({ y: rows[index].offsetTop + 'px', height: rows[index].offsetHeight / (mark.offsetHeight || 100) });
+  const write = ({ y, height }) => motionKit.set(mark, { translate: '0px ' + y, scale: '1 ' + height });
+  motionKit.measure(() => {
+    sweep?.cancel();
+    current = indexAt(progress);
+    write(rest(current));
+  });
+  motionKit.track(list, 'top 62%', 'bottom 42%', value => {
+    progress = value;
+    const index = indexAt(value);
+    if (index === current) return;
+    current = index;
+    const style = getComputedStyle(mark), [width, height = width] = style.scale.split(' '), y = style.translate;
+    const to = rest(index), next = '0px ' + to.y;
+    sweep?.cancel();
+    write(to);
+    sweep = mark.animate([
+      { translate: y, scale: width + ' ' + height, transformOrigin: '100% 0%', easing: 'cubic-bezier(.55, .055, .675, .19)', offset: 0 },
+      { translate: y, scale: '0 ' + height, transformOrigin: '100% 0%', offset: .32 },
+      { translate: next, scale: '0 ' + to.height, transformOrigin: '0% 0%', easing: 'cubic-bezier(.165, .84, .44, 1)', offset: .32 },
+      { translate: next, scale: '1 ' + to.height, transformOrigin: '0% 0%', offset: 1 }
+    ], 500);
+  });
+});
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => { /* tetap jalan tanpa offline */ });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+# Sulis · Portofolio & Bahan Ajar Interaktif
+
+Web portofolio Sulistyowati (Sulis) beserta kumpulan modul bahan ajar untuk murid SD. Dibuat dari *PRD: Bahan Ajar* (client: Sulis, 22 Desember 2026).
+
+Alurnya:
+
+- **Portofolio** (`index.html`) → kenalan, proses, rak karya, daftar isi, tanya jawab, kontak.
+- **Rak bahan ajar** (`bahan-ajar.html`) → pintu masuk untuk murid dan kelas; juga halaman pembuka saat aplikasi dipasang di HP.
+- **Sampul modul** (mapel, kelas, tujuan pembelajaran, cara menggunakan, catatan guru) → **Mulai Belajar** (isi modul).
+
+## Portofolio
+
+Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll CSS tanpa library, plus skrip kecil bawaan template. Struktur, kelas, dan atribut `data-8b-*` dipertahankan supaya semua animasinya tetap jalan; hanya teks, tautan, dan gambar yang diganti.
+
+| Bagian template | Isi di portofolio |
+|---|---|
+| Sketch to stitch (strip 4 langkah) | "Halo, saya Sulis" + 4 langkah membuat bahan ajar |
+| The crew wall (6 stiker) | Rak karya: Puluhan & Satuan (balok), permen & stik, Bandingkan Bilangan, Jelajah Tata Surya, kartu planet, Kereta Bilangan — tiap stiker membuka modulnya |
+| Made heavy (tur zoom 4 titik) | Lihat lebih dekat: kotak Keping, Puluhan, Satuan, Kesimpulan untuk angka 23 |
+| The brighter fund | Belajar di mana saja (tanpa akun, bisa offline) |
+| *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
+| Drop calendar | Daftar isi: 5 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Jelajah Tata Surya, mode pilot) yang langsung membuka modul |
+| Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |
+| Say hi | Sapa saya: nama, panggilan, bidang, WhatsApp +62 822-9897-6569, Instagram @slsstw |
+
+Kontak juga ada di splash "Tanya saja" (Chat WhatsApp) dan di footer (Instagram, WhatsApp). Tidak ada alamat email.
+
+Gambar `kegiatan-*.jpg` di `assets/portofolio/` adalah foto dokumentasi dari Sulis (diperkecil ke 1400 px). Gambar lainnya adalah screenshot modul asli. Untuk membuat ulang setelah modul berubah, buka modul dengan `?foto=1` (hanya ilustrasi dan kesimpulan), misalnya `modul/puluhan-satuan/belajar.html?angka=23&gambar=balok&langsung=1&foto=1`.
+
+### Tautan langsung ke modul Puluhan & Satuan
+
+`belajar.html?angka=23&gambar=permen` langsung menjalankan animasi angka 23 dengan gambar permen. `gambar` bisa `balok`, `permen`, atau `stik`; tambahkan `&langsung=1` untuk melewati animasi.
+
+| Modul | Mapel · Kelas | Folder |
+|---|---|---|
+| Puluhan & Satuan | Matematika · Kelas 1–2 SD (Fase A) | `modul/puluhan-satuan/` |
+| Bandingkan Bilangan (membandingkan 2 bilangan) | Matematika · Kelas 1–2 SD (Fase A) | `modul/bandingkan-bilangan/` |
+| Kereta Bilangan (mengurutkan bilangan) | Matematika · Kelas 1–2 SD (Fase A) | `modul/urutkan-bilangan/` |
+| Jelajah Tata Surya | IPAS · Kelas 5–6 SD (Fase C) | `modul/tata-surya/` |
+
+## Modul Bandingkan Bilangan
+
+Dua kartu bilangan acak 1–99 dibagikan berdampingan (dengan animasi kartu dibalik). Murid memilih satu dari tiga **kalimat matematika** — “47 lebih besar dari 23”, “47 lebih kecil dari 23”, “47 sama dengan 23” — tanpa simbol matematika.
+
+- **Benar**: kartu bilangan yang lebih besar melompat dan disorot kuning (keduanya bila sama), kalimat yang benar tampil besar, konfeti, dan kalimat dibacakan dalam bahasa Indonesia (hanya suara bahasa Indonesia).
+- **Salah**: tombol bergoyang merah dan tidak bisa dipilih lagi, kedua kartu bergoyang, murid mencoba kalimat lain. Bintang 3/2/1 sesuai pilihan ke berapa.
+- **Bantuan** menyalakan balok (batang puluhan, kotak satuan, satu warna) dan menjelaskan dengan kata-kata: bandingkan puluhan dulu, lalu satuan.
+- Soal acak: sekitar 15% kedua bilangan sama persis, sekitar 35% puluhannya sama, sisanya bebas. Semua bilangan satu warna.
+
+## Modul Kereta Bilangan
+
+Setiap ronde berisi 5 bilangan acak berbeda dari 1–99. Murid mengisi 5 gerbong kereta sesuai urutan, **terkecil → terbesar** atau **terbesar → terkecil**.
+
+- **Ketuk** kartu untuk memasukkannya ke gerbong kosong berikutnya; ketuk kartu di gerbong untuk mengembalikannya ke meja. **Seret** kartu ke gerbong tertentu; kalau gerbong sudah terisi, kedua kartu bertukar tempat.
+- **Periksa**: kartu yang benar memantul hijau dengan nada naik; kartu yang salah bergoyang merah lalu kembali ke meja.
+- **Benar semua**: peluit kereta, asap, gerbong melompat bergelombang, konfeti, bintang (3/2/1 sesuai jumlah percobaan), dan ucapan singkat “Hebat! Urutannya sudah benar.” (hanya memakai suara bahasa Indonesia). Sesuai permintaan client, tidak ada kesimpulan tertulis dan tidak ada tanda matematika `<` / `>`.
+- Semua bilangan di kartu memakai **satu warna**.
+- **Main lagi**: kereta berangkat keluar layar, lalu kereta kosong datang membawa 5 bilangan baru.
+- **Bantuan** menunjuk kartu yang seharusnya masuk ke gerbong pertama yang belum benar. **Puluhan & satuan** menampilkan batang (puluhan) dan titik (satuan) di setiap kartu.
+- Bilangan acak sering dibuat punya puluhan yang sama (misalnya 21, 26, 29) agar murid juga membandingkan satuan, dan tidak pernah muncul dalam keadaan sudah terurut.
+
+## Modul Puluhan & Satuan
+
+| PRD | Yang dibuat |
+|---|---|
+| F-01 Input angka | Kolom angka besar (keyboard angka di HP). Hanya menerima bilangan bulat 1–99. |
+| F-02 Ilustrasi | Tiga kotak: **Keping** (atas) berisi semua keping satuan sebanyak angka yang diketik, **Puluhan** (kiri) dan **Satuan** (kanan). 1 batang = 10 balok **disusun ke atas**. Kotak satuan punya cetakan putus-putus berisi 10 tempat. Semua benda dalam satu ilustrasi memakai **satu warna yang sama** (benda konkret harus seragam). |
+| F-03 Animasi | Keping **pindah satu per satu** dari kotak Keping ke kotak Satuan dan tersusun ke atas, disertai angka hitungan dan bunyi "pop". Begitu tersusun 10, batang itu **pindah ke kotak Puluhan** ("10 satuan = 1 puluhan"), begitu seterusnya sampai sisa satuan tinggal di kotak Satuan. Pemindahan makin cepat di puluhan berikutnya. Ada tombol "Tampilkan langsung" untuk melewati animasi. |
+| Interaktif | Tombol **− / +** mengubah angka satu per satu: keping baru muncul di kotak Keping lalu pindah ke Satuan; saat dikurangi dari puluhan bulat, 1 batang kembali ke kotak Satuan lalu satu keping diambil. **Ketuk batang/toples** untuk menghitung isinya 1–10, ketuk tumpukan satuan untuk menghitung satuan. |
+| Suara | Saat benda diketuk untuk dihitung, tiap benda berbunyi "pop" dengan nada yang naik. Setelah 1 toples/batang selesai dihitung, terdengar "10 permen dalam satu toples" (atau "10 balok dalam satu batang"). Kesimpulan dibacakan setelah animasi selesai dan setelah angka diubah dengan − / +, dan bisa diulang lewat tombol "Dengarkan". Tombol "Suara nyala/mati" untuk kelas yang perlu tenang. Efek suara dibuat langsung oleh browser (tanpa file, tetap jalan offline). Ucapan **hanya** memakai suara bahasa Indonesia bawaan perangkat, dan angka diucapkan sebagai kata ("dua puluh tiga"). Jika perangkat tidak punya suara bahasa Indonesia, kesimpulan tidak dibacakan (tidak memakai logat Inggris) dan muncul catatan cara memasangnya. |
+| F-04 Penjelasan | Menampilkan **kedua format**: "58 terdiri dari 5 puluhan dan 8 satuan" dan "50 + 8 = 58". |
+| F-05 Pilihan ilustrasi | Tiga pilihan: **Balok** (mirip lego, tanpa nama/logo LEGO; 1 batang = 10 balok), **Permen** (1 toples berisi 10 permen), dan **Stik** (stik es krim; 10 stik diikat karet = 1 ikat). Pilihan diingat di perangkat. |
+| Bagian 7 Salah ketik | Ilustrasi disembunyikan dan muncul pesan ramah anak, misalnya "Pakai angka bulat saja, tanpa koma, ya." |
+| Bagian 7 Offline | Setelah dibuka sekali saat online, aplikasi bisa dipakai penuh tanpa internet (PWA + service worker) dan bisa dipasang ke layar utama HP. |
+| Bagian 8 Tampilan | Mobile dulu, tetap rapi di desktop. Warna brand #24ecf0. |
+
+## Modul Jelajah Tata Surya
+
+Diambil dari repo [AnfalBlank/educationmanggala](https://github.com/AnfalBlank/educationmanggala) (*Solar Explorer* karya Aji Prakoso, lisensi MIT; salinan lisensinya di `modul/tata-surya/LICENSE.txt`). Model 3D Matahari, 8 planet, Pluto, 12 bulan besar, sabuk asteroid, kartu data yang bisa dibacakan, dan mode pilot.
+
+`modul/tata-surya/belajar.html` adalah file `index.html` hasil build repo tersebut, dengan perubahan kecil:
+
+- Memakai manifest dan service worker pusat (`../../manifest.webmanifest`, `../../sw.js`), bukan miliknya sendiri.
+- Bahasa Indonesia dipilih otomatis (layar pilih bahasa dilewati); murid tetap bisa ganti lewat tombol ID / EN.
+- Tombol **‹** di kiri atas untuk kembali ke sampul modul.
+
+Three.js dan gambar planet dimuat dari CDN jsdelivr, jadi **pembukaan pertama butuh internet**. Setelah itu disimpan oleh service worker dan modul bisa dipakai offline.
+
+Untuk memperbarui dari repo aslinya: ambil `index.html` terbaru dari repo, simpan sebagai `modul/tata-surya/belajar.html`, lalu ulangi tiga perubahan di atas.
+
+## Yang dibuang dari PRD dan alasannya
+
+- **Login & manajemen akun admin (F-06, Bagian 2).** Aplikasi tidak menyimpan data murid apa pun, jadi login tidak melindungi apa-apa. Login juga bertabrakan dengan syarat offline (Bagian 10, baris "Konsistensi") dan menambah server, database, serta panel admin hanya untuk 3 pengguna. Tanpa login, murid langsung bisa belajar dan aplikasi cukup di-hosting sebagai file statis.
+- **Data, laporan, ekspor, migrasi (Bagian 5).** Tidak ada data yang dikelola.
+- **Notifikasi, transaksi/pembayaran, pembatalan, riwayat perubahan (Bagian 10).** Pertanyaan template yang tidak relevan untuk aplikasi ini.
+- **Mode latihan/kuis.** Tetap di luar lingkup sesuai Bagian 3 dan 9.
+
+Jika nanti client tetap butuh login (misalnya untuk mencatat progres murid), itu diperlakukan sebagai *change request*.
+
+## Struktur file
+
+```
+index.html                         Portofolio Sulis (template Scrawl, 8B)
+bahan-ajar.html                    Rak bahan ajar: daftar modul
+assets/modul.css                   Gaya rak bahan ajar & sampul
+assets/portofolio/                 Screenshot modul untuk portofolio
+CREDITS.md, LICENSE-8B.txt         Kredit template, font, dan modul
+sw.js                              Service worker pusat (offline semua modul)
+manifest.webmanifest               Data PWA (nama, ikon, warna)
+assets/ikon/                       Favicon (foto Sulis, bulat) dan ikon aplikasi 180/192/512 px
+
+modul/puluhan-satuan/index.html    Sampul modul
+modul/puluhan-satuan/belajar.html  Isi modul
+modul/puluhan-satuan/style.css     Tampilan isi modul
+modul/puluhan-satuan/app.js        Validasi, ilustrasi, animasi, suara
+
+modul/bandingkan-bilangan/index.html   Sampul modul
+modul/bandingkan-bilangan/belajar.html Isi modul (dua kartu bilangan)
+modul/bandingkan-bilangan/style.css    Tampilan
+modul/bandingkan-bilangan/app.js       Soal acak, kalimat, kartu, suara
+
+modul/urutkan-bilangan/index.html   Sampul modul
+modul/urutkan-bilangan/belajar.html Isi modul (kereta bilangan)
+modul/urutkan-bilangan/style.css    Tampilan
+modul/urutkan-bilangan/app.js       Acak, ketuk/seret, periksa, animasi, suara
+
+modul/tata-surya/index.html        Sampul modul
+modul/tata-surya/belajar.html      Isi modul (simulasi 3D, satu file)
+modul/tata-surya/icons/            Ikon modul
+modul/tata-surya/LICENSE.txt       Lisensi MIT Solar Explorer
+```
+
+Tidak perlu build, framework, atau database.
+
+### Menambah modul baru
+
+1. Buat folder `modul/<nama-modul>/` berisi `index.html` (sampul, salin dari modul lain) dan `belajar.html` (isi).
+2. Tambahkan kartunya di `bahan-ajar.html`, dan bila perlu barisnya di daftar isi portofolio (`index.html`, bagian `#drops`).
+3. Tambahkan file-filenya ke daftar `FILES` di `sw.js` dan naikkan `VERSI`.
+
+## Menjalankan di komputer
+
+```bash
+python -m http.server 8765
+```
+
+Lalu buka http://localhost:8765. (Membuka `index.html` langsung dari folder juga jalan, tetapi fitur offline hanya aktif lewat server.)
+
+## Deploy ke hosting client
+
+1. Upload semua file di atas ke folder publik hosting (misalnya `public_html`).
+2. Pastikan domain memakai **HTTPS**. Fitur offline tidak aktif tanpa HTTPS.
+3. Halaman selalu diambil terbaru saat online. Jika mengubah file CSS/JS atau gambar, naikkan `VERSI` di `sw.js` (misalnya `v14` → `v15`) agar perangkat murid ikut memperbaruinya.

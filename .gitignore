@@ -1,0 +1,7 @@
+# Pengaturan lokal editor/asisten
+.claude/
+
+# Berkas sistem
+Thumbs.db
+Desktop.ini
+.DS_Store

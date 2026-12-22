@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bandingkan Bilangan</title>
+  <meta name="description" content="Bahan ajar matematika: membandingkan dua bilangan 1–99 dengan kalimat matematika.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Bandingkan <span>Bilangan</span></h1>
+    <p class="sub">Bandingkan dua bilangan, lalu pilih kalimat yang benar.</p>
+  </header>
+
+  <main>
+    <section class="card kendali" aria-label="Pengaturan">
+      <span class="skor" id="skor">Soal 1 · ⭐ 0</span>
+      <button type="button" id="saklarBalok" class="pil" aria-pressed="false">🧱 Balok</button>
+      <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+    </section>
+
+    <section class="panggung" aria-label="Kartu bilangan">
+      <div class="meja-kartu">
+        <div class="kartu-bil" id="kartuKiri">
+          <div class="kartu-angka" id="angkaKiri"></div>
+          <div class="balok" id="balokKiri" aria-hidden="true"></div>
+        </div>
+        <div class="kartu-bil" id="kartuKanan">
+          <div class="kartu-angka" id="angkaKanan"></div>
+          <div class="balok" id="balokKanan" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="kalimat-hasil" id="kalimatHasil" hidden></p>
+    </section>
+
+    <section class="pilihan" id="pilihan" aria-label="Pilih kalimat yang benar"></section>
+
+    <p class="pesan" id="pesan" role="status" aria-live="polite"></p>
+
+    <div class="tombol-baris">
+      <button type="button" id="bantuan" class="pil">💡 Bantuan</button>
+      <button type="button" id="berikutnya" class="go" hidden>Soal berikutnya →</button>
+    </div>
+
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi kalimatnya tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+  </main>
+
+  <div class="konfeti" id="konfeti" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

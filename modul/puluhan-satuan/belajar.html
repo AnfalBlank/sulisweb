@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Puluhan &amp; Satuan</title>
+  <meta name="description" content="Bahan ajar matematika: memecah angka 1 sampai 99 menjadi puluhan dan satuan dengan ilustrasi.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Puluhan <span>&amp;</span> Satuan</h1>
+    <p class="sub">Ketik angka 1 sampai 99, lalu lihat isinya.</p>
+  </header>
+
+  <main>
+    <form id="form" class="card ask" novalidate autocomplete="off">
+      <label for="angka" class="ask-label">Angka kamu</label>
+      <div class="ask-row">
+        <input id="angka" name="angka" type="text" inputmode="numeric" maxlength="4"
+               placeholder="58" aria-describedby="pesan">
+        <button type="submit" class="go">Tunjukkan</button>
+      </div>
+      <p id="pesan" class="pesan" role="alert" hidden></p>
+
+      <div class="tema" role="radiogroup" aria-label="Pilih gambar">
+        <span class="tema-label">Gambar:</span>
+        <label><input type="radio" name="tema" value="balok" checked><span>Balok</span></label>
+        <label><input type="radio" name="tema" value="permen"><span>Permen</span></label>
+        <label><input type="radio" name="tema" value="stik"><span>Stik</span></label>
+        <button type="button" id="saklarSuara" class="saklar" aria-pressed="true">🔊 Suara nyala</button>
+      </div>
+    </form>
+
+    <section id="hasil" class="hasil" hidden aria-live="polite">
+      <div class="angka-baris">
+        <button type="button" id="kurang" class="langkah" aria-label="Kurangi 1">&minus;</button>
+        <div class="angka-besar" id="angkaBesar"></div>
+        <button type="button" id="tambah" class="langkah" aria-label="Tambah 1">+</button>
+      </div>
+
+      <div class="kolom card kotak-awal">
+        <h2>Keping <b id="hitungAwal">0</b></h2>
+        <div class="isi awal" id="isiAwal">
+          <p class="kosong" id="kosongAwal" hidden>Semua keping sudah dikelompokkan</p>
+        </div>
+      </div>
+
+      <div class="papan">
+        <p class="catatan" id="catatan" aria-live="polite"></p>
+        <div class="kolom card kolom-puluhan">
+          <h2>Puluhan <b id="hitungPuluhan">0</b></h2>
+          <div class="isi puluhan" id="isiPuluhan">
+            <p class="kosong" id="kosongPuluhan">Belum ada puluhan</p>
+          </div>
+        </div>
+        <div class="kolom card kolom-satuan">
+          <h2>Satuan <b id="hitungSatuan">0</b></h2>
+          <div class="isi satuan" id="isiSatuan">
+            <div class="slot" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="aturan" id="aturan"></p>
+
+      <button type="button" id="lewati" class="lewati">Tampilkan langsung</button>
+
+      <div class="penjelasan card" id="penjelasan" hidden>
+        <p class="kalimat" id="kalimat"></p>
+        <p class="rumus" id="rumus"></p>
+        <button type="button" id="dengar" class="dengar">🔊 Dengarkan</button>
+        <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi kesimpulan tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+      </div>
+      <p class="petunjuk" id="petunjuk"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

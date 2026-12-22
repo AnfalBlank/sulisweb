@@ -1,0 +1,268 @@
+:root {
+  --brand: #24ecf0;
+  --brand-deep: #0aa6aa;
+  --ink: #12323a;
+  --ink-soft: #4d6a71;
+  --bg: #f2fdfd;
+  --card: #ffffff;
+  --line: #cdeff0;
+  --tens-dark: #0d8f93;
+  --ones-dark: #c97c00;
+  --benar: #1f9d55;
+  --benar-bg: #e3f8ea;
+  --salah: #d64545;
+  --salah-bg: #fdecea;
+  --gerbong: #24ecf0;
+  --gerbong-gelap: #0aa6aa;
+
+  /* lebar satu gerbong: 5 gerbong + lokomotif muat di layar HP */
+  --w: clamp(48px, calc((100vw - 72px) / 6.25), 96px);
+  --kartu-w: calc(var(--w) - 8px);
+  --kartu-h: calc(var(--w) * 1.02);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.45;
+  padding: 0 16px calc(32px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+main, .top { max-width: 760px; margin: 0 auto; }
+
+.top { padding: 12px 0; text-align: center; }
+.top h1 { margin: 0; font-size: clamp(28px, 7vw, 40px); letter-spacing: -0.5px; }
+.top h1 span { color: var(--brand-deep); }
+.sub { margin: 4px 0 0; color: var(--ink-soft); }
+.kembali {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.card h2 { margin: 0 0 10px; font-size: 18px; }
+
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Pengaturan ---------- */
+.kendali { display: grid; gap: 10px; }
+.urutan { display: flex; flex-wrap: wrap; gap: 8px; }
+.urutan label { cursor: pointer; flex: 1 1 140px; }
+.urutan input { position: absolute; opacity: 0; pointer-events: none; }
+.urutan span {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.urutan input:checked + span { background: var(--brand); border-color: var(--brand-deep); color: var(--ink); }
+.urutan input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.kendali-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.skor { margin-right: auto; font-weight: 800; }
+
+.pil {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pil[aria-pressed="true"] { border-color: var(--brand-deep); background: var(--bg); }
+#saklarSuara[aria-pressed="false"] { color: var(--ink-soft); }
+
+.go {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--brand-deep);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+}
+.go:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-deep); }
+.go:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Meja kartu ---------- */
+.meja { margin-top: 12px; }
+.tumpukan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: calc(var(--kartu-h) + 8px);
+  padding: 4px 0;
+}
+.petunjuk { margin: 8px 0 0; text-align: center; color: var(--ink-soft); font-size: 14px; }
+
+.kartu {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: var(--kartu-w);
+  height: var(--kartu-h);
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.kartu:hover { background: #fffbe8; }
+.kartu .angka { font-size: calc(var(--w) * 0.42); font-weight: 900; line-height: 1; letter-spacing: 1px; }
+/* Semua bilangan memakai satu warna */
+.kartu .p, .kartu .s { color: var(--ink); }
+.kartu.seret { cursor: grabbing; z-index: 50; box-shadow: 0 14px 24px rgba(18, 50, 58, 0.25); }
+.kartu.benar { background: var(--benar-bg); border-color: var(--benar); box-shadow: 0 4px 0 var(--benar); }
+.kartu.salah { background: var(--salah-bg); border-color: var(--salah); box-shadow: 0 4px 0 var(--salah); }
+.kartu.sorot { background: #fff3c4; border-color: #e0a800; box-shadow: 0 4px 0 #e0a800; }
+
+/* Bantuan nilai tempat: batang = puluhan, titik = satuan */
+.kartu .nilai { display: none; align-items: flex-end; justify-content: center; gap: 1px; height: 12px; max-width: 90%; flex-wrap: wrap; }
+.bantu-nilai .kartu .nilai { display: flex; }
+.bantu-nilai .kartu .angka { font-size: calc(var(--w) * 0.34); }
+.nilai i { display: block; width: 3px; height: 11px; border-radius: 1px; background: var(--ink-soft); }
+.nilai em { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--ink-soft); }
+.nilai .jeda { width: 2px; background: none; }
+
+/* ---------- Kereta ---------- */
+.stasiun { position: relative; margin-top: 18px; padding: 0 0 6px; overflow: hidden; }
+.arah { margin: 0 0 6px; text-align: center; font-weight: 900; color: var(--ink-soft); }
+.arah b { color: var(--ink); }
+
+.kereta {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 26px;
+}
+.lokomotif { flex: none; width: calc(var(--w) * 1.2); height: auto; overflow: visible; }
+.roda-svg { transform-box: fill-box; transform-origin: center; }
+
+.gerbong { position: relative; flex: none; width: var(--w); display: grid; justify-items: center; }
+.gerbong .slot {
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) - 2px);
+  height: calc(var(--kartu-h) + 8px);
+  border: 2px dashed var(--brand-deep);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: rgba(36, 236, 240, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.gerbong.target .slot { background: rgba(36, 236, 240, 0.3); border-style: solid; }
+.gerbong .badan {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 0.34);
+  border-radius: 6px;
+  background: var(--gerbong);
+  box-shadow: inset 0 -5px 0 var(--gerbong-gelap);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: calc(var(--w) * 0.22);
+  color: var(--ink);
+}
+/* sambungan antar gerbong */
+.gerbong .badan::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 45%;
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2b3a40;
+}
+.gerbong .roda-baris { display: flex; justify-content: space-between; width: 72%; margin-top: -6px; }
+.roda {
+  width: calc(var(--w) * 0.26);
+  height: calc(var(--w) * 0.26);
+  border-radius: 50%;
+  background: #2b3a40;
+  border: 3px solid #2b3a40;
+  background-image: linear-gradient(#9fdfe1, #9fdfe1), linear-gradient(#9fdfe1, #9fdfe1);
+  background-size: 2px 100%, 100% 2px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.rel {
+  height: 10px;
+  margin-top: 2px;
+  border-top: 3px solid #6b7c80;
+  background: repeating-linear-gradient(90deg, #a98a63 0 6px, transparent 6px 22px);
+}
+
+.asap { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.asap span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #dfe9ea;
+}
+
+/* Roda berputar saat kereta berjalan */
+.jalan .roda, .jalan .roda-svg { animation: putar 0.5s linear infinite; }
+@keyframes putar { to { transform: rotate(-360deg); } }
+
+/* ---------- Tombol & pesan ---------- */
+.tombol-baris { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.tombol-baris .go { flex: 1 1 160px; max-width: 260px; }
+
+.pesan { min-height: 1.5em; margin: 12px 0 0; text-align: center; font-weight: 800; font-size: 17px; }
+.pesan.salah { color: var(--salah); }
+.pesan.benar { color: var(--benar); }
+
+/* ---------- Hasil ---------- */
+.hasil { margin-top: 14px; text-align: center; border-color: var(--brand); }
+.bintang { margin: 0; font-size: 34px; letter-spacing: 4px; }
+.info-suara { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+/* ---------- Konfeti ---------- */
+.konfeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 100; }
+.konfeti span { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; }

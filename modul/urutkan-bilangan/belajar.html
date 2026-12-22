@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Urutkan Bilangan</title>
+  <meta name="description" content="Bahan ajar matematika: mengurutkan 5 bilangan acak 1–99 dengan kereta bilangan.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Kereta <span>Bilangan</span></h1>
+    <p class="sub">Isi gerbong dengan kartu sesuai urutan, lalu periksa!</p>
+  </header>
+
+  <main>
+    <section class="card kendali" aria-label="Pengaturan">
+      <div class="urutan" role="radiogroup" aria-label="Urutan">
+        <label><input type="radio" name="urut" value="naik" checked><span>Terkecil → terbesar</span></label>
+        <label><input type="radio" name="urut" value="turun"><span>Terbesar → terkecil</span></label>
+      </div>
+      <div class="kendali-baris">
+        <span class="skor" id="skor">Ronde 1 · ⭐ 0</span>
+        <button type="button" id="saklarNilai" class="pil" aria-pressed="false">🔢 Puluhan &amp; satuan</button>
+        <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+      </div>
+    </section>
+
+    <section class="card meja">
+      <h2>Kartu bilangan</h2>
+      <div class="tumpukan" id="tumpukan" aria-label="Kartu yang belum diurutkan"></div>
+      <p class="petunjuk">Ketuk kartu untuk memasukkannya ke gerbong, atau seret ke gerbong yang kamu mau.</p>
+    </section>
+
+    <section class="stasiun" aria-label="Kereta">
+      <p class="arah" id="arah"></p>
+      <div class="kereta" id="kereta">
+        <svg class="lokomotif" viewBox="0 0 64 72" aria-hidden="true">
+          <rect x="34" y="14" width="28" height="6" rx="2" fill="#2b3a40"/>
+          <rect x="36" y="20" width="24" height="36" rx="3" fill="#e0533a"/>
+          <rect x="41" y="25" width="14" height="11" rx="2" fill="#cdeff0"/>
+          <rect x="4" y="34" width="36" height="22" rx="5" fill="#ff6b4a"/>
+          <rect x="9" y="20" width="9" height="15" rx="2" fill="#2b3a40"/>
+          <rect x="7" y="18" width="13" height="5" rx="2" fill="#2b3a40"/>
+          <circle cx="26" cy="40" r="3" fill="#ffd23f"/>
+          <polygon points="0,58 6,48 6,58" fill="#2b3a40"/>
+          <g class="roda-svg"><circle cx="16" cy="60" r="8" fill="#2b3a40"/><path d="M16 53v14M9 60h14" stroke="#9fdfe1" stroke-width="2"/></g>
+          <g class="roda-svg"><circle cx="34" cy="60" r="8" fill="#2b3a40"/><path d="M34 53v14M27 60h14" stroke="#9fdfe1" stroke-width="2"/></g>
+          <g class="roda-svg"><circle cx="52" cy="62" r="6" fill="#2b3a40"/><path d="M52 57v10M47 62h10" stroke="#9fdfe1" stroke-width="2"/></g>
+        </svg>
+        <div class="asap" id="asap" aria-hidden="true"></div>
+      </div>
+      <div class="rel" aria-hidden="true"></div>
+    </section>
+
+    <div class="tombol-baris">
+      <button type="button" id="bantuan" class="pil">💡 Bantuan</button>
+      <button type="button" id="kosongkan" class="pil">↩ Kosongkan</button>
+      <button type="button" id="periksa" class="go" disabled>Periksa</button>
+    </div>
+
+    <p class="pesan" id="pesan" role="status" aria-live="polite"></p>
+
+    <section class="card hasil" id="hasil" hidden>
+      <p class="bintang" id="bintang" aria-hidden="true"></p>
+      <div class="tombol-baris">
+        <button type="button" id="lagi" class="go">Main lagi →</button>
+      </div>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi hasilnya tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+  </main>
+
+  <div class="konfeti" id="konfeti" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

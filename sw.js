@@ -1,0 +1,119 @@
+// Service worker untuk semua modul bahan ajar.
+// - Halaman: ambil dari jaringan dulu agar pembaruan langsung terlihat; kalau offline pakai salinan tersimpan.
+// - File aplikasi: pakai salinan tersimpan (cepat & offline), lalu perbarui diam-diam.
+// - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya, serta font portofolio
+//   (Google Fonts): disimpan saat pertama kali dimuat.
+// Naikkan VERSI bila daftar FILES berubah.
+var VERSI = "v21";
+var CACHE = "bahan-ajar-" + VERSI;
+var CACHE_CDN = "bahan-ajar-cdn-v1";
+var HOST_CDN = ["cdn.jsdelivr.net", "fonts.gstatic.com"];
+var FILES = [
+  "./",
+  "index.html",
+  "bahan-ajar.html",
+  "manifest.webmanifest",
+  "assets/ikon/favicon.png",
+  "assets/ikon/apple-touch-icon.png",
+  "assets/ikon/icon-192.png",
+  "assets/ikon/icon-512.png",
+  "assets/modul.css",
+  "modul/puluhan-satuan/index.html",
+  "modul/puluhan-satuan/belajar.html",
+  "modul/puluhan-satuan/style.css",
+  "modul/puluhan-satuan/app.js",
+  "modul/urutkan-bilangan/index.html",
+  "modul/urutkan-bilangan/belajar.html",
+  "modul/urutkan-bilangan/style.css",
+  "modul/urutkan-bilangan/app.js",
+  "modul/bandingkan-bilangan/index.html",
+  "modul/bandingkan-bilangan/belajar.html",
+  "modul/bandingkan-bilangan/style.css",
+  "modul/bandingkan-bilangan/app.js",
+  "modul/tata-surya/index.html",
+  "modul/tata-surya/belajar.html",
+  "modul/tata-surya/icons/icon-192.png",
+  "modul/tata-surya/icons/apple-touch-icon.png",
+  "assets/portofolio/animasi.jpg",
+  "assets/portofolio/balok-23.jpg",
+  "assets/portofolio/balok-lebar.jpg",
+  "assets/portofolio/permen-47.jpg",
+  "assets/portofolio/permen-lebar.jpg",
+  "assets/portofolio/planet-kartu.jpg",
+  "assets/portofolio/rak.jpg",
+  "assets/portofolio/sampul-puluhan.jpg",
+  "assets/portofolio/sampul-tujuan.jpg",
+  "assets/portofolio/tata-surya-hp.jpg",
+  "assets/portofolio/tata-surya.jpg",
+  "assets/portofolio/tur-23.jpg",
+  "assets/portofolio/kereta-bilangan.jpg",
+  "assets/portofolio/bandingkan-bilangan.jpg",
+  "assets/portofolio/kegiatan-podium.jpg",
+  "assets/portofolio/kegiatan-panggung.jpg",
+  "assets/portofolio/kegiatan-foto-putih.jpg",
+  "assets/portofolio/kegiatan-kostum.jpg",
+  "assets/portofolio/kegiatan-foto-bersama.jpg"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(
+    caches.open(CACHE)
+      // cache: "reload" melewati cache HTTP browser, supaya versi baru benar-benar terunduh
+      .then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) {
+        return k !== CACHE && k !== CACHE_CDN;
+      }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function simpan(namaCache, req, res) {
+  if (res && res.ok) {
+    var salinan = res.clone();
+    caches.open(namaCache).then(function (c) { c.put(req, salinan); });
+  }
+  return res;
+}
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+
+  if (HOST_CDN.indexOf(url.hostname) !== -1) {
+    e.respondWith(
+      caches.match(req).then(function (ada) {
+        return ada || fetch(req).then(function (res) { return simpan(CACHE_CDN, req, res); });
+      })
+    );
+    return;
+  }
+
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then(function (res) { return simpan(CACHE, req, res); }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (ada) {
+          return ada || caches.match(new URL("index.html", self.registration.scope).href);
+        });
+      })
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(function (ada) {
+      var jaringan = fetch(req).then(function (res) { return simpan(CACHE, req, res); })
+        .catch(function () { return ada; });
+      return ada || jaringan;
+    })
+  );
+});
