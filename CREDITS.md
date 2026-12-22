@@ -2,7 +2,7 @@
 
 ## Portofolio (`index.html`)
 
-- Desain dan animasi: template *Scrawl* (streetwear brand website template) karya 8B, https://8b.com/templates/scrawl/ — lisensi MIT, salinan di `LICENSE-8B.txt`. Tautan "Design: 8B" di footer dipertahankan.
+- Desain dan animasi: template *Scrawl* (streetwear brand website template) karya 8B, https://8b.com/templates/scrawl/ — lisensi MIT, salinan di `LICENSE-8B.txt`. Atas permintaan pemilik situs, tautan "Design: 8B" di footer dihapus; kredit tetap tercantum di sini dan di komentar kepala `index.html`.
 - Font dari Google Fonts (SIL Open Font License 1.1): Playpen Sans, Host Grotesk, Playwrite US Modern.
 - Semua gambar di `assets/portofolio/` adalah screenshot bahan ajar di proyek ini sendiri (tidak memakai foto Unsplash dari template).
 
