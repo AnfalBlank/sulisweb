@@ -338,7 +338,7 @@ button, input { font: inherit; color: inherit; }
 <style data-8b-part="section:profil">
 @layer sections {
 /* tentang saya */
-#tentang { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px 64px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#tentang { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 48px 64px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
 #tentang .tt-side { display: grid; gap: 26px; justify-items: start; }
 #tentang .tt-photo { width: min(100%, 360px); aspect-ratio: 1; rotate: var(--slap-rotate-to, -3deg); }
 #tentang .tt-photo img { object-position: 50% 20%; }
@@ -349,14 +349,17 @@ button, input { font: inherit; color: inherit; }
 #tentang .tt-tapes .m-tape:nth-child(1) { background: var(--color-4); }
 #tentang .tt-tapes .m-text-5 { color: var(--color-8); }
 #tentang .tt-tapes .m-tape:nth-child(1) .m-text-5 { color: var(--color-2); }
-#tentang .tt-text { display: grid; gap: 22px; justify-items: start; max-width: 68ch; }
+#tentang .tt-text { display: grid; gap: 22px; justify-items: start; }
 #tentang .tt-text .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
-#tentang .tt-text > svg { width: 60%; height: 14px; margin-top: -10px; fill: none; stroke: var(--color-3); stroke-width: 4; stroke-linecap: round; }
+#tentang .tt-text > svg { width: min(60%, 330px); height: 14px; margin-top: -10px; fill: none; stroke: var(--color-3); stroke-width: 4; stroke-linecap: round; }
 #tentang .tt-text .m-text-4 { transform: rotate(-3deg); }
 @media (max-width: 899px) {
   #tentang { grid-template-columns: minmax(0, 1fr); }
   #tentang .tt-text { order: -1; }
+  #tentang .tt-side, #tentang .tt-tapes { justify-items: center; }
   #tentang .tt-photo { width: min(72%, 300px); }
+  #tentang .tt-tapes .m-tape { text-align: center; }
+  #tentang .tt-tapes .m-tape:nth-child(even) { margin-left: 0; }
 }
 
 /* pengalaman */
