@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
 //   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v24";
+var VERSI = "v25";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net"];
@@ -64,7 +64,16 @@ var FILES = [
   "assets/portofolio/kegiatan-panggung.jpg",
   "assets/portofolio/kegiatan-foto-putih.jpg",
   "assets/portofolio/kegiatan-kostum.jpg",
-  "assets/portofolio/kegiatan-foto-bersama.jpg"
+  "assets/portofolio/kegiatan-foto-bersama.jpg",
+  "assets/portofolio/foto-sulis.jpg",
+  // Sertifikat: hanya versi kecil; versi besar disimpan saat pertama kali dibuka.
+  "assets/sertifikat/kecil-2020-itpln-data-science.jpg",
+  "assets/sertifikat/kecil-2020-acer-new-learning-norm.jpg",
+  "assets/sertifikat/kecil-2018-unj-microteaching.jpg",
+  "assets/sertifikat/kecil-2016-pmi-pertolongan-pertama.jpg",
+  "assets/sertifikat/kecil-2015-early-language-workshop.jpg",
+  "assets/sertifikat/kecil-2015-unj-mpa-pgpaud.jpg",
+  "assets/sertifikat/kecil-2013-bpbd-penanggulangan-bencana.jpg"
 ];
 
 self.addEventListener("install", function (e) {

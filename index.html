@@ -335,6 +335,98 @@ button, input { font: inherit; color: inherit; }
 }
 }
 </style>
+<style data-8b-part="section:profil">
+@layer sections {
+/* tentang saya */
+#tentang { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px 64px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#tentang .tt-side { display: grid; gap: 26px; justify-items: start; }
+#tentang .tt-photo { width: min(100%, 360px); aspect-ratio: 1; rotate: var(--slap-rotate-to, -3deg); }
+#tentang .tt-photo img { object-position: 50% 20%; }
+#tentang .tt-tapes { display: grid; gap: 14px; justify-items: start; }
+#tentang .tt-tapes .m-tape { display: grid; gap: 2px; padding: 12px 20px 14px; box-shadow: var(--shadow-1); }
+#tentang .tt-tapes .m-tape:nth-child(odd) { transform: rotate(-2deg); }
+#tentang .tt-tapes .m-tape:nth-child(even) { transform: rotate(1.5deg); margin-left: 8%; }
+#tentang .tt-tapes .m-tape:nth-child(1) { background: var(--color-4); }
+#tentang .tt-tapes .m-text-5 { color: var(--color-8); }
+#tentang .tt-tapes .m-tape:nth-child(1) .m-text-5 { color: var(--color-2); }
+#tentang .tt-text { display: grid; gap: 22px; justify-items: start; max-width: 68ch; }
+#tentang .tt-text .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
+#tentang .tt-text > svg { width: 60%; height: 14px; margin-top: -10px; fill: none; stroke: var(--color-3); stroke-width: 4; stroke-linecap: round; }
+#tentang .tt-text .m-text-4 { transform: rotate(-3deg); }
+@media (max-width: 899px) {
+  #tentang { grid-template-columns: minmax(0, 1fr); }
+  #tentang .tt-text { order: -1; }
+  #tentang .tt-photo { width: min(72%, 300px); }
+}
+
+/* pengalaman */
+#pengalaman { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 40px 56px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#pengalaman .pg-head { display: grid; gap: 20px; justify-items: start; }
+#pengalaman .pg-head .m-text-2 { font-size: clamp(40px, 4.2vw, 62px); transform: rotate(-3deg); }
+#pengalaman .pg-head svg { width: 110px; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#pengalaman .pg-list { display: grid; border-bottom: 1.5px solid var(--color-2); }
+#pengalaman .pg-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 24px; padding: 22px 12px; border-top: 1.5px solid var(--color-2); }
+#pengalaman .pg-row[data-now] { background: var(--color-4); }
+#pengalaman .pg-year { font-size: 19px; }
+#pengalaman .pg-year small { display: block; margin-top: 6px; font-family: var(--font-2); font-size: 13px; font-weight: 500; text-transform: none; color: var(--color-8); }
+#pengalaman .pg-body { display: grid; gap: 8px; justify-items: start; }
+#pengalaman .pg-body h3 { font-size: 20px; }
+#pengalaman .pg-body .m-text-5 { color: var(--color-8); }
+#pengalaman .pg-row[data-now] .m-text-5 { color: var(--color-2); }
+#pengalaman .pg-tasks { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 4px; }
+#pengalaman .pg-tasks li { padding: 4px 11px; border: 1.5px solid var(--color-2); border-radius: var(--radius-1); background: var(--color-6); font-family: var(--font-2); font-size: 13.5px; line-height: 1.3; }
+@media (max-width: 899px) {
+  #pengalaman { grid-template-columns: minmax(0, 1fr); }
+  #pengalaman .pg-row { grid-template-columns: minmax(0, 1fr); padding: 18px 8px; }
+}
+
+/* sertifikat */
+#sertifikat { display: grid; gap: 48px; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#sertifikat .sf-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; }
+#sertifikat .sf-head .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
+#sertifikat .sf-head .m-text-4 { transform: rotate(-3deg); }
+#sertifikat .sf-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 52px 26px; }
+#sertifikat .sf-item { position: relative; }
+#sertifikat .sf-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+#sertifikat .sf-open .m-sticker { aspect-ratio: 4 / 3; rotate: var(--slap-rotate-to, 0deg); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+#sertifikat .sf-open .m-sticker img { object-fit: contain; object-position: 50% 50%; background: var(--color-6); }
+#sertifikat .sf-item .m-tape { position: absolute; left: 6%; bottom: -22px; max-width: 92%; transform: rotate(-2deg); box-shadow: var(--shadow-1); }
+#sertifikat .sf-item:nth-child(even) .m-tape { left: auto; right: 6%; transform: rotate(2deg); }
+#sertifikat .sf-item .m-tape span { display: block; }
+#sertifikat .sf-item .m-tape .m-text-5 { color: var(--color-8); }
+@media (hover: hover) { #sertifikat .sf-open:hover .m-sticker { transform: scale(1.04) rotate(1deg); } }
+#sertifikat .sf-note { max-width: 70ch; color: var(--color-8); }
+.sf-dialog { width: min(96vw, 1100px); max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+.sf-dialog::backdrop { background: color-mix(in srgb, var(--color-2) 82%, transparent); }
+.sf-dialog figure { display: grid; gap: 12px; justify-items: center; }
+.sf-dialog img { max-width: 100%; max-height: calc(94vh - 90px); width: auto; height: auto; background: var(--color-6); box-shadow: var(--shadow-1); }
+.sf-dialog figcaption { padding: 8px 16px; background: var(--color-6); clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%); text-align: center; }
+.sf-dialog .sf-close { position: absolute; top: -18px; right: -6px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--color-4); cursor: pointer; box-shadow: var(--shadow-1); }
+.sf-dialog .sf-close svg { width: 20px; height: 20px; fill: none; stroke: var(--color-2); stroke-width: 2.4; stroke-linecap: round; }
+@media (max-width: 899px) {
+  #sertifikat .sf-head { grid-template-columns: minmax(0, 1fr); }
+  .sf-dialog .sf-close { top: -54px; right: 0; }
+}
+
+/* testimoni */
+#testimoni { display: grid; gap: 44px; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#testimoni[hidden] { display: none; }
+#testimoni .ts-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: end; }
+#testimoni .ts-head .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
+#testimoni .ts-head > div { display: grid; gap: 26px; justify-items: start; }
+#testimoni .ts-head .m-text-7 { max-width: 52ch; }
+#testimoni .ts-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 28px; align-items: start; }
+#testimoni .ts-card { display: grid; gap: 14px; padding: 26px 24px 22px; background: var(--color-6); box-shadow: var(--shadow-1); clip-path: polygon(1% 2%, 30% 0, 70% 2%, 99% 0, 100% 40%, 98% 98%, 60% 100%, 20% 98%, 0 100%, 2% 50%); }
+#testimoni .ts-card:nth-child(3n+1) { rotate: -1.5deg; }
+#testimoni .ts-card:nth-child(3n+2) { rotate: 1.2deg; background: var(--color-4); }
+#testimoni .ts-card:nth-child(3n) { rotate: -.6deg; }
+#testimoni .ts-card blockquote { font-family: var(--font-2); font-size: 17px; line-height: 1.5; }
+#testimoni .ts-card blockquote::before { content: "“"; display: block; height: .5em; font-family: var(--font-1); font-size: 64px; line-height: .8; color: var(--color-5); }
+#testimoni .ts-card .m-text-5 { color: var(--color-8); }
+#testimoni .ts-empty { color: var(--color-8); }
+@media (max-width: 899px) { #testimoni .ts-head { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
+}
+</style>
 <style data-8b-part="section:drops">
 @layer sections {
 #drops { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 40px 56px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
@@ -550,8 +642,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </a>
     <nav class="nav-links" aria-label="Utama">
       <a class="m-link" href="#process"><span class="m-link__label">Proses</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#tentang"><span class="m-link__label">Tentang</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
       <a class="m-link" href="#crew"><span class="m-link__label">Karya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
       <a class="m-link" href="#dokumentasi"><span class="m-link__label">Kegiatan</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#sertifikat"><span class="m-link__label">Sertifikat</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
       <a class="m-link" href="#drops"><span class="m-link__label">Daftar isi</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
       <a class="m-link" href="#contact"><span class="m-link__label">Kontak</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     </nav>
@@ -564,8 +658,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="nav-sheet" id="nav-sheet" aria-label="Menu">
     <button class="m-btn-3 nav-close" type="button" aria-label="Tutup menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
     <a class="m-text-2" href="#process">Proses</a>
+    <a class="m-text-2" href="#tentang">Tentang</a>
     <a class="m-text-2" href="#crew">Karya</a>
     <a class="m-text-2" href="#dokumentasi">Kegiatan</a>
+    <a class="m-text-2" href="#sertifikat">Sertifikat</a>
     <a class="m-text-2" href="#drops">Daftar isi</a>
     <a class="m-text-2" href="#contact">Kontak</a>
     <a class="m-text-2" href="bahan-ajar.html">Buka bahan ajar</a>
@@ -613,6 +709,56 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <svg class="pr-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C80 0 160 100 250 50S420 0 500 50 670 100 750 50 920 0 1000 50"/></svg>
     </div>
   </div>
+</section>
+
+<!-- tentang saya: sticker photo with taped facts (pendidikan, sekarang, fokus) beside the heading and three paragraphs -->
+<section id="tentang" data-8b-section="tentang saya">
+  <div class="tt-side">
+    <figure class="tt-photo m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -14deg; --slap-rotate-to: -3deg; --slap-delay: 0s"><img src="assets/portofolio/foto-sulis.jpg" alt="Foto Sulistyowati, tersenyum, memakai blazer hitam" width="512" height="512" loading="lazy"></figure>
+    <ul class="tt-tapes">
+      <li class="m-tape"><span class="m-text-5">Pendidikan · 2015–2019</span><span class="m-text-6">Universitas Negeri Jakarta</span><span class="m-text-5">Pendidikan Guru Pendidikan Anak Usia Dini</span></li>
+      <li class="m-tape"><span class="m-text-5">Sekarang</span><span class="m-text-6">SD IT Al-Izhar Pondok Labu</span></li>
+      <li class="m-tape"><span class="m-text-5">Fokus</span><span class="m-text-6">Murid SD usia 6–7 tahun</span></li>
+    </ul>
+  </div>
+  <div class="tt-text">
+    <h2 class="m-text-2">Tentang<br>saya</h2>
+    <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg>
+    <p class="m-text-7">Saya Sulistyowati, yang akrab disapa Sulis, merupakan seorang pendidik yang berdedikasi di unit Sekolah Dasar. Fokus utama saya adalah merancang dan menerapkan perencanaan strategi pembelajaran yang menarik serta interaktif, khususnya bagi peserta didik pada rentang usia 6 hingga 7 tahun. Saya memahami bahwa usia tersebut merupakan masa transisi yang krusial, sehingga pendekatan pembelajaran harus dirancang sedemikian rupa agar mampu menumbuhkan minat belajar sejak dini.</p>
+    <p class="m-text-7">Selain memiliki kompetensi di bidang pengajaran, saya juga menguasai pengembangan materi ajar berbasis kecerdasan buatan. Di tengah pesatnya perkembangan era teknologi 4.0 saat ini, saya mampu beradaptasi dengan cepat terhadap berbagai perubahan dan inovasi yang ada. Integrasi teknologi ini memungkinkan saya untuk menciptakan media pembelajaran yang lebih variatif, relevan, dan sesuai dengan kebutuhan generasi masa kini.</p>
+    <p class="m-text-7">Melalui perpaduan antara pemahaman pedagogis untuk anak usia dini dan keterampilan pemanfaatan teknologi mutakhir, saya berkomitmen untuk terus memberikan pengalaman belajar yang berkualitas dan berkesan bagi setiap peserta didik.</p>
+    <p class="m-text-4">belajar yang berkesan</p>
+  </div>
+</section>
+
+<!-- pengalaman: heading beside a list of jobs, newest first and highlighted, each with years, role, place and task chips -->
+<section id="pengalaman" data-8b-section="pengalaman">
+  <div class="pg-head">
+    <h2 class="m-text-2">Peng&shy;alaman</h2>
+    <p class="m-text-7">Dari kelas coding dan robotik, menyusun kurikulum dan buku, sampai mengajar di kelas SD.</p>
+    <svg viewBox="0 0 120 50" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 143px"><path d="M4 10c30 4 70 12 100 30M88 42l18 0-6-16"/></svg>
+  </div>
+  <ol class="pg-list">
+    <li class="pg-row" data-now>
+      <p class="pg-year m-text-3">2023–sekarang</p>
+      <div class="pg-body"><h3 class="m-text-6">SD IT Al-Izhar Pondok Labu</h3><span class="m-badge">Sekarang</span></div>
+    </li>
+    <li class="pg-row">
+      <p class="pg-year m-text-3">—</p>
+      <div class="pg-body"><h3 class="m-text-6">Guru SD</h3><p class="m-text-5">TriRatna School</p>
+        <ul class="pg-tasks"><li>Menyusun Kurikulum Merdeka</li><li>Wali kelas SD</li><li>Membuat RPP dan RPPH</li><li>Administrasi kependidikan</li><li>Melakukan asesmen</li></ul></div>
+    </li>
+    <li class="pg-row">
+      <p class="pg-year m-text-3">2021–2022</p>
+      <div class="pg-body"><h3 class="m-text-6">Product Development</h3><p class="m-text-5">Kompas Gramedia · Diginusa</p>
+        <ul class="pg-tasks"><li>Membuat perangkat kurikulum</li><li>Membuat lembar kerja siswa</li><li>Materi pembelajaran sesuai Kurikulum Merdeka</li><li>Mendesain materi sebelum naik cetak</li><li>Memeriksa dummy buku</li></ul></div>
+    </li>
+    <li class="pg-row">
+      <p class="pg-year m-text-3">2019–2021</p>
+      <div class="pg-body"><h3 class="m-text-6">Academic Officer</h3><p class="m-text-5">Kompas Gramedia · Robologee</p>
+        <ul class="pg-tasks"><li>Membuat materi pembelajaran coding</li><li>Membuat asesmen siswa</li><li>Mengajar kelas coding online &amp; offline</li><li>Mengajar kelas robotik online &amp; offline</li><li>Stock opname perangkat robotik</li></ul></div>
+    </li>
+  </ol>
 </section>
 
 <!-- rak karya: heading, intro and button above a collage of six sticker screenshots with taped captions (animation: scene:crew-unpack) -->
@@ -696,6 +842,47 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </ul>
 </section>
 
+<!-- sertifikat: heading and note above a wall of certificate stickers with taped captions; tap one to see it large in a dialog. Signatures, NIP/NIM and registration numbers are blurred in the images. -->
+<section id="sertifikat" data-8b-section="sertifikat dan pelatihan">
+  <div class="sf-head">
+    <div>
+      <h2 class="m-text-2">Sertifikat &amp;<br>pelatihan</h2>
+    </div>
+    <div>
+      <p class="m-text-7">Pelatihan, workshop, dan seminar yang pernah saya ikuti. Ketuk sertifikat untuk melihatnya lebih besar.</p>
+      <p class="m-text-4">terus belajar</p>
+    </div>
+  </div>
+  <ul class="sf-wall">
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2020-itpln-data-science.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2020-itpln-data-science.jpg" alt="Sertifikat webinar Skill Pemrograman dan Peran Data Science di Era Revolusi Industri 4.0 dari Institut Teknologi PLN" width="560" height="433" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Skill Pemrograman &amp; Data Science</span><span class="m-text-5">Institut Teknologi PLN · 2020</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2020-acer-new-learning-norm.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 12deg; --slap-rotate-to: 2deg; --slap-delay: .08s"><img src="assets/sertifikat/kecil-2020-acer-new-learning-norm.jpg" alt="Sertifikat seminar online New Learning Norm: Menjadi Siswa Unggulan dari Acer Indonesia" width="560" height="315" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">New Learning Norm</span><span class="m-text-5">Acer Indonesia · 2020</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2018-unj-microteaching.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -10deg; --slap-rotate-to: -1deg; --slap-delay: .16s"><img src="assets/sertifikat/kecil-2018-unj-microteaching.jpg" alt="Sertifikat lulus pelatihan microteaching dengan nilai B+ dari Pusat Sumber Belajar Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Microteaching, nilai B+</span><span class="m-text-5">Universitas Negeri Jakarta · 2018</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2016-pmi-pertolongan-pertama.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 12deg; --slap-rotate-to: 2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2016-pmi-pertolongan-pertama.jpg" alt="Surat keterangan pelatihan pertolongan pertama dan mitigasi dari Palang Merah Indonesia Kota Jakarta Timur" width="560" height="792" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Pertolongan Pertama &amp; Mitigasi</span><span class="m-text-5">PMI Jakarta Timur · 2016</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2015-early-language-workshop.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: .08s"><img src="assets/sertifikat/kecil-2015-early-language-workshop.jpg" alt="Sertifikat Early Language Intelligence Workshop, Learn How Our Children Learn, oleh Dr. Robert C. Titzer" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Early Language Intelligence Workshop</span><span class="m-text-5">Dr. Robert C. Titzer · UNJ · 2015</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2015-unj-mpa-pgpaud.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 10deg; --slap-rotate-to: 1deg; --slap-delay: .16s"><img src="assets/sertifikat/kecil-2015-unj-mpa-pgpaud.jpg" alt="Sertifikat peserta Masa Pengenalan Akademik Jurusan Pendidikan Guru PAUD Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Masa Pengenalan Akademik PG-PAUD</span><span class="m-text-5">Universitas Negeri Jakarta · 2015</span></p></li>
+    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2013-bpbd-penanggulangan-bencana.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2013-bpbd-penanggulangan-bencana.jpg" alt="Surat keterangan Peningkatan Kapasitas Penanggulangan Bencana dari BPBD Provinsi DKI Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Penanggulangan Bencana</span><span class="m-text-5">BPBD DKI Jakarta · 2013</span></p></li>
+  </ul>
+  <dialog class="sf-dialog" aria-label="Sertifikat">
+    <button class="sf-close" type="button" aria-label="Tutup"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    <figure><img src="data:," alt=""><figcaption class="m-text-6"></figcaption></figure>
+  </dialog>
+</section>
+
+<!-- testimoni: hidden until a Google Sheet CSV link (data-csv) and/or form link (data-form) is filled in; rows are shown only when the "Tampilkan" column says "ya" -->
+<section id="testimoni" data-8b-section="testimoni" hidden
+  data-csv=""
+  data-form="">
+  <div class="ts-head">
+    <div>
+      <h2 class="m-text-2">Kata<br>mereka</h2>
+      <p class="m-text-7">Cerita dari orang tua, murid, dan rekan guru yang pernah belajar dan bekerja bersama saya.</p>
+    </div>
+    <a class="m-btn ts-form" href="#" hidden><span class="m-btn__label">Tulis testimoni</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+  <div class="ts-wall" aria-live="polite"></div>
+  <p class="ts-empty m-text" hidden>Belum ada testimoni yang ditampilkan. Jadilah yang pertama menulis.</p>
+</section>
+
 <!-- daftar isi: five rows in a list, the first one highlighted, each with a number, name, subject badge, class and an open link (animation: scene:drops-marker) -->
 <section id="drops" data-8b-section="daftar isi">
   <div class="ds-head">
@@ -753,9 +940,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <p class="m-text-6">Belajar dari benda yang bisa dihitung.</p>
   <nav aria-label="Kaki halaman">
     <a class="m-link" href="#process"><span class="m-link__label">Proses</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#tentang"><span class="m-link__label">Tentang</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     <a class="m-link" href="#crew"><span class="m-link__label">Karya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     <a class="m-link" href="#drops"><span class="m-link__label">Daftar isi</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     <a class="m-link" href="#dokumentasi"><span class="m-link__label">Kegiatan</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
+      <a class="m-link" href="#sertifikat"><span class="m-link__label">Sertifikat</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     <a class="m-link" href="#faq"><span class="m-link__label">Tanya</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
     <a class="m-link" href="bahan-ajar.html"><span class="m-link__label">Bahan ajar</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
   </nav>
@@ -766,6 +955,77 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <p class="ft-copy m-text-5">© 2026 Sulistyowati</p>
 </footer>
 
+<script data-8b-part="section-script:sertifikat">
+(() => {
+  // Ketuk sertifikat -> tampil besar di dialog. Tutup dengan tombol, Esc, atau ketuk di luar gambar.
+  const sec = document.getElementById('sertifikat');
+  const dlg = sec?.querySelector('.sf-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption');
+  let asal = null;
+  sec.querySelectorAll('.sf-open').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const kecil = btn.querySelector('img'), judul = btn.parentElement.querySelector('.m-tape');
+      asal = btn;
+      img.src = btn.dataset.full; img.alt = kecil.alt;
+      cap.textContent = judul ? [...judul.children].map(s => s.textContent).join(' · ') : '';
+      dlg.showModal(); window.motionKit?.wheel?.stop();
+    });
+  });
+  dlg.querySelector('.sf-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { window.motionKit?.wheel?.start(); asal?.focus(); });
+})();
+</script>
+<script data-8b-part="section-script:testimoni">
+(() => {
+  // Testimoni otomatis dari Google Form -> Google Sheet yang dipublikasikan sebagai CSV.
+  // Isi data-csv dan data-form pada <section id="testimoni">. Hanya baris dengan kolom "Tampilkan" = "ya" yang muncul.
+  const sec = document.getElementById('testimoni');
+  if (!sec) return;
+  const csv = (sec.dataset.csv || '').trim(), form = (sec.dataset.form || '').trim();
+  if (!csv && !form) return;
+  sec.hidden = false;
+  if (form) { const a = sec.querySelector('.ts-form'); a.href = form; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+  const wall = sec.querySelector('.ts-wall'), kosong = sec.querySelector('.ts-empty');
+  if (!csv) { kosong.hidden = false; return; }
+
+  function bacaCSV(teks) {
+    const baris = []; let b = [], sel = '', kutip = false;
+    for (let i = 0; i < teks.length; i++) {
+      const c = teks[i];
+      if (kutip) {
+        if (c === '"') { if (teks[i + 1] === '"') { sel += '"'; i++; } else kutip = false; }
+        else sel += c;
+      } else if (c === '"') kutip = true;
+      else if (c === ',') { b.push(sel); sel = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && teks[i + 1] === '\n') i++; b.push(sel); baris.push(b); b = []; sel = ''; }
+      else sel += c;
+    }
+    if (sel || b.length) { b.push(sel); baris.push(b); }
+    return baris;
+  }
+  const cari = (kepala, kata) => kepala.findIndex(h => kata.some(k => h.includes(k)));
+
+  fetch(csv, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(teks => {
+    const [kepala = [], ...isi] = bacaCSV(teks);
+    const h = kepala.map(s => s.trim().toLowerCase());
+    const iNama = cari(h, ['nama']), iPeran = cari(h, ['sebagai', 'peran', 'hubungan']);
+    const iPesan = cari(h, ['testimoni', 'pesan', 'cerita', 'ulasan']), iTampil = cari(h, ['tampil']);
+    const tampil = isi.filter(r => iPesan >= 0 && (r[iPesan] || '').trim() && iTampil >= 0 && /^(ya|y|yes|true|1)$/i.test((r[iTampil] || '').trim())).reverse();
+    tampil.slice(0, 24).forEach(r => {
+      const kartu = document.createElement('figure'); kartu.className = 'ts-card';
+      const q = document.createElement('blockquote'); q.textContent = r[iPesan].trim();
+      const cap = document.createElement('figcaption');
+      const n = document.createElement('span'); n.className = 'm-text-6'; n.textContent = (iNama >= 0 && r[iNama].trim()) || 'Tanpa nama';
+      cap.append(n);
+      if (iPeran >= 0 && (r[iPeran] || '').trim()) { const p = document.createElement('span'); p.className = 'm-text-5'; p.textContent = ' · ' + r[iPeran].trim(); cap.append(p); }
+      kartu.append(q, cap); wall.append(kartu);
+    });
+    kosong.hidden = tampil.length > 0;
+  }).catch(() => { kosong.hidden = false; });
+})();
+</script>
 <script data-8b-part="section-script:nav">
 (() => {
   const nav = document.getElementById('nav');

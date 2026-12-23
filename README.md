@@ -15,10 +15,14 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 | Bagian template | Isi di portofolio |
 |---|---|
 | Sketch to stitch (strip 4 langkah) | "Halo, saya Sulis" + 4 langkah membuat bahan ajar |
+| *(bagian tambahan)* | Tentang saya: foto, teks perkenalan dari Sulis, pita Pendidikan (UNJ, PG-PAUD, 2015–2019), Sekarang, Fokus |
+| *(bagian tambahan)* | Pengalaman: SD IT Al-Izhar (2023–sekarang), TriRatna School (tahun belum diisi), Diginusa, Robologee |
 | The crew wall (6 stiker) | Rak karya: Puluhan & Satuan, Tambang Huruf, Bandingkan Bilangan, Jelajah Tata Surya, Tambang Bilangan, Kereta Bilangan — tiap stiker membuka modulnya |
 | Made heavy (tur zoom 4 titik) | Lihat lebih dekat: kotak Keping, Puluhan, Satuan, Kesimpulan untuk angka 23 |
 | The brighter fund | Belajar di mana saja (tanpa akun, bisa offline) |
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
+| *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat, ketuk untuk memperbesar |
+| *(bagian tambahan)* | Kata mereka (testimoni): tersembunyi sampai tautan form diisi, lihat di bawah |
 | Drop calendar | Daftar isi: 6 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot) yang langsung membuka modul |
 | Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |
 | Say hi | Sapa saya: nama, panggilan, bidang, WhatsApp +62 822-9897-6569, Instagram @slsstw |
@@ -26,6 +30,19 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 Kontak juga ada di splash "Tanya saja" (Chat WhatsApp) dan di footer (Instagram, WhatsApp). Tidak ada alamat email.
 
 Gambar `kegiatan-*.jpg` di `assets/portofolio/` adalah foto dokumentasi dari Sulis (diperkecil ke 1400 px). Gambar lainnya adalah screenshot modul asli. Untuk membuat ulang setelah modul berubah, buka modul dengan `?foto=1` (hanya ilustrasi dan kesimpulan), misalnya `modul/puluhan-satuan/belajar.html?angka=23&gambar=balok&langsung=1&foto=1`.
+
+### Sertifikat
+
+Gambar di `assets/sertifikat/` dibuat dari `Sertifikat.pdf`. Tanda tangan, NIP/NIM, dan nomor registrasi sudah diburamkan. `kecil-*.jpg` (560 px) tampil di halaman; versi 1200 px dibuka saat diketuk. Halaman materi webinar dan lembar nilai microteaching tidak dipasang. Halaman yang dobel di PDF hanya dipasang sekali.
+
+### Testimoni otomatis (Google Form)
+
+1. Buat Google Form dengan pertanyaan **Nama**, **Sebagai** (orang tua murid, rekan guru, dll.), dan **Testimoni**.
+2. Di tab *Jawaban*, klik *Tautkan ke Spreadsheet*. Di Sheet itu, tambahkan kolom baru berjudul **Tampilkan**.
+3. Di Sheet: *File → Bagikan → Publikasikan ke web*, pilih sheet jawaban dan format **CSV**, lalu salin tautannya.
+4. Di `index.html`, pada `<section id="testimoni">`, isi `data-csv="…tautan CSV…"` dan `data-form="…tautan Google Form…"`.
+
+Testimoni hanya muncul jika kolom **Tampilkan** diisi `ya`, jadi Sulis bisa memilih dulu mana yang ditampilkan. Testimoni terbaru tampil paling depan, maksimal 24. Perubahan di Sheet butuh beberapa menit untuk muncul. Selama `data-csv` dan `data-form` kosong, bagian ini tidak tampil.
 
 ### Tautan langsung ke modul Puluhan & Satuan
 
