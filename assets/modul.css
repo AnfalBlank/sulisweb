@@ -160,6 +160,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 .mulai:active { transform: translateY(4px); box-shadow: 0 1px 0 #c99a00; }
+.mulai + .mulai { margin-left: 10px; }
+.mulai-game { background: #fff; color: #0d2a30; box-shadow: 0 5px 0 #0aa6aa; }
+.mulai-game:active { box-shadow: 0 1px 0 #0aa6aa; }
 
 .bagian-grid { display: grid; gap: 14px; margin-top: 16px; }
 @media (min-width: 720px) {

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Puluhan &amp; Satuan</title>
+  <meta name="description" content="Game matematika: susun balok puluhan dan satuan, isi banyaknya, lalu tulis lambang bilangannya.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body class="tema-balok game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Puluhan <span>&amp;</span> Satuan</h1>
+    <p class="sub">Susun baloknya, isi puluhan dan satuan, lalu tulis lambang bilangannya.</p>
+  </header>
+
+  <main>
+    <div class="bilah card">
+      <div class="level" role="radiogroup" aria-label="Pilih level">
+        <span class="bilah-label">Level:</span>
+        <label><input type="radio" name="level" value="30" checked><span>Sampai 30</span></label>
+        <label><input type="radio" name="level" value="60"><span>Sampai 60</span></label>
+        <label><input type="radio" name="level" value="99"><span>Sampai 99</span></label>
+      </div>
+      <p class="skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="soal card" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b></p>
+      <p class="soal-teks">Susun bilangan</p>
+      <p class="soal-kata" id="soalKata">dua puluh tiga</p>
+      <button type="button" id="dengarSoal" class="dengar">🔊 Dengarkan soal</button>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">1</span> Seret balok ke kotaknya</h2>
+      <div class="gudang" aria-label="Tempat balok">
+        <button type="button" class="sumber" data-jenis="batang" aria-label="Batang berisi 10 balok. Seret ke kotak Puluhan, atau ketuk untuk menambah">
+          <span class="contoh-batang" aria-hidden="true"></span>
+          <span class="sumber-label">Batang<small>10 balok</small></span>
+        </button>
+        <button type="button" class="sumber" data-jenis="balok" aria-label="1 balok. Seret ke kotak Satuan, atau ketuk untuk menambah">
+          <span class="contoh-balok" aria-hidden="true"><span class="keping"></span></span>
+          <span class="sumber-label">Balok<small>1 balok</small></span>
+        </button>
+      </div>
+      <div class="kotak-baris">
+        <div class="kotak" id="kotakPuluhan" data-terima="batang" data-kode="A">
+          <h3><span class="kode">A</span> Puluhan</h3>
+          <div class="isi-kotak" id="isiPuluhan"><p class="kosong">Seret batang ke sini</p></div>
+        </div>
+        <div class="kotak" id="kotakSatuan" data-terima="balok" data-kode="B">
+          <h3><span class="kode">B</span> Satuan</h3>
+          <div class="isi-kotak" id="isiSatuan"><p class="kosong">Seret balok ke sini</p></div>
+        </div>
+      </div>
+      <p class="tip">Ketuk balok di dalam kotak untuk mengambilnya lagi.</p>
+      <p class="pesan-seret" id="pesanSeret" role="status" hidden></p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">2</span> Ada berapa puluhan dan satuan?</h2>
+      <div class="isian-baris">
+        <label class="isian" data-kode="C"><span class="kode">C</span>
+          <input id="inPuluhan" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Banyak puluhan">
+          <span>puluhan</span></label>
+        <span class="dan">dan</span>
+        <label class="isian" data-kode="D"><span class="kode">D</span>
+          <input id="inSatuan" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Banyak satuan">
+          <span>satuan</span></label>
+      </div>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">3</span> Tulis lambang bilangannya</h2>
+      <div class="isian-baris">
+        <label class="isian lambang" data-kode="E"><span class="kode">E</span>
+          <input id="inLambang" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Lambang bilangan">
+        </label>
+      </div>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <canvas id="kembangApi" class="kembang-api" aria-hidden="true"></canvas>
+
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("../../sw.js").catch(function () { /* tetap jalan tanpa offline */ });
+    }
+  </script>
+</body>
+</html>

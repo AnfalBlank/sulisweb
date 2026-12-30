@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
 //   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v25";
+var VERSI = "v26";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net"];
@@ -26,6 +26,9 @@ var FILES = [
   "modul/puluhan-satuan/belajar.html",
   "modul/puluhan-satuan/style.css",
   "modul/puluhan-satuan/app.js",
+  "modul/puluhan-satuan/game.html",
+  "modul/puluhan-satuan/game.css",
+  "modul/puluhan-satuan/game.js",
   "modul/urutkan-bilangan/index.html",
   "modul/urutkan-bilangan/belajar.html",
   "modul/urutkan-bilangan/style.css",

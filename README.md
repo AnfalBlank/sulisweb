@@ -113,6 +113,17 @@ Setiap ronde berisi 5 bilangan acak berbeda dari 1–99. Murid mengisi 5 gerbong
 | Bagian 7 Offline | Setelah dibuka sekali saat online, aplikasi bisa dipakai penuh tanpa internet (PWA + service worker) dan bisa dipasang ke layar utama HP. |
 | Bagian 8 Tampilan | Mobile dulu, tetap rapi di desktop. Warna brand #24ecf0. |
 
+### Game Puluhan & Satuan (`game.html`)
+
+Dibuka dari sampul modul (tombol **🎮 Main Game**) dan dari halaman belajar.
+
+1. Soal muncul sebagai bilangan dalam kata, misalnya "dua puluh tiga", dan bisa dibacakan (suara bahasa Indonesia).
+2. **Seret** batang (10 balok) ke kotak **A Puluhan** dan balok ke kotak **B Satuan**. Bisa juga dengan mengetuk batang atau balok. Ketuk balok di dalam kotak, atau seret keluar, untuk mengambilnya lagi. Batang yang dibawa ke kotak Satuan (atau sebaliknya) ditolak dengan pesan. Tiap kotak paling banyak 9, karena 10 balok harus menjadi 1 batang.
+3. Isi **C puluhan** dan **D satuan**, lalu **E lambang bilangan**.
+4. **Cek**: jika semua benar, muncul kembang api, bunyi "tada", dan kesimpulan dibacakan, lalu tombol **Soal berikutnya**. Jika ada yang salah, kolom itu berwarna merah, bergetar, HP ikut bergetar (jika didukung), terdengar bunyi salah, dan muncul daftar kode kolom yang belum tepat, misalnya "B balok satuan, E lambang bilangan". Kolom yang benar berwarna hijau.
+
+Level: sampai 30, sampai 60, sampai 99 (bilangan 10 ke atas). Skor menghitung soal yang berhasil diselesaikan. Semua bunyi dibuat oleh browser (tetap jalan offline).
+
 ## Modul Jelajah Tata Surya
 
 Diambil dari repo [AnfalBlank/educationmanggala](https://github.com/AnfalBlank/educationmanggala) (*Solar Explorer* karya Aji Prakoso, lisensi MIT; salinan lisensinya di `modul/tata-surya/LICENSE.txt`). Model 3D Matahari, 8 planet, Pluto, 12 bulan besar, sabuk asteroid, kartu data yang bisa dibacakan, dan mode pilot.
