@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Kereta Bilangan</title>
+  <meta name="description" content="Game matematika: isi lima gerbong kereta dengan kartu bilangan sesuai urutan, lalu tulis bilangan terkecil dan terbesar.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Kereta <span>Bilangan</span></h1>
+    <p class="sub">Isi gerbong sesuai urutan, lalu tulis bilangan terkecil dan terbesar.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <label><input type="radio" name="level" value="20" checked><span>Level 1: 1–20</span></label>
+        <label><input type="radio" name="level" value="50"><span>Level 2: 1–50</span></label>
+        <label><input type="radio" name="level" value="99"><span>Level 3: 1–99</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="pil saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="soal card" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b></p>
+      <p class="soal-teks">Urutkan bilangan</p>
+      <p class="soal-kata" id="soalKata">dari yang terkecil sampai yang terbesar</p>
+      <p class="soal-arah" id="soalArah"></p>
+      <button type="button" id="dengarSoal" class="pil dengar">🔊 Dengarkan soal</button>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">1</span> <span>Masukkan kartu ke gerbong</span></h2>
+      <div class="tumpukan" id="tumpukan" aria-label="Kartu bilangan"></div>
+      <p class="tip">Ketuk kartu untuk mengisi gerbong kosong berikutnya, atau seret ke gerbong yang kamu mau. Ketuk kartu di gerbong untuk mengambilnya lagi.</p>
+      <div class="stasiun" aria-label="Kereta">
+        <p class="arah" id="arah"></p>
+        <div class="kereta" id="kereta">
+          <svg class="lokomotif" viewBox="0 0 64 72" aria-hidden="true">
+            <rect x="34" y="14" width="28" height="6" rx="2" fill="#2b3a40"/>
+            <rect x="36" y="20" width="24" height="36" rx="3" fill="#e0533a"/>
+            <rect x="41" y="25" width="14" height="11" rx="2" fill="#cdeff0"/>
+            <rect x="4" y="34" width="36" height="22" rx="5" fill="#ff6b4a"/>
+            <rect x="9" y="20" width="9" height="15" rx="2" fill="#2b3a40"/>
+            <rect x="7" y="18" width="13" height="5" rx="2" fill="#2b3a40"/>
+            <circle cx="26" cy="40" r="3" fill="#ffd23f"/>
+            <polygon points="0,58 6,48 6,58" fill="#2b3a40"/>
+            <g class="roda-svg"><circle cx="16" cy="60" r="8" fill="#2b3a40"/><path d="M16 53v14M9 60h14" stroke="#9fdfe1" stroke-width="2"/></g>
+            <g class="roda-svg"><circle cx="34" cy="60" r="8" fill="#2b3a40"/><path d="M34 53v14M27 60h14" stroke="#9fdfe1" stroke-width="2"/></g>
+            <g class="roda-svg"><circle cx="52" cy="62" r="6" fill="#2b3a40"/><path d="M52 57v10M47 62h10" stroke="#9fdfe1" stroke-width="2"/></g>
+          </svg>
+        </div>
+        <div class="rel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">2</span> Tulis bilangannya</h2>
+      <div class="isian-baris">
+        <label class="gk-isian" data-kode="F"><span class="gk-kode">F</span>
+          <span class="isian-teks">Bilangan terkecil adalah</span>
+          <input id="inKecil" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Bilangan terkecil">
+        </label>
+        <label class="gk-isian" data-kode="G"><span class="gk-kode">G</span>
+          <span class="isian-teks">Bilangan terbesar adalah</span>
+          <input id="inBesar" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Bilangan terbesar">
+        </label>
+      </div>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <p class="gk-pesan" id="pesanSeret" role="status" hidden></p>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

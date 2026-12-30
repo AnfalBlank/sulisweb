@@ -281,3 +281,15 @@ button { font: inherit; color: inherit; }
   background: var(--tekstur-permata) center / contain no-repeat;
   image-rendering: pixelated;
 }
+
+/* Tautan ke game di bawah judul halaman belajar */
+.sub .link-game {
+  display: inline-block;
+  padding: 0 8px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}

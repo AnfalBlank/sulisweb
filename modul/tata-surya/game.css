@@ -1,0 +1,206 @@
+/* Game Tata Surya: susun planet. Bagian umum dari assets/game-kit.css, warna diganti ke tema antariksa. */
+:root {
+  --langit: #0b1033;
+  --kartu: #161d4f;
+  --kartu-2: #1f2866;
+  --teks: #f4f6ff;
+  --teks-lembut: #c3cbff;
+  --garis-k: #3a4590;
+  --kuning: #ffd23f;
+  --kuning-gelap: #c99a00;
+
+  --gk-tinta: #1b1f4b;
+  --gk-garis: #3a4590;
+  --gk-aksen: #ffd23f;
+  --gk-aksen-gelap: #c99a00;
+  --gk-benar: #5ee08f;
+  --gk-benar-bg: #12402c;
+  --gk-salah: #ff7b7b;
+  --gk-salah-bg: #4a1622;
+
+  --pb: 50px; /* ukuran dasar planet */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--teks);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.45;
+  padding: 0 14px calc(40px + env(safe-area-inset-bottom));
+  background-color: var(--langit);
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 36px, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 120px 80px, #dfe6ff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 200px 160px, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 60px 200px, #ffe9a8 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 170px 20px, #cfe 50%, transparent 52%),
+    radial-gradient(ellipse at 80% -10%, #2a2f7a 0, transparent 55%),
+    radial-gradient(ellipse at 0% 110%, #3a1f5e 0, transparent 50%);
+  background-size: 230px 230px, 230px 230px, 230px 230px, 230px 230px, 230px 230px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
+
+/* ---------- Kepala ---------- */
+.top { max-width: 900px; margin: 0 auto; padding: 14px 0 8px; text-align: center; }
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.kembali {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  border: 2px solid var(--garis-k); background: var(--kartu); color: var(--teks);
+  font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.top h1 { margin: 12px 0 2px; font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
+.top .sub { margin: 0; color: var(--teks-lembut); font-weight: 600; }
+
+main { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+.card { background: var(--kartu); border: 2px solid var(--garis-k); border-radius: 20px; padding: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+
+/* ---------- Bilah atas ---------- */
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--teks-lembut); opacity: 1; }
+.gk-pilih input + span { opacity: .92; }
+.saklar, .dengar {
+  font: inherit; font-weight: 800; padding: 7px 14px; border-radius: 999px;
+  border: 2px solid var(--garis-k); background: var(--kartu-2); color: var(--teks); cursor: pointer;
+}
+.saklar { margin-left: auto; }
+
+/* ---------- Soal ---------- */
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--teks-lembut); font-weight: 700; }
+.soal-teks { margin: 4px 0 10px; font-size: clamp(21px, 5.4vw, 30px); font-weight: 900; line-height: 1.2; color: var(--kuning); }
+.info-suara { margin: 10px 0 0; font-size: 14px; color: var(--teks-lembut); }
+
+/* ---------- Langkah ---------- */
+.langkah-game h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 19px; }
+.no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--kuning); color: var(--gk-tinta); box-shadow: 0 3px 0 var(--kuning-gelap); font-size: 16px; font-weight: 900; flex: none; }
+.gk-kode { background: var(--kuning); color: var(--gk-tinta); }
+.gk-umpan .gk-kode { color: var(--gk-tinta); }
+.tip { margin: 10px 0 0; font-size: 14px; color: var(--teks-lembut); text-align: center; }
+
+/* Tempat planet yang belum ditaruh */
+.bank {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  min-height: calc(var(--pb) + 40px); padding: 8px; border-radius: 16px;
+  background: rgba(0, 0, 0, .2); border: 2px dashed var(--garis-k);
+}
+.bank .kosong { margin: auto; color: var(--teks-lembut); font-weight: 700; font-size: 14px; }
+
+/* Token planet */
+.token {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  width: 78px; min-height: calc(var(--pb) + 30px); padding: 6px 2px 4px;
+  font: inherit; color: var(--teks); background: transparent; border: 2px solid transparent; border-radius: 14px;
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.bank .token:hover { background: rgba(255, 255, 255, .06); }
+.token:active { cursor: grabbing; }
+.token .nama { font-size: 13px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.token.gk-hantu { background: rgba(22, 29, 79, .9); border-color: var(--kuning); }
+.wadah-planet { display: grid; place-items: center; width: 100%; height: var(--pb); }
+
+/* Gambar planet dari gradasi CSS */
+.planet {
+  --d: .8;
+  position: relative; display: block; flex: none;
+  width: calc(var(--pb) * var(--d)); height: calc(var(--pb) * var(--d)); border-radius: 50%;
+  box-shadow: inset calc(var(--pb) * -.12) calc(var(--pb) * -.08) calc(var(--pb) * .18) rgba(0, 0, 0, .5), 0 0 8px rgba(255, 255, 255, .12);
+}
+.p-merkurius { --d: .58; background: radial-gradient(circle at 30% 70%, #8a857f 0 10%, transparent 11%), radial-gradient(circle at 65% 35%, #8a857f 0 9%, transparent 10%), radial-gradient(circle at 35% 35%, #e2dfda, #a39e98 55%, #6b6661); }
+.p-venus { --d: .76; background: radial-gradient(circle at 35% 35%, #fff6d2, #f0d98c 55%, #c39f52); }
+.p-bumi { --d: .78; background: radial-gradient(circle at 30% 38%, #5fc65a 0 15%, transparent 16%), radial-gradient(circle at 66% 64%, #4fb24f 0 17%, transparent 18%), radial-gradient(circle at 60% 22%, #fff 0 7%, transparent 8%), radial-gradient(circle at 35% 35%, #7cc8ff, #2b7bd8 60%, #15468f); }
+.p-mars { --d: .64; background: radial-gradient(circle at 35% 35%, #ff9e70, #d9502a 55%, #8f2c14); }
+.p-jupiter {
+  --d: 1;
+  background:
+    radial-gradient(ellipse 18% 11% at 64% 64%, #c2492f 0 90%, transparent 100%),
+    linear-gradient(180deg, #f1dcb8 0 14%, #c98a4f 14% 24%, #f3e1c0 24% 36%, #b8743d 36% 44%, #ecd2a6 44% 58%, #c4844c 58% 70%, #f1dcb8 70% 84%, #b97a45 84% 100%);
+}
+.p-saturnus { --d: .8; background: linear-gradient(180deg, #f6e5b6 0 30%, #e2c27f 30% 45%, #f3dfa8 45% 65%, #d1ad68 65% 100%); }
+.p-saturnus::before {
+  content: ""; position: absolute; left: -34%; right: -34%; top: 50%; height: 34%;
+  border: calc(var(--pb) * .07) solid rgba(240, 220, 170, .95); border-radius: 50%;
+  transform: translateY(-50%) rotate(-16deg);
+  box-shadow: 0 0 0 1px rgba(120, 90, 40, .5);
+}
+.p-uranus { --d: .74; background: radial-gradient(circle at 35% 35%, #e3fdff, #95e6ee 55%, #4fb2c0); }
+.p-neptunus { --d: .72; background: radial-gradient(circle at 35% 35%, #8ea6ff, #3155dc 55%, #172a86); }
+
+/* Matahari dan orbit */
+.tata { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+.matahari {
+  flex: none; width: 74px; border-radius: 0 999px 999px 0; margin-left: -16px;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 0% 50%, #fffbe0 0, #ffe066 30%, #ffb020 62%, #ff7a1a 100%);
+  box-shadow: 0 0 28px 6px rgba(255, 176, 32, .55);
+}
+.matahari span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; color: #5a2a00; letter-spacing: .04em; }
+.orbit { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
+
+.slot {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  min-width: 0; padding: 6px 2px 4px; border-radius: 16px;
+  border: 3px dashed var(--garis-k); background: rgba(255, 255, 255, .03);
+  transition: border-color .15s, background-color .15s;
+}
+.slot.terisi { border-style: solid; background: var(--kartu-2); }
+.slot-atas { display: flex; align-items: center; gap: 4px; align-self: stretch; justify-content: center; }
+.slot-ke { font-size: 12px; font-weight: 800; color: var(--teks-lembut); }
+.slot-isi { display: grid; place-items: center; width: 100%; flex: 1; min-height: calc(var(--pb) + 30px); }
+.lubang { width: calc(var(--pb) * .7); height: calc(var(--pb) * .7); border-radius: 50%; border: 2px dashed var(--garis-k); }
+.slot .token { width: 100%; min-height: 0; padding: 2px 0; }
+.slot .token .nama { font-size: 12px; }
+.slot.gk-siap { border-color: var(--kuning) !important; background-color: #2a3480 !important; }
+.slot.gk-tolak { background-color: var(--gk-salah-bg) !important; }
+
+/* Langkah 2: pertanyaan */
+.bank-jawab .token { width: 74px; }
+.tanya-daftar { display: grid; gap: 10px; margin-top: 12px; }
+.tanya {
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px;
+  border-radius: 16px; background: rgba(0, 0, 0, .18);
+}
+.tanya-teks { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; }
+.tanya .slot { width: 100px; flex: none; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.go {
+  font: inherit; font-weight: 900; min-height: 54px; padding: 0 32px; font-size: 20px;
+  border: 0; border-radius: 16px; background: var(--kuning); color: #2b2100;
+  box-shadow: 0 5px 0 var(--kuning-gelap); cursor: pointer;
+}
+.go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--kuning-gelap); }
+.tombol-ulang {
+  font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 16px;
+  border: 2px solid var(--garis-k); background: var(--kartu); color: var(--teks); cursor: pointer;
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 640px) {
+  :root { --pb: 44px; }
+  body { padding-left: 10px; padding-right: 10px; }
+  .card { padding: 12px; }
+  .tata { flex-direction: column; gap: 8px; }
+  .matahari { width: auto; height: 44px; margin: -12px -12px 0; border-radius: 0 0 999px 999px / 0 0 100% 100%;
+    background: radial-gradient(ellipse at 50% 0%, #fffbe0 0, #ffe066 30%, #ffb020 62%, #ff7a1a 100%); }
+  .matahari span { writing-mode: horizontal-tb; transform: none; }
+  .orbit { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .token { width: 72px; }
+  .bank { gap: 2px; padding: 6px 4px; }
+  .slot .token .nama { font-size: 11.5px; }
+  .tanya-teks { font-size: 17px; }
+  .tanya .slot { width: 86px; }
+  .saklar { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .token { width: 66px; }
+  .token .nama { font-size: 12px; }
+}

@@ -1,0 +1,96 @@
+/* Game Tambang Huruf. Memakai style.css modul (panel, balok huruf, dunia) dan game-kit.css, lalu menambah bagian game. */
+:root {
+  --gk-tinta: #1b1b1b;
+  --gk-garis: #1b1b1b;
+  --gk-aksen: #5aa832;
+  --gk-aksen-gelap: #3c7a1e;
+  --gk-benar: #2f8f2f;
+  --gk-benar-bg: #e3f6dc;
+  --gk-salah: #c0392b;
+  --gk-salah-bg: #fde3df;
+  --s: clamp(36px, 11vw, 64px); /* satu kotak huruf */
+}
+
+.game main { display: grid; gap: 14px; }
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Bilah atas ---------- */
+.bilah { padding: 10px 12px; }
+.bilah .gk-skor { margin-left: auto; font-weight: 900; }
+.gk-pilih .gk-label { opacity: 1; font-weight: 900; }
+.gk-pilih input + span {
+  border-radius: 0; border: 3px solid var(--ink); background: var(--panel-gelap); color: #fff; opacity: 1;
+  font-weight: 900; text-shadow: 2px 2px 0 var(--ink); padding: 4px 10px;
+}
+.gk-pilih input:checked + span { background: var(--hijau); border-color: var(--ink); box-shadow: inset 3px 3px 0 #7fd147, inset -3px -3px 0 var(--hijau-gelap); }
+.gk-pilih input:focus-visible + span { outline: 3px solid #ffe066; }
+#saklarSuara { min-height: 40px; }
+
+/* ---------- Soal ---------- */
+.soal { text-align: center; padding-bottom: 44px; }
+.soal > * { position: relative; z-index: 1; }
+.soal-ke { margin: 0; font-weight: 800; color: #183a52; }
+.soal-gambar { margin: 6px 0 0; font-size: clamp(64px, 20vw, 96px); line-height: 1.1; }
+.soal-kartu {
+  display: inline-grid; place-items: center; min-width: 140px; height: 110px; margin: 10px 0 0; padding: 0 18px;
+  border: 4px solid var(--ink); background: #fff; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: 4px;
+}
+.soal-tulisan { margin: 4px 0 0; font-size: 34px; font-weight: 900; letter-spacing: 3px; color: var(--ink); opacity: .45; }
+.soal-tulisan.jelas { opacity: 1; color: var(--hijau-gelap); }
+.soal-tombol { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.info-suara { margin: 10px 0 0; padding: 8px 10px; border: 3px solid var(--ink); background: #fff3c4; font-size: 13px; font-weight: 700; text-align: left; }
+
+/* ---------- Langkah ---------- */
+.langkah-game h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 19px; }
+.no {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border: 3px solid var(--ink); background: var(--hijau); color: #fff; font-size: 17px; font-weight: 900;
+  text-shadow: 2px 2px 0 var(--hijau-gelap);
+}
+
+/* Kotak huruf A, B, C, ... */
+.slot-baris { display: flex; justify-content: center; gap: 6px; padding: 16px 0 6px; container-type: inline-size; }
+.slot-huruf {
+  position: relative; display: grid; place-items: center;
+  flex: 0 1 var(--s); min-width: 0; aspect-ratio: 1;
+  border: 4px dashed var(--ink); background: rgba(255, 255, 255, .7);
+  cursor: default; transition: background-color .15s;
+}
+.slot-huruf.terisi { border-style: solid; cursor: pointer; }
+.slot-huruf .gk-kode { position: absolute; top: -14px; left: 50%; z-index: 2; transform: translateX(-50%); min-width: 24px; height: 22px; font-size: 13px; border-radius: 0; }
+.slot-huruf .balok-huruf { --h: 100%; width: 100%; height: 100%; border: 0; font-size: min(calc(var(--s) * .52), 6.4cqi); pointer-events: none; }
+.slot-huruf.gk-salah, .slot-huruf.gk-benar { border-style: solid; border-width: 5px; }
+.slot-huruf.gk-salah .balok-huruf { filter: sepia(.6) saturate(2) hue-rotate(-30deg); }
+.slot-huruf.gk-siap { border-style: solid; }
+
+/* Bank balok huruf */
+.bank {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 12px 8px;
+  border: 3px solid var(--ink); background: #6e6e6e; box-shadow: inset 3px 3px 0 #555, inset -3px -3px 0 #8b8b8b;
+}
+.balok-game { --h: clamp(46px, 13vw, 62px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.balok-game:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.bank .balok-game.terpakai { visibility: hidden; }
+.gk-hantu.balok-huruf { --h: 60px; height: 60px; font-size: 30px; }
+.tip { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.gk-pesan { border-radius: 0; border: 3px solid var(--gk-salah); }
+
+/* Isian banyak suku kata */
+.isian-baris { display: flex; justify-content: center; }
+.gk-isian { font-size: 18px; border-radius: 0; }
+.gk-isian .gk-kode { border-radius: 0; }
+.gk-isian input { width: 72px; border-radius: 0; border-color: var(--ink); }
+
+/* ---------- Tombol & pesan ---------- */
+.aksi { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.aksi .tombol { min-height: 56px; }
+.aksi .tombol:disabled { opacity: .5; cursor: default; }
+.gk-umpan { border-radius: 0; border: 4px solid currentColor; font-size: 17px; }
+.gk-umpan .gk-kode { border-radius: 0; }
+
+@media (max-width: 420px) {
+  .bilah .gk-skor { margin-left: 0; }
+  .gk-pilih input + span { padding: 4px 7px; font-size: 14px; }
+  .slot-baris { gap: 4px; }
+  .slot-huruf { border-width: 3px; }
+}

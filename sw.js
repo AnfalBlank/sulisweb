@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
 //   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v30";
+var VERSI = "v31";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net"];
@@ -19,6 +19,8 @@ var FILES = [
   "assets/ikon/icon-512.png",
   "assets/modul.css",
   "assets/watermark.css",
+  "assets/game-kit.css",
+  "assets/game-kit.js",
   "assets/font/host-grotesk-latin.woff2",
   "assets/font/host-grotesk-latin-ext.woff2",
   "assets/font/playpen-sans-latin.woff2",
@@ -34,20 +36,35 @@ var FILES = [
   "modul/urutkan-bilangan/belajar.html",
   "modul/urutkan-bilangan/style.css",
   "modul/urutkan-bilangan/app.js",
+  "modul/urutkan-bilangan/game.html",
+  "modul/urutkan-bilangan/game.css",
+  "modul/urutkan-bilangan/game.js",
   "modul/bandingkan-bilangan/index.html",
   "modul/bandingkan-bilangan/belajar.html",
   "modul/bandingkan-bilangan/style.css",
   "modul/bandingkan-bilangan/app.js",
+  "modul/bandingkan-bilangan/game.html",
+  "modul/bandingkan-bilangan/game.css",
+  "modul/bandingkan-bilangan/game.js",
   "modul/tambang-bilangan/index.html",
   "modul/tambang-bilangan/belajar.html",
   "modul/tambang-bilangan/style.css",
   "modul/tambang-bilangan/app.js",
+  "modul/tambang-bilangan/game.html",
+  "modul/tambang-bilangan/game.css",
+  "modul/tambang-bilangan/game.js",
   "modul/tambang-huruf/index.html",
   "modul/tambang-huruf/belajar.html",
   "modul/tambang-huruf/style.css",
   "modul/tambang-huruf/app.js",
+  "modul/tambang-huruf/game.html",
+  "modul/tambang-huruf/game.css",
+  "modul/tambang-huruf/game.js",
   "modul/tata-surya/index.html",
   "modul/tata-surya/belajar.html",
+  "modul/tata-surya/game.html",
+  "modul/tata-surya/game.css",
+  "modul/tata-surya/game.js",
   "modul/tata-surya/icons/icon-192.png",
   "modul/tata-surya/icons/apple-touch-icon.png",
   "assets/portofolio/animasi.jpg",

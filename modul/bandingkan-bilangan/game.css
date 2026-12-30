@@ -1,0 +1,100 @@
+/* Game Bandingkan Bilangan. Memakai style.css modul (warna, kartu) dan game-kit.css, lalu menambah bagian game. */
+:root {
+  --gk-tinta: var(--ink);
+  --gk-garis: var(--line);
+  --gk-aksen: var(--brand);
+  --gk-aksen-gelap: var(--brand-deep);
+  --gk-benar: var(--benar);
+  --gk-benar-bg: var(--benar-bg);
+  --gk-salah: var(--salah);
+  --gk-salah-bg: var(--salah-bg);
+}
+
+.game main { display: grid; gap: 14px; }
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Bilah atas ---------- */
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--ink-soft); opacity: 1; }
+.gk-skor { margin-right: 0; }
+.saklar, .dengar {
+  font: inherit; font-weight: 700;
+  padding: 6px 14px; border-radius: 999px;
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  cursor: pointer;
+}
+.saklar { margin-left: auto; }
+.saklar[aria-pressed="false"] { color: var(--ink-soft); background: var(--bg); }
+.dengar { margin-top: 10px; border-color: var(--brand); }
+.dengar:active { transform: translateY(1px); }
+
+/* ---------- Soal ---------- */
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.soal-teks { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+
+/* ---------- Langkah ---------- */
+.langkah-game h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 19px; }
+.no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); box-shadow: 0 3px 0 var(--brand-deep); font-size: 16px; font-weight: 900; flex: none; }
+.tip { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; }
+
+/* Langkah 1: dua kartu bilangan berisi kata */
+.meja-game { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 4vw, 28px); max-width: 540px; margin: 0 auto; }
+.kartu-game {
+  display: grid; justify-items: center; align-content: space-between; gap: 12px;
+  min-width: 0; padding: 14px 8px 12px;
+  border: 4px solid var(--ink); border-radius: 22px; background: #fff;
+  box-shadow: 0 7px 0 var(--ink);
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.kartu-game.unggul { background: #fff6cf; border-color: #e0a800; box-shadow: 0 7px 0 #e0a800; }
+.kata-bil {
+  display: grid; place-items: center; width: 100%; min-height: 3.6em;
+  padding: 4px; border: 0; background: none; cursor: pointer;
+  color: var(--ink); /* semua bilangan satu warna */
+  font-size: clamp(20px, 5.6vw, 28px); font-weight: 900; line-height: 1.15; text-align: center;
+  overflow-wrap: anywhere;
+}
+.kata-bil:active { transform: scale(.97); }
+.isian-bil { padding: 4px 6px; background: #fff; }
+.isian-bil input { width: clamp(64px, 19vw, 92px); font-size: clamp(30px, 8.5vw, 40px); letter-spacing: 1px; }
+
+/* Langkah 2: kalimat matematika "47 [lebih besar dari] 23" */
+.kalimat-baris { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.bil-kalimat {
+  flex: none; min-width: 1.3em; color: var(--ink); text-align: center;
+  font-size: clamp(32px, 9vw, 52px); font-weight: 900; line-height: 1;
+}
+.slot-kalimat {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 0 1 260px; min-width: 0; min-height: 62px; padding: 8px 10px;
+  font: inherit; color: var(--ink-soft); font-size: 15px; font-weight: 700;
+  background: var(--bg); border: 3px dashed var(--brand-deep); border-radius: 16px;
+  cursor: default; transition: border-color .15s, background-color .15s;
+}
+.slot-kalimat.terisi { border-style: solid; border-color: var(--ink); background: #fff; color: var(--ink); font-size: clamp(17px, 4.8vw, 22px); font-weight: 900; line-height: 1.15; cursor: pointer; }
+.slot-kalimat .gk-kode { flex: none; }
+
+.kartu-kalimat-baris { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding: 12px; border-radius: 14px; background: var(--bg); border: 2px dashed var(--line); }
+.kartu-kalimat {
+  min-height: 54px; padding: 8px 16px;
+  font: inherit; font-size: clamp(17px, 4.6vw, 20px); font-weight: 800; color: var(--ink);
+  background: #fff; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.kartu-kalimat:hover { background: #fffbe8; }
+.kartu-kalimat:active { cursor: grabbing; }
+.kartu-kalimat.dipakai { opacity: .45; box-shadow: 0 2px 0 var(--ink); transform: translateY(2px); }
+.kartu-kalimat.gk-hantu { opacity: 1; transform: none; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tombol-cek, .tombol-lanjut { min-height: 54px; padding: 0 32px; font-size: 20px; }
+.tombol-ulang { font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+
+@media (max-width: 420px) {
+  body { padding-left: 12px; padding-right: 12px; }
+  .langkah-game { padding: 12px 10px; }
+  .saklar { margin-left: 0; }
+  .kartu-kalimat { flex: 1 1 100%; }
+}

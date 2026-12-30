@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Tambang Huruf</title>
+  <meta name="description" content="Game membaca permulaan: susun balok huruf menjadi suku kata dan kata, lalu hitung suku katanya.">
+  <meta name="theme-color" content="#8fd3ff">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Tambang <span>Huruf</span></h1>
+    <p class="sub">Susun balok huruf menjadi suku kata dan kata!</p>
+  </header>
+
+  <main>
+    <div class="bilah panel gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="1" checked><span>1 · Suku kata</span></label>
+        <label><input type="radio" name="level" value="2"><span>2 · Kata 2 suku</span></label>
+        <label><input type="radio" name="level" value="3"><span>3 · Kata 3 suku</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="tombol" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="dunia soal" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b> · <span id="soalTeks">Susun suku kata ini</span></p>
+      <div class="soal-gambar" id="soalGambar" aria-hidden="true">📕</div>
+      <p class="soal-kartu" id="soalKartu">ba</p>
+      <p class="soal-tulisan" id="soalTulisan" hidden>buku</p>
+      <div class="soal-tombol">
+        <button type="button" id="dengarSoal" class="tombol utama">🔊 Dengarkan</button>
+        <button type="button" id="lihatTulisan" class="tombol">💡 Lihat tulisan</button>
+      </div>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet. Tekan “💡 Lihat tulisan” untuk melihat katanya.</p>
+    </section>
+
+    <section class="panel langkah-game">
+      <h2><span class="no">1</span> Seret balok huruf ke kotaknya</h2>
+      <div class="slot-baris" id="slotBaris" aria-label="Kotak huruf"></div>
+      <div class="bank" id="bank" aria-label="Balok huruf"></div>
+      <p class="tip">Ketuk balok huruf untuk mendengar dan menaruhnya. Ketuk huruf di kotak untuk mengambilnya lagi.</p>
+      <p class="gk-pesan" id="pesanSeret" role="status" hidden></p>
+    </section>
+
+    <section class="panel langkah-game" id="langkahSuku" hidden>
+      <h2><span class="no">2</span> Ada berapa suku kata?</h2>
+      <div class="isian-baris">
+        <label class="gk-isian" id="isianSuku"><span class="gk-kode" id="kodeSuku">C</span>
+          <input id="inSuku" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Banyak suku kata">
+          <span>suku kata</span></label>
+      </div>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol">↺ Kosongkan</button>
+      <button type="button" id="cek" class="tombol utama besar">Cek ✓</button>
+      <button type="button" id="lanjut" class="tombol utama besar" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

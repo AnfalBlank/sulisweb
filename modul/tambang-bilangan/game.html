@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Tambang Bilangan</title>
+  <meta name="description" content="Game matematika: ubah soal kalimat menjadi kalimat matematika dengan lambang + − =, lalu hitung hasilnya sampai 20.">
+  <meta name="theme-color" content="#8fd3ff">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Tambang <span>Bilangan</span></h1>
+    <p class="sub">Ubah soal menjadi kalimat matematika, lalu hitung hasilnya!</p>
+  </header>
+
+  <main>
+    <div class="panel bilah gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="1" checked><span>1 · Tambah sampai 10</span></label>
+        <label><input type="radio" name="level" value="2"><span>2 · Kurang sampai 20</span></label>
+        <label><input type="radio" name="level" value="3"><span>3 · Campur sampai 20</span></label>
+      </div>
+      <p class="gk-skor skor-permata" aria-live="polite"><span class="ikon-permata" aria-hidden="true"></span><span class="sr">Permata: </span><b id="skor">0</b></p>
+      <button type="button" id="saklarSuara" class="tombol saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="dunia soal-kartu" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b></p>
+      <p class="soal" id="soal"></p>
+      <div class="tumpukan" id="tumpukan" aria-hidden="true"></div>
+      <div class="dengar-baris">
+        <button type="button" id="dengarSoal" class="tombol dengar">🔊 Dengarkan soal</button>
+      </div>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+
+    <section class="panel langkah-game">
+      <h2><span class="no">1</span> Pilih tandanya: tambah atau kurang?</h2>
+      <div class="gudang" aria-label="Balok tanda">
+        <div class="sumber-wadah">
+          <button type="button" class="blok-tanda sumber" data-op="tambah" aria-label="Tanda tambah. Seret ke kotak B, atau ketuk untuk memasang"><span class="lambang">+</span></button>
+          <span class="sumber-label">tambah</span>
+        </div>
+        <div class="sumber-wadah">
+          <button type="button" class="blok-tanda sumber" data-op="kurang" aria-label="Tanda kurang. Seret ke kotak B, atau ketuk untuk memasang"><span class="lambang">−</span></button>
+          <span class="sumber-label">kurang</span>
+        </div>
+      </div>
+      <p class="tip">Seret tanda ke kotak <span class="gk-kode">B</span>, atau ketuk tandanya.</p>
+      <p class="gk-pesan" id="pesanSeret" role="status" hidden></p>
+    </section>
+
+    <section class="panel langkah-game">
+      <h2><span class="no">2</span> Tulis kalimat matematikanya</h2>
+      <div class="kalimat-baris" id="kalimatBaris">
+        <label class="gk-isian kolom" data-kode="A"><span class="gk-kode">A</span>
+          <input id="inA" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="A, bilangan pertama">
+        </label>
+        <div class="gk-isian kolom" data-kode="B"><span class="gk-kode">B</span>
+          <button type="button" id="slotB" class="slot-tanda" aria-label="B, kotak tanda. Masih kosong"><span class="kosong" aria-hidden="true">?</span></button>
+        </div>
+        <label class="gk-isian kolom" data-kode="C"><span class="gk-kode">C</span>
+          <input id="inC" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="C, bilangan kedua">
+        </label>
+        <span class="sama" aria-label="sama dengan">=</span>
+        <label class="gk-isian kolom hasil" data-kode="D"><span class="gk-kode">D</span>
+          <input id="inD" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="D, hasil">
+        </label>
+      </div>
+      <p class="tip">Hitung balok rumputnya kalau perlu bantuan.</p>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol">↺ Kosongkan</button>
+      <button type="button" id="cek" class="tombol utama">Cek ✓</button>
+      <button type="button" id="lanjut" class="tombol utama" hidden>Gali lagi →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+    <p class="kalimat-hasil" id="kalimatHasil" hidden></p>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

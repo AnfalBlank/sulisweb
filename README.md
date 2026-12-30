@@ -138,6 +138,18 @@ Three.js dan gambar planet dimuat dari CDN jsdelivr, jadi **pembukaan pertama bu
 
 Untuk memperbarui dari repo aslinya: ambil `index.html` terbaru dari repo, simpan sebagai `modul/tata-surya/belajar.html`, lalu ulangi tiga perubahan di atas.
 
+## Game di setiap modul (`game.html`)
+
+Setiap modul punya game sendiri, dibuka dari tombol **🎮 Main Game** di sampul dan tautan "Main game" di halaman belajar. Semua game memakai pola yang sama dengan game Puluhan & Satuan: soal, seret-lepas atau ketuk, isian, tombol **Cek**. Benar: kembang api, bunyi, pujian dibacakan, skor bertambah. Salah: kolom yang belum tepat merah, bergetar, HP bergetar, bunyi salah, dan daftar kode kolomnya (A, B, C, ...). Level yang dipilih diingat. Bagian bersama ada di `assets/game-kit.js` dan `assets/game-kit.css`.
+
+| Modul | Game | Kode kolom | Level |
+|---|---|---|---|
+| Kereta Bilangan | Masukkan 5 kartu ke gerbong sesuai urutan (terkecil atau terbesar dulu), lalu tulis bilangan terkecil dan terbesar. Tanpa simbol `<`/`>`. | A–E gerbong, F terkecil, G terbesar | 1–20 · 1–50 · 1–99 (level 3 banyak bilangan berpuluhan sama) |
+| Bandingkan Bilangan | Dua bilangan ditulis dengan kata. Tulis lambangnya, lalu pasang kartu kalimat "lebih besar dari / lebih kecil dari / sama dengan". Tanpa simbol. | A kiri, B kanan, C kalimat | 1–20 · 1–50 · 1–99 |
+| Tambang Bilangan | Soal kalimat ("8 tambah 5 sama dengan berapa?") diubah jadi kalimat matematika: isi bilangan, seret tanda + atau −, isi hasil. | A, B tanda, C, D hasil | tambah sampai 10 · kurang sampai 20 · campur sampai 20 |
+| Tambang Huruf | Susun balok huruf menjadi suku kata atau kata bergambar, lalu isi banyak suku katanya. Ada tombol "Lihat tulisan" untuk perangkat tanpa suara. | A, B, ... per huruf, lalu banyak suku kata | suku kata · kata 2 suku · kata 3 suku |
+| Jelajah Tata Surya | Susun planet dari yang terdekat dengan Matahari (planet digambar dengan CSS, jalan offline). Level 3 ditambah 2 pertanyaan (mis. planet terbesar). | A–H urutan, I–J pertanyaan | 4 planet dalam · 8 planet · 8 planet + 2 pertanyaan |
+
 ## Yang dibuang dari PRD dan alasannya
 
 - **Login & manajemen akun admin (F-06, Bagian 2).** Aplikasi tidak menyimpan data murid apa pun, jadi login tidak melindungi apa-apa. Login juga bertabrakan dengan syarat offline (Bagian 10, baris "Konsistensi") dan menambah server, database, serta panel admin hanya untuk 3 pengguna. Tanpa login, murid langsung bisa belajar dan aplikasi cukup di-hosting sebagai file statis.

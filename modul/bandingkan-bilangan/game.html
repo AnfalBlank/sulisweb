@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Bandingkan Bilangan</title>
+  <meta name="description" content="Game matematika: baca dua bilangan, tulis lambang bilangannya, lalu lengkapi kalimat matematika lebih besar dari, lebih kecil dari, atau sama dengan.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Bandingkan <span>Bilangan</span></h1>
+    <p class="sub">Baca dua bilangan, tulis lambangnya, lalu lengkapi kalimat matematikanya.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="20" checked><span>1: 1–20</span></label>
+        <label><input type="radio" name="level" value="50"><span>2: 1–50</span></label>
+        <label><input type="radio" name="level" value="99"><span>3: 1–99</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="soal card" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b></p>
+      <p class="soal-teks">Bandingkan dua bilangan ini</p>
+      <button type="button" id="dengarSoal" class="dengar">🔊 Dengarkan soal</button>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">1</span> Tulis lambang bilangannya</h2>
+      <div class="meja-game">
+        <div class="kartu-game" id="kartuKiri">
+          <button type="button" class="kata-bil" id="kataKiri" aria-label="Dengarkan bilangan kiri">empat puluh tujuh</button>
+          <label class="gk-isian isian-bil"><span class="gk-kode">A</span>
+            <input id="inA" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Lambang bilangan kiri">
+          </label>
+        </div>
+        <div class="kartu-game" id="kartuKanan">
+          <button type="button" class="kata-bil" id="kataKanan" aria-label="Dengarkan bilangan kanan">dua puluh tiga</button>
+          <label class="gk-isian isian-bil"><span class="gk-kode">B</span>
+            <input id="inB" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Lambang bilangan kanan">
+          </label>
+        </div>
+      </div>
+      <p class="tip">Ketuk tulisan bilangan untuk mendengarnya.</p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">2</span> Lengkapi kalimat matematikanya</h2>
+      <div class="kalimat-baris">
+        <span class="bil-kalimat" id="bilKiri" aria-label="Bilangan kiri">…</span>
+        <button type="button" class="slot-kalimat" id="slot" aria-label="Tempat kalimat matematika, kosong">
+          <span class="gk-kode">C</span><span class="slot-isi" id="slotIsi">Seret kalimat ke sini</span>
+        </button>
+        <span class="bil-kalimat" id="bilKanan" aria-label="Bilangan kanan">…</span>
+      </div>
+      <div class="kartu-kalimat-baris" id="pilihanKalimat" aria-label="Pilihan kalimat matematika">
+        <button type="button" class="kartu-kalimat" data-k="besar">lebih besar dari</button>
+        <button type="button" class="kartu-kalimat" data-k="kecil">lebih kecil dari</button>
+        <button type="button" class="kartu-kalimat" data-k="sama">sama dengan</button>
+      </div>
+      <p class="tip">Seret atau ketuk kalimat. Ketuk kotak <b>C</b> untuk mengosongkannya.</p>
+      <p class="gk-pesan" id="pesanSeret" role="status" hidden></p>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

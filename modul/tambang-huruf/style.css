@@ -266,3 +266,6 @@ button { font: inherit; color: inherit; }
 .beliung { position: fixed; width: 56px; height: 56px; background: var(--tekstur-beliung) center / contain no-repeat; image-rendering: pixelated; transform-origin: 20% 90%; }
 .serpihan { position: fixed; width: 10px; height: 10px; }
 .permata-terbang { position: fixed; width: 34px; height: 34px; margin: -17px 0 0 -17px; background: var(--tekstur-permata) center / contain no-repeat; image-rendering: pixelated; }
+
+/* Tautan ke game di bawah judul */
+.sub a { display: inline-block; padding: 1px 8px; border: 3px solid var(--ink); background: #fff; color: var(--ink); font-weight: 900; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }

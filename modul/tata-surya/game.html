@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Tata Surya</title>
+  <meta name="description" content="Game IPAS: susun planet dari yang paling dekat dengan Matahari, lalu jawab pertanyaan tentang planet.">
+  <meta name="theme-color" content="#1b1f4b">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Tata Surya</h1>
+    <p class="sub">Susun planet dari yang paling dekat dengan Matahari.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="1" checked><span>1: 4 planet dalam</span></label>
+        <label><input type="radio" name="level" value="2"><span>2: 8 planet</span></label>
+        <label><input type="radio" name="level" value="3"><span>3: 8 planet + 2 pertanyaan</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+
+    <section class="soal card" aria-live="polite">
+      <p class="soal-ke">Soal <b id="nomor">1</b></p>
+      <p class="soal-teks" id="soalTeks">Susun 4 planet dari yang paling dekat dengan Matahari</p>
+      <button type="button" id="dengarSoal" class="dengar">🔊 Dengarkan soal</button>
+      <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+    </section>
+
+    <section class="langkah-game card">
+      <h2><span class="no">1</span> <span>Seret planet ke orbitnya</span></h2>
+      <div class="bank" id="bank" aria-label="Planet yang belum ditaruh"></div>
+      <div class="tata">
+        <div class="matahari" aria-hidden="true"><span>Matahari</span></div>
+        <div class="orbit" id="orbit" aria-label="Tempat orbit, dari yang paling dekat dengan Matahari"></div>
+      </div>
+      <p class="tip">Ketuk planet untuk menaruhnya di orbit kosong pertama. Ketuk planet di orbit untuk mengambilnya lagi.</p>
+      <p class="gk-pesan" id="pesanSeret" role="status" hidden></p>
+    </section>
+
+    <section class="langkah-game card" id="langkah2" hidden>
+      <h2><span class="no">2</span> <span>Jawab pertanyaannya</span></h2>
+      <div class="bank bank-jawab" id="bank2" aria-label="Pilihan planet untuk menjawab"></div>
+      <div class="tanya-daftar" id="tanyaDaftar"></div>
+      <p class="tip">Seret atau ketuk planet untuk menjawab.</p>
+    </section>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>
