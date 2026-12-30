@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
 //   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v28";
+var VERSI = "v29";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net"];
@@ -18,6 +18,7 @@ var FILES = [
   "assets/ikon/icon-192.png",
   "assets/ikon/icon-512.png",
   "assets/modul.css",
+  "assets/watermark.css",
   "assets/font/host-grotesk-latin.woff2",
   "assets/font/host-grotesk-latin-ext.woff2",
   "assets/font/playpen-sans-latin.woff2",

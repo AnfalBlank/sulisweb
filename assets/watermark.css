@@ -1,0 +1,39 @@
+/* Tanda air hak cipta Sulis di semua halaman modul dan game: label kecil di pojok kanan bawah.
+   Tidak bisa diklik (pointer-events: none), jadi seret, ketuk, dan ketik di modul tetap berjalan seperti biasa. */
+.tanda-air {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 2147483000;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.tanda-air span {
+  display: block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: rgba(13, 42, 48, 0.85);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+  font: 800 14px/1.5 "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* Di HP sedikit lebih kecil dan tembus pandang agar tidak menutupi tombol */
+@media (max-width: 560px) {
+  .tanda-air {
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .tanda-air span {
+    padding: 3px 10px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    color: rgba(13, 42, 48, 0.72);
+    box-shadow: none;
+  }
+}
