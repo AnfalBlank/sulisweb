@@ -9,12 +9,31 @@
 .game main { display: grid; gap: 14px; }
 .nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-/* Balok di game pakai ukuran sendiri agar 9 batang muat di HP */
-.game .keping { display: block; width: var(--gb); height: var(--gh); }
+/* Benda di game pakai ukuran sendiri agar 9 kelompok muat di HP.
+   Ukuran permen (--c) dan stik (--sw, --sh) dari style.css modul dihitung ulang dari ukuran game. */
+.game, .game .sumber {
+  --c: calc(var(--gb) * 0.62);
+  --sw: calc(var(--gb) * 0.27);
+  --sh: calc(var(--gb) * 2.2);
+}
 .sumber { --gb: 22px; --gh: 12px; }
-.game .keping::before { top: calc(var(--gh) * -0.3); height: calc(var(--gh) * 0.3 + 1px); }
-.batang { display: flex; flex-direction: column-reverse; width: var(--gb); padding-top: calc(var(--gh) * 0.3); }
-.batang .keping:not(:last-child)::before { display: none; }
+.tema-permen .sumber[data-jenis="batang"] { --gb: 17px; }
+.game .keping { display: block; }
+.batang { position: relative; flex: none; }
+
+/* Balok: batang = 10 balok bertumpuk ke atas */
+.game.tema-balok .keping { width: var(--gb); height: var(--gh); }
+.game.tema-balok .keping::before { top: calc(var(--gh) * -0.3); height: calc(var(--gh) * 0.3 + 1px); }
+.tema-balok .batang { display: flex; flex-direction: column-reverse; width: var(--gb); padding-top: calc(var(--gh) * 0.3); }
+.tema-balok .batang .keping:not(:last-child)::before { display: none; }
+.tema-balok .lepas, .tema-balok .contoh-balok { padding-top: calc(var(--gh) * 0.3); }
+
+/* Permen: toples berisi 10 permen. Tutupnya perlu ruang di atas. */
+.tema-permen .batang { margin-top: 9px; }
+.tema-permen .lepas .keping, .tema-permen .contoh-balok .keping { margin-bottom: 2px; }
+
+/* Stik: ikat berisi 10 stik dengan karet */
+.tema-stik .isi-kotak { gap: 10px 8px; }
 
 /* ---------- Bilah atas ---------- */
 .bilah { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 12px 14px; }
@@ -53,7 +72,7 @@
 .sumber:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .sumber-label { display: grid; text-align: left; font-weight: 800; line-height: 1.2; }
 .sumber-label small { font-weight: 700; color: var(--ink-soft); }
-.contoh-balok { display: block; padding-top: calc(var(--gh) * 0.3); }
+.contoh-balok { display: block; }
 
 /* Kotak tujuan */
 .kotak-baris { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-top: 14px; }
@@ -61,11 +80,14 @@
 .kotak h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 17px; }
 .kotak.siap { border-color: var(--brand-deep); background: #e8fbfb; }
 .kotak.tolak { border-color: var(--error); background: var(--error-bg); }
-.isi-kotak { display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 6px 5px; min-height: calc(var(--gh) * 10.3 + 8px); padding: 4px; }
+.isi-kotak { display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 6px 5px; min-height: var(--tinggi-isi); padding: 4px; }
+.game { --tinggi-isi: calc(var(--gh) * 10.3 + 8px); }
+.game.tema-permen { --tinggi-isi: calc(var(--c) * 5 + 52px); }
+.game.tema-stik { --tinggi-isi: calc(var(--sh) + 8px); }
 #isiSatuan { gap: 10px 8px; }
 .isi-kotak .kosong { position: static; display: block; width: 100%; margin: auto; color: var(--ink-soft); font-size: 14px; font-weight: 700; font-style: normal; text-align: center; }
 .isi-kotak > .batang, .isi-kotak > .lepas { cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.lepas { display: block; padding-top: calc(var(--gh) * 0.3); }
+.lepas { display: block; }
 .tip { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; }
 .pesan-seret { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--error-bg); color: var(--error); font-weight: 700; text-align: center; }
 
@@ -114,8 +136,8 @@
 
 @media (max-width: 560px) {
   .kotak-baris { grid-template-columns: minmax(0, 1fr); }
-  .isi-kotak { min-height: calc(var(--gh) * 10.3 + 8px); }
-  #isiSatuan { min-height: calc(var(--gh) * 2.6 + 8px); }
+  .tema-balok #isiSatuan { min-height: calc(var(--gh) * 2.6 + 8px); }
+  .tema-permen #isiSatuan { min-height: calc(var(--c) + 8px); }
   .saklar { margin-left: 0; }
   .isian-baris { flex-direction: column; gap: 2px; }
 }

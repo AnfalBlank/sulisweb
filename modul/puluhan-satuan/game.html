@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Game Puluhan &amp; Satuan</title>
-  <meta name="description" content="Game matematika: susun balok puluhan dan satuan, isi banyaknya, lalu tulis lambang bilangannya.">
+  <meta name="description" content="Game matematika: susun balok, permen, atau stik menjadi puluhan dan satuan, isi banyaknya, lalu tulis lambang bilangannya.">
   <meta name="theme-color" content="#24ecf0">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
@@ -19,7 +19,7 @@
       <a class="kembali" href="belajar.html">Belajar dulu</a>
     </nav>
     <h1>Game Puluhan <span>&amp;</span> Satuan</h1>
-    <p class="sub">Susun baloknya, isi puluhan dan satuan, lalu tulis lambang bilangannya.</p>
+    <p class="sub">Susun <span data-t="benda">balok</span>nya, isi puluhan dan satuan, lalu tulis lambang bilangannya.</p>
   </header>
 
   <main>
@@ -29,6 +29,12 @@
         <label><input type="radio" name="level" value="30" checked><span>Sampai 30</span></label>
         <label><input type="radio" name="level" value="60"><span>Sampai 60</span></label>
         <label><input type="radio" name="level" value="99"><span>Sampai 99</span></label>
+      </div>
+      <div class="level tema-pilih" role="radiogroup" aria-label="Pilih gambar">
+        <span class="bilah-label">Gambar:</span>
+        <label><input type="radio" name="tema" value="balok" checked><span>Balok</span></label>
+        <label><input type="radio" name="tema" value="permen"><span>Permen</span></label>
+        <label><input type="radio" name="tema" value="stik"><span>Stik</span></label>
       </div>
       <p class="skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
       <button type="button" id="saklarSuara" class="saklar" aria-pressed="true">🔊 Suara nyala</button>
@@ -43,28 +49,28 @@
     </section>
 
     <section class="langkah-game card">
-      <h2><span class="no">1</span> Seret balok ke kotaknya</h2>
-      <div class="gudang" aria-label="Tempat balok">
-        <button type="button" class="sumber" data-jenis="batang" aria-label="Batang berisi 10 balok. Seret ke kotak Puluhan, atau ketuk untuk menambah">
+      <h2><span class="no">1</span> <span>Seret <span data-t="benda">balok</span> ke kotaknya</span></h2>
+      <div class="gudang" aria-label="Tempat benda">
+        <button type="button" class="sumber" data-jenis="batang">
           <span class="contoh-batang" aria-hidden="true"></span>
-          <span class="sumber-label">Batang<small>10 balok</small></span>
+          <span class="sumber-label"><span data-t="Grup">Batang</span><small>10 <span data-t="benda">balok</span></small></span>
         </button>
-        <button type="button" class="sumber" data-jenis="balok" aria-label="1 balok. Seret ke kotak Satuan, atau ketuk untuk menambah">
+        <button type="button" class="sumber" data-jenis="balok">
           <span class="contoh-balok" aria-hidden="true"><span class="keping"></span></span>
-          <span class="sumber-label">Balok<small>1 balok</small></span>
+          <span class="sumber-label"><span data-t="Benda">Balok</span><small>1 <span data-t="benda">balok</span></small></span>
         </button>
       </div>
       <div class="kotak-baris">
         <div class="kotak" id="kotakPuluhan" data-terima="batang" data-kode="A">
           <h3><span class="kode">A</span> Puluhan</h3>
-          <div class="isi-kotak" id="isiPuluhan"><p class="kosong">Seret batang ke sini</p></div>
+          <div class="isi-kotak" id="isiPuluhan"><p class="kosong">Seret <span data-t="grup">batang</span> ke sini</p></div>
         </div>
         <div class="kotak" id="kotakSatuan" data-terima="balok" data-kode="B">
           <h3><span class="kode">B</span> Satuan</h3>
-          <div class="isi-kotak" id="isiSatuan"><p class="kosong">Seret balok ke sini</p></div>
+          <div class="isi-kotak" id="isiSatuan"><p class="kosong">Seret <span data-t="benda">balok</span> ke sini</p></div>
         </div>
       </div>
-      <p class="tip">Ketuk balok di dalam kotak untuk mengambilnya lagi.</p>
+      <p class="tip">Ketuk <span data-t="benda">balok</span> di dalam kotak untuk mengambilnya lagi.</p>
       <p class="pesan-seret" id="pesanSeret" role="status" hidden></p>
     </section>
 

@@ -390,11 +390,32 @@ main, .top { max-width: 880px; margin: 0 auto; }
 .toples.sementara { border-color: transparent; background: transparent; }
 .toples.sementara::before { opacity: 0; }
 
+/* Kotak satuan tema permen: permen terpisah dan berjarak, 2 kolom x 5 baris, cetakan 10 lingkaran.
+   Begitu 10 terkumpul, permen merapat dan toplesnya tertutup. */
+.tema-permen { --pg: 10px; }
+.toples.sementara {
+  gap: var(--pg);
+  width: calc(var(--c) * 2 + var(--pg));
+  height: calc(var(--c) * 5 + var(--pg) * 4);
+  padding: 0;
+  border-width: 0;
+}
 .tema-permen .slot {
   top: 0;
-  width: calc(var(--c) * 2 + 19px);
-  height: calc(var(--c) * 5 + 32px);
-  border-radius: 8px 8px 16px 16px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: var(--pg);
+  width: calc(var(--c) * 2 + var(--pg));
+  height: calc(var(--c) * 5 + var(--pg) * 4);
+  border: 0;
+}
+.tema-permen .slot i {
+  display: block;
+  width: var(--c);
+  height: var(--c);
+  border: 2px dashed var(--slot);
+  border-radius: 50%;
 }
 
 .tema-permen .keping {
@@ -436,13 +457,32 @@ main, .top { max-width: 880px; margin: 0 auto; }
 }
 .ikat.sementara::before { opacity: 0; transform: scaleX(0.6); }
 
+/* Kotak satuan tema stik: stik berdiri terpisah dan berjarak, 5 kolom x 2 baris, cetakan 10 stik.
+   Begitu 10 terkumpul, stik merapat lalu diikat karet. */
+.tema-stik { --stg: 9px; }
+.ikat.sementara {
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: var(--stg);
+  width: calc(var(--sw) * 5 + var(--stg) * 4);
+  height: calc(var(--sh) * 2 + var(--stg));
+}
 .tema-stik .slot {
-  top: -3px;
-  width: calc(var(--sw) * 10 + 9px + 6px);
-  height: calc(var(--sh) + 6px);
-  border-radius: 6px;
-  background: repeating-linear-gradient(to right, transparent 0 var(--sw), var(--line) var(--sw) calc(var(--sw) + 1px));
-  background-position: 2px 0;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: var(--stg);
+  width: calc(var(--sw) * 5 + var(--stg) * 4);
+  height: calc(var(--sh) * 2 + var(--stg));
+  border: 0;
+}
+.tema-stik .slot i {
+  display: block;
+  width: var(--sw);
+  height: var(--sh);
+  border: 2px dashed var(--slot);
+  border-radius: 999px;
 }
 
 .tema-stik .keping {

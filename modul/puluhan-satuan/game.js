@@ -149,11 +149,43 @@
     $("pesanSeret").hidden = true;
   }
 
-  // ---------- Balok ----------
+  // ---------- Gambar: balok, permen, atau stik (sama dengan pilihan di halaman belajar) ----------
+  // grup = kumpulan 10 benda (1 puluhan); kelas = tampilan kelompoknya di style.css modul
+  var TEMA = {
+    balok: { benda: "balok", grup: "batang", kelas: "" },
+    permen: { benda: "permen", grup: "toples", kelas: "toples" },
+    stik: { benda: "stik", grup: "ikat", kelas: "ikat" }
+  };
+  var tema = "balok";
+  function besar(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function nama() { return TEMA[tema]; }
+
+  function pasangTema(t) {
+    tema = TEMA.hasOwnProperty(t) ? t : "balok";
+    var n = nama();
+    document.body.classList.remove("tema-balok", "tema-permen", "tema-stik");
+    document.body.classList.add("tema-" + tema);
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var k = el.dataset.t;
+      var v = n[k.toLowerCase()];
+      el.textContent = k.charAt(0) === k.charAt(0).toUpperCase() ? besar(v) : v;
+    });
+    document.querySelectorAll(".batang").forEach(function (b) {
+      b.classList.remove("toples", "ikat");
+      if (n.kelas) b.classList.add(n.kelas);
+    });
+    var sb = document.querySelector('.sumber[data-jenis="batang"]');
+    var sk = document.querySelector('.sumber[data-jenis="balok"]');
+    sb.setAttribute("aria-label", besar(n.grup) + " berisi 10 " + n.benda + ". Seret ke kotak Puluhan, atau ketuk untuk menambah");
+    sk.setAttribute("aria-label", "1 " + n.benda + ". Seret ke kotak Satuan, atau ketuk untuk menambah");
+    isiPuluhan.querySelectorAll(".batang").forEach(function (b) { b.setAttribute("aria-label", "1 " + n.grup + ", ketuk untuk mengambil"); });
+    isiSatuan.querySelectorAll(".lepas").forEach(function (b) { b.setAttribute("aria-label", "1 " + n.benda + ", ketuk untuk mengambil"); });
+  }
+
   function buatKeping() { var k = document.createElement("span"); k.className = "keping"; return k; }
   function buatBatang() {
     var b = document.createElement("span");
-    b.className = "batang";
+    b.className = "batang" + (nama().kelas ? " " + nama().kelas : "");
     for (var i = 0; i < 10; i++) b.appendChild(buatKeping());
     return b;
   }
@@ -204,17 +236,21 @@
     if (state.sudahBenar) return false;
     var tujuan = jenis === "batang" ? $("kotakPuluhan") : $("kotakSatuan");
     if (kotak && kotak !== tujuan) {
-      pesanSeret(jenis === "batang" ? "Batang berisi 10 balok, taruh di kotak Puluhan ya." : "Balok satuan ditaruh di kotak Satuan ya.", kotak);
+      pesanSeret(jenis === "batang"
+        ? besar(nama().grup) + " berisi 10 " + nama().benda + ", taruh di kotak Puluhan ya."
+        : besar(nama().benda) + " satuan ditaruh di kotak Satuan ya.", kotak);
       return false;
     }
     if (jumlah(jenis) >= MAKS) {
-      pesanSeret(jenis === "batang" ? "Kotak Puluhan paling banyak 9 batang." : "Sudah 9 balok. Kalau ada 10 balok, ganti dengan 1 batang di kotak Puluhan.", tujuan);
+      pesanSeret(jenis === "batang"
+        ? "Kotak Puluhan paling banyak 9 " + nama().grup + "."
+        : "Sudah 9 " + nama().benda + ". Kalau ada 10 " + nama().benda + ", ganti dengan 1 " + nama().grup + " di kotak Puluhan.", tujuan);
       return false;
     }
     var el = jenis === "batang" ? buatBatang() : buatBalok();
     el.setAttribute("role", "button");
     el.setAttribute("tabindex", "0");
-    el.setAttribute("aria-label", jenis === "batang" ? "1 batang, ketuk untuk mengambil" : "1 balok, ketuk untuk mengambil");
+    el.setAttribute("aria-label", "1 " + (jenis === "batang" ? nama().grup : nama().benda) + ", ketuk untuk mengambil");
     (jenis === "batang" ? isiPuluhan : isiSatuan).appendChild(el);
     perbaruiKosong();
     hapusTanda();
@@ -328,7 +364,9 @@
   });
 
   // ---------- Cek ----------
-  var NAMA_KODE = { A: "balok puluhan", B: "balok satuan", C: "isian puluhan", D: "isian satuan", E: "lambang bilangan" };
+  function namaKode(k) {
+    return { A: nama().grup + " puluhan", B: nama().benda + " satuan", C: "isian puluhan", D: "isian satuan", E: "lambang bilangan" }[k];
+  }
 
   function cek() {
     if (state.sudahBenar) return;
@@ -374,7 +412,7 @@
     umpan.append("Coba lagi! Yang belum tepat: ");
     salah.forEach(function (k, i) {
       var b = document.createElement("span"); b.className = "kode"; b.textContent = k;
-      umpan.append(b, " " + NAMA_KODE[k] + (i < salah.length - 1 ? ", " : "."));
+      umpan.append(b, " " + namaKode(k) + (i < salah.length - 1 ? ", " : "."));
     });
     bunyiSalah();
     if (navigator.vibrate) navigator.vibrate([90, 50, 90]);
@@ -437,6 +475,19 @@
   });
   $("ulang").addEventListener("click", function () { if (!state.sudahBenar) kosongkan(); });
   $("dengarSoal").addEventListener("click", ucapSoal);
+  // Ganti gambar: susunan murid tetap, hanya tampilannya yang berubah. Pilihan disimpan bersama halaman belajar.
+  try {
+    var simpanTema = localStorage.getItem("tema");
+    if (TEMA.hasOwnProperty(simpanTema)) document.querySelector('input[name="tema"][value="' + simpanTema + '"]').checked = true;
+  } catch (e) { /* penyimpanan tidak tersedia */ }
+  pasangTema(document.querySelector('input[name="tema"]:checked').value);
+  document.querySelectorAll('input[name="tema"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      pasangTema(r.value);
+      try { localStorage.setItem("tema", r.value); } catch (e) { /* abaikan */ }
+    });
+  });
+
   document.querySelectorAll('input[name="level"]').forEach(function (r) {
     r.addEventListener("change", function () { soalBaru(); ucapSoal(); });
   });
