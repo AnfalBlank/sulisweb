@@ -70,7 +70,7 @@ Dua kartu bilangan acak 1–99 dibagikan berdampingan (dengan animasi kartu diba
 
 Penjumlahan dan pengurangan sampai 20 bertema dunia balok piksel. Gaya visualnya terinspirasi gim balok, tetapi **tidak memakai nama, logo, karakter, atau aset resmi Minecraft** (merek dagang Mojang/Microsoft): semua tekstur piksel (balok rumput, bijih, permata, beliung, retakan) digambar sendiri sebagai SVG 8×8 di `style.css`.
 
-- Soal ditulis dengan kalimat (“8 tambah 5 sama dengan berapa?”, “12 kurang 4 sama dengan berapa?”), tanpa simbol. Mode **Tambah**, **Kurang**, atau **Campur**.
+- Soal ditulis dengan kalimat (“8 tambah 5 sama dengan berapa?”, “12 kurang 4 sama dengan berapa?”). Setelah benar, hasilnya ditulis dengan lambang matematika, misalnya “1 + 9 = 10” atau “12 − 4 = 8”, dan dibacakan dengan kata. Mode **Tambah**, **Kurang**, atau **Campur**.
 - Balok rumput untuk dihitung: dua kelompok pada soal tambah; satu kelompok dengan balok bertanda beliung (diambil) pada soal kurang. Disusun 5 per baris.
 - Tiga **balok bijih** berangka. Ketuk untuk menggali: beliung mengayun dan bijih retak. Benar → bijih pecah jadi serpihan, permata terbang ke **hotbar**, kalimat jawaban tampil dan dibacakan (hanya suara bahasa Indonesia). Salah → beliung memantul, bijih jadi abu-abu, coba lagi.
 - 10 permata = naik level. **Hitung bersama** menghitung balok satu per satu dengan nada.

@@ -331,7 +331,8 @@
     }
     if (a) a.finished.then(masuk, masuk); else masuk();
 
-    var kalimat = state.a + " " + KATA_OP[state.op] + " " + state.b + " sama dengan " + state.jawaban;
+    // Setelah benar, hasilnya ditulis dengan lambang matematika (dibacakan tetap dengan kata)
+    var kalimat = state.a + (state.op === "tambah" ? " + " : " − ") + state.b + " = " + state.jawaban;
     tulisPesan(state.salah === 0 ? "Hebat! Sekali gali langsung dapat permata!" : "Berhasil! Kamu dapat permata!", "benar");
     kalimatHasil.textContent = kalimat;
     kalimatHasil.hidden = false;
