@@ -300,12 +300,40 @@ main, .top { max-width: 880px; margin: 0 auto; }
   height: calc(var(--bh) * 10.3);
 }
 
+/* Kotak satuan tema balok: balok satuan berdiri terpisah dan berjarak, 2 kolom x 5 baris (seperti papan sepuluh).
+   Cetakannya 10 kotak putus-putus. Begitu 10 terkumpul, balok merapat menjadi 1 batang. */
+.tema-balok {
+  --sg-x: 10px;                          /* jarak antar balok satuan ke samping */
+  --sg-y: 8px;                           /* jarak antar baris */
+  --sel: calc(var(--bh) * 1.3);          /* tinggi satu tempat: balok + tonjolan */
+}
+.tema-balok .menara.sementara {
+  flex-direction: row;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: var(--sg-y) var(--sg-x);
+  width: calc(var(--bw) * 2 + var(--sg-x));
+  height: calc(var(--sel) * 5 + var(--sg-y) * 4);
+}
+.tema-balok .menara.sementara .keping { margin-top: calc(var(--bh) * 0.3); }
+.tema-balok .menara.sementara .keping:not(:last-child)::before { display: block; }
+.slot i { display: none; }
 .tema-balok .slot {
-  top: calc(var(--bh) * 0.3 - 2px);
-  width: calc(var(--bw) + 4px);
-  height: calc(var(--bh) * 10 + 4px);
+  top: 0;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: var(--sg-y) var(--sg-x);
+  width: calc(var(--bw) * 2 + var(--sg-x));
+  height: calc(var(--sel) * 5 + var(--sg-y) * 4);
+  border: 0;
+}
+.tema-balok .slot i {
+  display: block;
+  width: var(--bw);
+  height: var(--sel);
+  border: 2px dashed var(--slot);
   border-radius: 4px;
-  background: repeating-linear-gradient(to top, transparent 0 calc(var(--bh) - 1px), var(--line) calc(var(--bh) - 1px) var(--bh));
 }
 
 .tema-balok .keping {

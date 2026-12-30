@@ -346,6 +346,23 @@
     ], { duration: durasi, easing: "cubic-bezier(.45,0,.25,1)" });
   }
 
+  // Ubah susunan benda dalam satu kelompok (misalnya balok satuan merapat jadi batang) lalu animasikan
+  // tiap benda dari posisi lamanya ke posisi barunya
+  function susunUlang(grup, ubah, durasi) {
+    var ks = kepingDi(grup);
+    var lama = ks.map(function (k) { return k.getBoundingClientRect(); });
+    ubah();
+    ks.forEach(function (k, i) {
+      var b = k.getBoundingClientRect();
+      var dx = lama[i].left - b.left, dy = lama[i].top - b.top;
+      if (!dx && !dy) return;
+      animasi(k, [
+        { transform: "translate(" + dx + "px," + dy + "px)" },
+        { transform: "none" }
+      ], { duration: durasi, delay: i * 25, easing: "cubic-bezier(.3,1.25,.5,1)", fill: "backwards" });
+    });
+  }
+
   var catatanAnim = null;
   function tampilCatatan(teks) {
     var c = $("catatan");
@@ -457,16 +474,18 @@
   // 10 satuan sudah terkumpul: pindahkan kelompoknya ke kotak puluhan
   async function kumpulkan(id) {
     var g = state.aktif;
+    // Dulu merapat di kotak satuan: 10 benda terpisah menjadi 1 kelompok
+    susunUlang(g, function () { jadikanPuluhan(g); }, 420);
+    tampilCatatan("10 satuan = 1 puluhan");
+    bunyiSelesai();
+    await tunggu(620, id);
     var a = g.getBoundingClientRect();
-    jadikanPuluhan(g);
     isiPuluhan.appendChild(g);
     state.grup.push(g);
     pasangAktif();
     perbaruiKosong();
     terbangDari(g, a, TEMPO.grup);
     animasi(state.aktif, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: TEMPO.grup * 0.6, fill: "backwards" });
-    tampilCatatan("10 satuan = 1 puluhan");
-    bunyiSelesai();
     setHitung(hitungSatuan, 0);
     await tunggu(TEMPO.grup, id);
     setHitung(hitungPuluhan, state.grup.length);
@@ -478,7 +497,6 @@
     var g = state.grup.pop();
     var a = g.getBoundingClientRect();
     state.aktif.remove();
-    jadikanSatuan(g);
     isiSatuan.appendChild(g);
     state.aktif = g;
     perbaruiKosong();
@@ -486,6 +504,9 @@
     tampilCatatan("1 puluhan = 10 satuan");
     setHitung(hitungPuluhan, state.grup.length);
     await tunggu(TEMPO.grup, id);
+    // Sampai di kotak satuan, kelompok dibuka: benda kembali berdiri terpisah
+    susunUlang(g, function () { jadikanSatuan(g); }, 420);
+    await tunggu(460, id);
     setHitung(hitungSatuan, 10);
   }
 
