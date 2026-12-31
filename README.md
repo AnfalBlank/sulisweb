@@ -23,7 +23,7 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
 | *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat, ketuk untuk memperbesar |
 | *(bagian tambahan)* | Kata mereka (testimoni): tersembunyi sampai tautan form diisi, lihat di bawah |
-| Drop calendar | Daftar isi: 6 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot) yang langsung membuka modul |
+| Drop calendar | Daftar isi: 7 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot, Makhluk Hidup) yang langsung membuka modul |
 | Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |
 | Say hi | Sapa saya: nama, panggilan, bidang, WhatsApp +62 822-9897-6569, Instagram @slsstw |
 
@@ -55,6 +55,7 @@ Testimoni hanya muncul jika kolom **Tampilkan** diisi `ya`, jadi Sulis bisa memi
 | Kereta Bilangan (mengurutkan bilangan) | Matematika · Kelas 1–2 SD (Fase A) | `modul/urutkan-bilangan/` |
 | Tambang Bilangan (penjumlahan & pengurangan sampai 20) | Matematika · Kelas 1–2 SD (Fase A) | `modul/tambang-bilangan/` |
 | Tambang Huruf (membaca permulaan) | Bahasa Indonesia · Kelas 1 SD (Fase A) | `modul/tambang-huruf/` |
+| Makhluk Hidup di Sekitarku (menyimak, membaca, menulis) | Bahasa Indonesia · Kelas 1 SD (Fase A) | `modul/makhluk-hidup/` |
 | Jelajah Tata Surya | IPAS · Kelas 5–6 SD (Fase C) | `modul/tata-surya/` |
 
 ## Modul Bandingkan Bilangan
@@ -149,6 +150,17 @@ Setiap modul punya game sendiri, dibuka dari tombol **🎮 Main Game** di sampul
 | Tambang Bilangan | Soal kalimat ("8 tambah 5 sama dengan berapa?") diubah jadi kalimat matematika: isi bilangan, seret tanda + atau −, isi hasil. | A, B tanda, C, D hasil | tambah sampai 10 · kurang sampai 20 · campur sampai 20 |
 | Tambang Huruf | Susun balok huruf menjadi suku kata atau kata bergambar, lalu isi banyak suku katanya. Ada tombol "Lihat tulisan" untuk perangkat tanpa suara. | A, B, ... per huruf, lalu banyak suku kata | suku kata · kata 2 suku · kata 3 suku |
 | Jelajah Tata Surya | Susun planet dari yang terdekat dengan Matahari (planet digambar dengan CSS, jalan offline). Level 3 ditambah 2 pertanyaan (mis. planet terbesar). | A–H urutan, I–J pertanyaan | 4 planet dalam · 8 planet · 8 planet + 2 pertanyaan |
+| Makhluk Hidup | Level 1: dengarkan teks, seret gambar ke kotak makhluk hidup / bukan, pilih tempat yang disebut. Level 2: lengkapi bacaan dengan kata (ada 2 kata pengecoh). Level 3: tulis kalimat dari gambar (ada kata bantu, tombol huruf besar, dan titik), lalu salin di garis tulis. | Level 1: A, B kotak, C tempat · Level 2: A–C tempat kosong · Level 3: A kapital, B titik, C kata, D paling sedikit 3 kata | Menyimak · Membaca · Menulis |
+
+## Modul Makhluk Hidup di Sekitarku
+
+Bahasa Indonesia kelas 1, dengan tiga tab:
+
+- **Menyimak**: teks "Makhluk Hidup di Sekitarku" dibacakan kalimat demi kalimat (teks disembunyikan dulu, tombol "Lihat teks"), 3 pertanyaan pilihan, 5 kartu ciri makhluk hidup (bernapas, makan dan minum, tumbuh, bergerak, berkembang biak), dan 12 kartu tebak "makhluk hidup atau bukan" dengan alasannya.
+- **Membaca**: 4 bacaan pendek (Kucing Rina, Pohon Mangga, Ayam Pak Budi, Batu di Sungai). "Contoh membaca" membacakan dan menyorot kalimat; "Baca bersama" menyorot satu kalimat, murid membaca, lalu menekan "Kalimat berikutnya". Tanda baca diberi warna, dan ada panduan intonasi titik, koma, tanya, seru. Ketuk kata untuk mendengarnya.
+- **Menulis**: gambar dan kata, isian kalimat, kata bantu, tombol "⇧ Huruf besar", ".", "⌫ Hapus kata". Diperiksa: kapital di awal, titik di akhir, memakai kata dari gambar, paling sedikit 3 kata. Kalimat yang benar tampil di atas garis tulis (garis kapital, garis tengah, garis dasar, garis bawah) untuk disalin ke buku.
+
+Data teks, gambar, dan pemeriksa kalimat ada di `modul/makhluk-hidup/bersama.js`, dipakai halaman belajar dan game. Tanpa suara bahasa Indonesia, kalimat tetap disorot bergantian agar guru bisa membacakannya.
 
 ## Yang dibuang dari PRD dan alasannya
 
@@ -195,6 +207,12 @@ modul/urutkan-bilangan/index.html   Sampul modul
 modul/urutkan-bilangan/belajar.html Isi modul (kereta bilangan)
 modul/urutkan-bilangan/style.css    Tampilan
 modul/urutkan-bilangan/app.js       Acak, ketuk/seret, periksa, animasi, suara
+
+modul/makhluk-hidup/index.html     Sampul modul
+modul/makhluk-hidup/belajar.html   Isi modul (menyimak, membaca, menulis)
+modul/makhluk-hidup/bersama.js     Teks, gambar, pemeriksa kalimat, garis tulis
+modul/makhluk-hidup/app.js         Halaman belajar
+modul/makhluk-hidup/game.*         Game 3 level
 
 modul/tata-surya/index.html        Sampul modul
 modul/tata-surya/belajar.html      Isi modul (simulasi 3D, satu file)

@@ -101,6 +101,7 @@
       var u = new SpeechSynthesisUtterance(teks);
       u.lang = suaraId.lang; u.voice = suaraId;
       u.rate = (opsi && opsi.rate) || 0.9; u.pitch = (opsi && opsi.pitch) || 1.1;
+      if (opsi && opsi.selesai) { u.onend = opsi.selesai; u.onerror = opsi.selesai; }
       speechSynthesis.speak(u);
     }, jeda || 60);
     return true;

@@ -1,0 +1,79 @@
+/* Game Makhluk Hidup. Memakai style.css modul dan game-kit.css. */
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--ink-soft); opacity: 1; }
+.saklar { margin-left: auto; }
+
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.soal-teks { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+.soal-teks.kecil { font-size: 17px; }
+.soal .stimulus { margin-top: 8px; text-align: left; }
+.teks-game { text-align: left; }
+
+/* ---------- Level 1: kartu gambar dan dua kotak ---------- */
+.bank {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  min-height: 72px; padding: 10px; border-radius: 14px; background: var(--bg); border: 2px dashed var(--line);
+}
+.kartu-benda {
+  display: grid; justify-items: center; gap: 0; width: 92px; padding: 6px 4px;
+  border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+}
+.kartu-benda .gbr { font-size: 40px; }
+.kartu-benda .nama { font-weight: 800; font-size: 15px; }
+.kartu-benda.terpilih { background: var(--sorot); border-color: #f59f00; box-shadow: 0 3px 0 #f59f00; transform: translateY(-3px); }
+.kartu-benda.salah-kotak { border-color: var(--salah); background: var(--salah-bg); box-shadow: 0 3px 0 var(--salah); }
+.kartu-benda.gk-hantu { opacity: 1; }
+
+.dua-kotak { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.kotak-kelompok {
+  min-width: 0; min-height: 170px; padding: 8px; border-radius: 16px;
+  border: 3px dashed var(--brand-deep); background: #fbfff9; cursor: default;
+}
+#kotakB { border-color: #868e96; background: #f8f9fa; }
+.kotak-kelompok.gk-siap { background: var(--sorot); border-style: solid; }
+.kepala-kotak { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-weight: 900; font-size: 16px; line-height: 1.2; }
+.isi-kotak { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.isi-kotak .kartu-benda { width: 80px; }
+.isi-kotak .kartu-benda .gbr { font-size: 32px; }
+
+.pilih-tempat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-radius: 16px; border: 3px solid transparent; }
+.chip-tempat[aria-pressed="true"] { background: var(--brand); border-color: var(--brand-deep); box-shadow: 0 3px 0 var(--brand-deep); }
+
+/* ---------- Level 2: bacaan rumpang ---------- */
+.teks-rumpang { line-height: 2.3; }
+.rumpang {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 5.5em; padding: 0 10px; margin: 2px 0;
+  vertical-align: middle; line-height: 1.6;
+  font: inherit; font-weight: 800; color: var(--ink-soft);
+  border: 3px dashed var(--brand-deep); border-radius: 12px; background: #fff; cursor: default;
+}
+.rumpang .gk-kode { font-size: 13px; min-width: 22px; height: 22px; }
+.rumpang.terisi { border-style: solid; border-color: var(--ink); color: var(--ink); cursor: pointer; }
+.rumpang.gk-siap { background: var(--sorot); }
+.bank-kata { margin-top: 14px; }
+.kartu-kata { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.kartu-kata.dipakai { opacity: .35; transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); cursor: default; }
+.kartu-kata.gk-hantu { opacity: 1; transform: none; }
+
+/* ---------- Level 3: menulis ---------- */
+.isian-tulis:disabled { opacity: 1; color: var(--ink); }
+.syarat li.gk-salah { background: var(--salah-bg); border-color: var(--salah); }
+.syarat li.gk-benar { background: var(--benar-bg); border-color: var(--benar); }
+.syarat li.gk-benar::after { content: "✔"; margin-left: auto; color: var(--benar); font-weight: 900; }
+.syarat li.gk-salah::after { content: "✘"; margin-left: auto; color: var(--salah); font-weight: 900; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tombol-cek, .tombol-lanjut { min-height: 54px; padding: 0 32px; font-size: 20px; }
+.tombol-ulang { font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+
+@media (max-width: 420px) {
+  .saklar { margin-left: 0; }
+  .kartu-benda { width: 84px; }
+  .isi-kotak .kartu-benda { width: 70px; }
+  .kepala-kotak { font-size: 14px; }
+  .dua-kotak { gap: 8px; }
+}

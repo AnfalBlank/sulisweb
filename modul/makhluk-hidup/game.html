@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Makhluk Hidup</title>
+  <meta name="description" content="Game Bahasa Indonesia kelas 1: simak teks lalu kelompokkan makhluk hidup, lengkapi bacaan, dan tulis kalimat dari gambar.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Makhluk <span>Hidup</span></h1>
+    <p class="sub" id="subJudul">Simak, baca, dan tulis.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="simak" checked><span>1: Menyimak</span></label>
+        <label><input type="radio" name="level" value="baca"><span>2: Membaca</span></label>
+        <label><input type="radio" name="level" value="tulis"><span>3: Menulis</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="pil saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi teks tidak dibacakan. Tekan <b>Lihat teks</b> dan minta guru membacakannya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ========== LEVEL 1: MENYIMAK ========== -->
+    <div class="level-isi" id="lv-simak">
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Menyimak</p>
+        <p class="soal-teks">Dengarkan teksnya baik-baik</p>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="dengarSimak">🔊 Dengarkan teks</button>
+          <button type="button" class="pil" id="lihatSimak" aria-pressed="false">👀 Lihat teks</button>
+        </div>
+        <p class="teks teks-game" id="teksSimak" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">1</span> Seret gambar ke kotak yang benar</h2>
+        <div class="bank" id="bankSimak" aria-label="Gambar yang belum ditaruh"></div>
+        <div class="dua-kotak">
+          <div class="kotak-kelompok" id="kotakA" data-kotak="A" role="button" tabindex="0" aria-label="Kotak A, makhluk hidup">
+            <p class="kepala-kotak"><span class="gk-kode">A</span> Makhluk hidup</p>
+            <div class="isi-kotak"></div>
+          </div>
+          <div class="kotak-kelompok" id="kotakB" data-kotak="B" role="button" tabindex="0" aria-label="Kotak B, bukan makhluk hidup">
+            <p class="kepala-kotak"><span class="gk-kode">B</span> Bukan makhluk hidup</p>
+            <div class="isi-kotak"></div>
+          </div>
+        </div>
+        <p class="tip">Seret gambar ke kotak <b>A</b> atau <b>B</b>. Bisa juga: ketuk gambar, lalu ketuk kotaknya. Ketuk gambar di kotak untuk mengembalikannya.</p>
+        <p class="gk-pesan" id="pesanSimak" role="status" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Di mana tempatnya?</h2>
+        <div class="pilih-tempat" id="tempat">
+          <span class="gk-kode">C</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 2: MEMBACA ========== -->
+    <div class="level-isi" id="lv-baca" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Membaca</p>
+        <p class="soal-teks">Lengkapi bacaan dengan kata yang tepat</p>
+        <div class="tombol-baris">
+          <button type="button" class="pil" id="dengarBaca">🔊 Dengarkan bacaan</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="judul-bacaan"><span class="gbr-judul" id="ikonBaca" aria-hidden="true"></span><span id="judulBaca"></span></h2>
+        <p class="teks teks-baca teks-rumpang" id="teksRumpang"></p>
+        <div class="bank bank-kata" id="bankKata" aria-label="Pilihan kata"></div>
+        <p class="tip">Seret kata ke tempat kosong <b>A</b>, <b>B</b>, <b>C</b>. Bisa juga ketuk kata. Ketuk tempat yang sudah terisi untuk mengosongkannya.</p>
+        <p class="gk-pesan" id="pesanBaca" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 3: MENULIS ========== -->
+    <div class="level-isi" id="lv-tulis" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Menulis</p>
+        <div class="stimulus">
+          <div class="gbr-besar" id="gbrTulis" aria-hidden="true"></div>
+          <div>
+            <p class="kata-kunci">Kata: <b id="kataTulis"></b></p>
+            <p class="soal-teks kecil">Tulis satu kalimat tentang gambar ini.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">1</span> Tulis kalimatmu</h2>
+        <textarea id="isianTulis" class="isian-tulis" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tulis kalimat"></textarea>
+        <div class="kata-bantu" id="kataBantu"></div>
+        <ul class="syarat" id="syarat">
+          <li data-k="A"><span class="gk-kode">A</span> Diawali huruf kapital</li>
+          <li data-k="B"><span class="gk-kode">B</span> Diakhiri tanda titik (.)</li>
+          <li data-k="C"><span class="gk-kode">C</span><span>Memakai kata <b class="kata-c"></b></span></li>
+          <li data-k="D"><span class="gk-kode">D</span> Paling sedikit 3 kata</li>
+        </ul>
+      </section>
+
+      <section class="card" id="kartuSalin" hidden>
+        <h2><span class="no">2</span> Salin ke bukumu</h2>
+        <div class="garis-tulis" id="garisTulis"></div>
+      </section>
+    </div>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

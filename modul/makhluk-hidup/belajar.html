@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Makhluk Hidup di Sekitarku</title>
+  <meta name="description" content="Bahan ajar Bahasa Indonesia kelas 1: menyimak, membaca, dan menulis tentang makhluk hidup.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Makhluk <span>Hidup</span></h1>
+    <p class="sub">Simak, baca, lalu tulis. Sudah paham? <a href="game.html">🎮 Main game</a></p>
+  </header>
+
+  <main>
+    <section class="card kendali">
+      <div class="tab" role="tablist" aria-label="Bagian">
+        <button type="button" role="tab" id="tab-simak" aria-controls="panel-simak" aria-selected="true">🎧 Menyimak</button>
+        <button type="button" role="tab" id="tab-baca" aria-controls="panel-baca" aria-selected="false">📖 Membaca</button>
+        <button type="button" role="tab" id="tab-tulis" aria-controls="panel-tulis" aria-selected="false">✏️ Menulis</button>
+      </div>
+      <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+    </section>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi teks tidak dibacakan. Kalimat tetap disorot satu per satu agar guru bisa membacakannya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ================= MENYIMAK ================= -->
+    <div class="panel" id="panel-simak" role="tabpanel" aria-labelledby="tab-simak">
+      <section class="card">
+        <h2><span class="no">1</span> Dengarkan teks</h2>
+        <p class="judul-teks" id="judulSimak"></p>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="dengarSimak">🔊 Dengarkan</button>
+          <button type="button" class="pil" id="lihatSimak" aria-pressed="false">👀 Lihat teks</button>
+        </div>
+        <div class="titik-kalimat" id="titikSimak" aria-hidden="true"></div>
+        <div class="teks" id="teksSimak" hidden></div>
+        <p class="tip">Dengarkan baik-baik dulu. Teksnya boleh dilihat setelah mendengar.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Jawab pertanyaan</h2>
+        <div id="soalSimak" class="soal-simak"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">3</span> Ciri-ciri makhluk hidup</h2>
+        <p class="tip kiri">Ketuk kartu untuk mendengar contohnya.</p>
+        <div class="ciri" id="ciri"></div>
+        <p class="contoh-ciri" id="contohCiri" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">4</span> Makhluk hidup atau bukan?</h2>
+        <p class="tip kiri">Tebak dulu dalam hati, lalu ketuk gambarnya untuk melihat jawabannya.</p>
+        <div class="tebak" id="tebak"></div>
+        <p class="jawab-tebak" id="jawabTebak" aria-live="polite"></p>
+        <div class="tombol-baris"><button type="button" class="pil" id="ulangTebak">↺ Tutup lagi semua</button></div>
+      </section>
+    </div>
+
+    <!-- ================= MEMBACA ================= -->
+    <div class="panel" id="panel-baca" role="tabpanel" aria-labelledby="tab-baca" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Pilih bacaan</h2>
+        <div class="pilih-bacaan" id="pilihBacaan" role="radiogroup" aria-label="Pilih bacaan"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="judul-bacaan"><span class="gbr-judul" id="ikonBacaan" aria-hidden="true"></span><span id="judulBacaan"></span></h2>
+        <div class="teks teks-baca" id="teksBaca"></div>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="contohBaca">🔊 Contoh membaca</button>
+          <button type="button" class="pil" id="bacaBersama">👆 Baca bersama</button>
+          <button type="button" class="pil" id="berhentiBaca" hidden>⏹ Berhenti</button>
+        </div>
+        <div class="tombol-baris" id="barisBersama" hidden>
+          <button type="button" class="go" id="kalimatLanjut">Kalimat berikutnya →</button>
+        </div>
+        <p class="tip">Ketuk satu kata untuk mendengarnya. <b>Baca bersama</b>: kalimat disorot satu per satu, murid membaca, lalu tekan <b>Kalimat berikutnya</b>.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Perhatikan tanda baca</h2>
+        <ul class="intonasi">
+          <li><span class="tb tb-titik">.</span><span><b>Titik</b>: suara turun, lalu berhenti sebentar.</span></li>
+          <li><span class="tb tb-koma">,</span><span><b>Koma</b>: berhenti sebentar saja, suara belum turun.</span></li>
+          <li><span class="tb tb-tanya">?</span><span><b>Tanda tanya</b>: suara naik di akhir kalimat.</span></li>
+          <li><span class="tb tb-seru">!</span><span><b>Tanda seru</b>: dibaca dengan semangat.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ================= MENULIS ================= -->
+    <div class="panel" id="panel-tulis" role="tabpanel" aria-labelledby="tab-tulis" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Lihat gambar dan kata</h2>
+        <div class="stimulus">
+          <div class="gbr-besar" id="gbrTulis" aria-hidden="true"></div>
+          <div>
+            <p class="kata-kunci">Kata: <b id="kataTulis"></b></p>
+            <button type="button" class="pil" id="gantiTulis">🔀 Gambar lain</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Tulis satu kalimat</h2>
+        <textarea id="isianTulis" class="isian-tulis" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tulis kalimat"></textarea>
+        <p class="tip kiri">Ketik sendiri, atau ketuk kata bantu. Tekan <b>⇧ Huruf besar</b> dulu untuk kata pertama.</p>
+        <div class="kata-bantu" id="kataBantu"></div>
+        <ul class="syarat" id="syarat">
+          <li data-k="A"><span class="gk-kode">A</span> Diawali huruf kapital</li>
+          <li data-k="B"><span class="gk-kode">B</span> Diakhiri tanda titik (.)</li>
+          <li data-k="C"><span class="gk-kode">C</span><span>Memakai kata <b class="kata-c"></b></span></li>
+          <li data-k="D"><span class="gk-kode">D</span> Paling sedikit 3 kata</li>
+        </ul>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="periksa">Periksa ✓</button>
+          <button type="button" class="pil" id="contohTulis">💡 Contoh kalimat</button>
+        </div>
+        <p class="pesan" id="pesanTulis" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="kartuSalin" hidden>
+        <h2><span class="no">3</span> Salin ke bukumu</h2>
+        <p class="tip kiri">Tulis di buku di antara garis. Huruf kecil setinggi garis biru, huruf kapital sampai garis merah atas.</p>
+        <div class="garis-tulis" id="garisTulis"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="app.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>
