@@ -170,7 +170,7 @@ button { font: inherit; color: inherit; }
 .intonasi { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 17px; }
 .intonasi li { display: flex; align-items: center; gap: 12px; }
 .tb { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--bg); font-size: 28px; font-weight: 900; }
-.tb.tb-titik { color: #e03131; } .tb.tb-koma { color: #1971c2; } .tb.tb-tanya { color: #9c36b5; } .tb.tb-seru { color: #e8590c; }
+.tb.tb-titik { color: #e03131; } .tb.tb-koma { color: #1971c2; }
 
 /* ---------- Menulis ---------- */
 .stimulus { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
@@ -209,13 +209,6 @@ button { font: inherit; color: inherit; }
 .pesan.salah { color: var(--salah); }
 .pesan.benar { color: var(--benar); }
 
-/* Garis tulis: garisnya digambar oleh bersama.js mengikuti garis dasar huruf */
-.garis-tulis {
-  padding: 4px 12px; border-radius: 12px; background-color: #fffef8; border: 2px solid var(--line);
-  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", ui-rounded, "Nunito", system-ui, sans-serif;
-  font-size: clamp(30px, 8vw, 44px); line-height: 2; color: var(--ink);
-  overflow-wrap: anywhere;
-}
 
 @media (max-width: 420px) {
   body { padding-left: 12px; padding-right: 12px; }

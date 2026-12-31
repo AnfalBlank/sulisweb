@@ -153,18 +153,18 @@ Setiap modul punya game sendiri, dibuka dari tombol **🎮 Main Game** di sampul
 | Tambang Bilangan | Soal kalimat ("8 tambah 5 sama dengan berapa?") diubah jadi kalimat matematika: isi bilangan, seret tanda + atau −, isi hasil. | A, B tanda, C, D hasil | tambah sampai 10 · kurang sampai 20 · campur sampai 20 |
 | Tambang Huruf | Susun balok huruf menjadi suku kata atau kata bergambar, lalu isi banyak suku katanya. Ada tombol "Lihat tulisan" untuk perangkat tanpa suara. | A, B, ... per huruf, lalu banyak suku kata | suku kata · kata 2 suku · kata 3 suku |
 | Jelajah Tata Surya | Susun planet dari yang terdekat dengan Matahari (planet digambar dengan CSS, jalan offline). Level 3 ditambah 2 pertanyaan (mis. planet terbesar). | A–H urutan, I–J pertanyaan | 4 planet dalam · 8 planet · 8 planet + 2 pertanyaan |
-| Makhluk Hidup | Level 1: dengarkan teks, seret gambar ke kotak makhluk hidup / bukan, pilih tempat yang disebut. Level 2: lengkapi bacaan dengan kata (ada 2 kata pengecoh). Level 3: tulis kalimat dari gambar (ada kata bantu, tombol huruf besar, dan titik), lalu salin di garis tulis. | Level 1: A, B kotak, C tempat · Level 2: A–C tempat kosong · Level 3: A kapital, B titik, C kata, D paling sedikit 3 kata | Menyimak · Membaca · Menulis |
+| Makhluk Hidup | Level 1: dengarkan teks, seret gambar ke kotak makhluk hidup / makhluk tak hidup. Level 2: lengkapi bacaan dengan kata (ada 2 kata pengecoh). Level 3: tulis kalimat dari gambar (ada kata bantu, tombol huruf besar, dan titik). | Level 1: A makhluk hidup, B makhluk tak hidup · Level 2: A–C tempat kosong · Level 3: A kapital, B titik, C kata, D paling sedikit 3 kata | Menyimak · Membaca · Menulis |
 | Mengenal Bangun Datar | Level 1: seret 8 bangun (satu warna, ukuran dan putaran acak) ke kotaknya. Level 2: nama bangun, banyak sisi, banyak sudut. Level 3: hitung bangun dalam gambar (rumah, kereta, robot, …). | Level 1: A persegi, B persegi panjang, C segitiga, D lingkaran · Level 2: A nama, B sisi, C sudut · Level 3: A–D banyak tiap bangun | Kelompokkan · Sisi dan sudut · Gambar bangun |
 | Mengenal Jam | Level 1: baca jam tepat (tulis jamnya, pilih jam digital). Level 2: atur jarum pendek dan panjang ke waktu yang diminta (jam tepat dan setengah). Level 3: seret 3 kalimat kegiatan ke jam yang cocok. | Level 1: A jam, B digital · Level 2: A jarum pendek, B jarum panjang · Level 3: A–C jam | Baca jam tepat · Atur jarum · Kegiatan |
-| Anggota Tubuh & Pancaindra | Level 1: seret nama ke bagian tubuh bertanda pada gambar anak. Level 2: seret benda ke indra yang dipakai. Level 3: lengkapi kalimat ("Aku mendengar bunyi bel dengan …"). | Level 1: A–E bagian tubuh · Level 2: A mata, B telinga, C hidung, D lidah, E kulit · Level 3: A–C tempat kosong | Nama tubuh · Pancaindra · Kalimat |
+| Anggota Tubuh & Pancaindra | Level 1: seret nama ke bagian tubuh bertanda pada gambar anak. Level 2: seret benda ke indra yang dipakai. Level 3: lengkapi kalimat ("Aku mendengar bunyi bel dengan …"); tombol "Dengarkan soal" membacakan satu kalimat yang belum diisi, kalimat berikutnya baru dibacakan setelah kalimat itu diisi. | Level 1: A–E bagian tubuh · Level 2: A mata, B telinga, C hidung, D lidah, E kulit · Level 3: A–C tempat kosong | Nama tubuh · Pancaindra · Kalimat |
 
 ## Modul Makhluk Hidup di Sekitarku
 
 Bahasa Indonesia kelas 1, dengan tiga tab:
 
-- **Menyimak**: teks "Makhluk Hidup di Sekitarku" dibacakan kalimat demi kalimat (teks disembunyikan dulu, tombol "Lihat teks"), 3 pertanyaan pilihan, 5 kartu ciri makhluk hidup (bernapas, makan dan minum, tumbuh, bergerak, berkembang biak), dan 12 kartu tebak "makhluk hidup atau bukan" dengan alasannya.
-- **Membaca**: 4 bacaan pendek (Kucing Rina, Pohon Mangga, Ayam Pak Budi, Batu di Sungai). "Contoh membaca" membacakan dan menyorot kalimat; "Baca bersama" menyorot satu kalimat, murid membaca, lalu menekan "Kalimat berikutnya". Tanda baca diberi warna, dan ada panduan intonasi titik, koma, tanya, seru. Ketuk kata untuk mendengarnya.
-- **Menulis**: gambar dan kata, isian kalimat, kata bantu, tombol "⇧ Huruf besar", ".", "⌫ Hapus kata". Diperiksa: kapital di awal, titik di akhir, memakai kata dari gambar, paling sedikit 3 kata. Kalimat yang benar tampil di atas garis tulis (garis kapital, garis tengah, garis dasar, garis bawah) untuk disalin ke buku.
+- **Menyimak**: teks "Makhluk Hidup di Sekitarku" dibacakan kalimat demi kalimat (teks disembunyikan dulu, tombol "Lihat teks"), 3 pertanyaan pilihan, 5 kartu ciri makhluk hidup (bernapas, makan dan minum, tumbuh, bergerak, berkembang biak), dan 12 kartu tebak "makhluk hidup atau makhluk tak hidup" dengan alasannya.
+- **Membaca**: 4 bacaan pendek (Kucing Rina, Pohon Mangga, Ayam Pak Budi, Batu di Sungai). "Contoh membaca" membacakan dan menyorot kalimat; "Baca bersama" menyorot satu kalimat, murid membaca, lalu menekan "Kalimat berikutnya". Bacaan hanya memakai tanda titik dan koma (sesuai kelas 1); tanda baca diberi warna dan ada panduan intonasinya. Ketuk kata untuk mendengarnya.
+- **Menulis**: gambar dan kata, isian kalimat, kata bantu, tombol "⇧ Huruf besar", ".", "⌫ Hapus kata". Diperiksa: kapital di awal, titik di akhir, memakai kata dari gambar, paling sedikit 3 kata.
 
 Data teks, gambar, dan pemeriksa kalimat ada di `modul/makhluk-hidup/bersama.js`, dipakai halaman belajar dan game. Tanpa suara bahasa Indonesia, kalimat tetap disorot bergantian agar guru bisa membacakannya.
 
@@ -216,7 +216,7 @@ modul/urutkan-bilangan/app.js       Acak, ketuk/seret, periksa, animasi, suara
 
 modul/makhluk-hidup/index.html     Sampul modul
 modul/makhluk-hidup/belajar.html   Isi modul (menyimak, membaca, menulis)
-modul/makhluk-hidup/bersama.js     Teks, gambar, pemeriksa kalimat, garis tulis
+modul/makhluk-hidup/bersama.js     Teks, gambar, pemeriksa kalimat
 modul/makhluk-hidup/app.js         Halaman belajar
 modul/makhluk-hidup/game.*         Game 3 level
 

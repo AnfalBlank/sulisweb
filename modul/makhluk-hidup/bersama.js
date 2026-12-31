@@ -41,7 +41,7 @@
 
   function kalimatTebak(kunci) {
     var b = BENDA[kunci];
-    return kapital(b.nama) + (b.hidup ? " adalah makhluk hidup. " : " bukan makhluk hidup. ") + alasan(kunci);
+    return kapital(b.nama) + (b.hidup ? " adalah makhluk hidup. " : " adalah makhluk tak hidup. ") + alasan(kunci);
   }
 
   // Gambar benda: emoji atau SVG
@@ -73,24 +73,24 @@
       "Makhluk hidup dapat bergerak.",
       "Makhluk hidup juga berkembang biak.",
       "Batu, meja, dan bola tidak bernapas dan tidak tumbuh.",
-      "Jadi, batu, meja, dan bola bukan makhluk hidup."
+      "Jadi, batu, meja, dan bola adalah makhluk tak hidup."
     ],
     soal: [
       { tanya: "Siapa saja makhluk hidup?", pilihan: ["Manusia, hewan, dan tumbuhan", "Batu, meja, dan bola", "Mobil dan sepeda"], benar: 0 },
       { tanya: "Makhluk hidup tumbuh menjadi …", pilihan: ["kecil", "besar", "batu"], benar: 1 },
-      { tanya: "Mengapa bola bukan makhluk hidup?", pilihan: ["Bola berwarna merah", "Bola bisa ditendang", "Bola tidak bernapas dan tidak tumbuh"], benar: 2 }
+      { tanya: "Mengapa bola termasuk makhluk tak hidup?", pilihan: ["Bola berwarna merah", "Bola bisa ditendang", "Bola tidak bernapas dan tidak tumbuh"], benar: 2 }
     ]
   };
 
-  // Bacaan untuk latihan membaca. Ada tanda tanya dan seru untuk latihan intonasi.
+  // Bacaan untuk latihan membaca. Hanya memakai tanda titik dan koma (sesuai kelas 1).
   var BACAAN = [
     { judul: "Kucing Rina", ikon: "🐱", kalimat: [
       "Rina punya seekor kucing.",
       "Kucing itu berbulu putih.",
       "Setiap pagi, kucing makan ikan dan minum air.",
       "Kucing suka berlari di halaman.",
-      "Apakah kucing makhluk hidup?",
-      "Ya, kucing makhluk hidup!"
+      "Kucing bernapas, makan, dan tumbuh.",
+      "Jadi, kucing adalah makhluk hidup."
     ] },
     { judul: "Pohon Mangga", ikon: "🌳", kalimat: [
       "Ada pohon mangga di halaman sekolah.",
@@ -98,7 +98,7 @@
       "Sekarang pohon itu tumbuh tinggi.",
       "Daunnya hijau dan lebat.",
       "Pohon mangga butuh air dan cahaya matahari.",
-      "Wah, pohon mangga juga makhluk hidup!"
+      "Jadi, pohon mangga juga makhluk hidup."
     ] },
     { judul: "Ayam Pak Budi", ikon: "🐔", kalimat: [
       "Pak Budi memelihara ayam.",
@@ -111,10 +111,9 @@
     { judul: "Batu di Sungai", svg: SVG_BATU, kalimat: [
       "Di tepi sungai ada batu besar.",
       "Batu itu keras dan diam saja.",
-      "Apakah batu bernapas?",
-      "Tidak, batu tidak bernapas.",
+      "Batu tidak bernapas.",
       "Batu tidak makan, tidak minum, dan tidak tumbuh.",
-      "Jadi, batu bukan makhluk hidup."
+      "Jadi, batu adalah makhluk tak hidup."
     ] }
   ];
 
@@ -148,37 +147,11 @@
     };
   }
 
-  // Garis tulis: empat garis bantu (atas, tengah, dasar, bawah) mengikuti garis dasar huruf.
-  function garisTulis(el) {
-    var gaya = getComputedStyle(el);
-    var ukuran = parseFloat(gaya.fontSize);
-    var lh = parseFloat(gaya.lineHeight);
-    if (isNaN(lh)) lh = ukuran * 1.8;
-    var penanda = document.createElement("span");
-    penanda.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    el.insertBefore(penanda, el.firstChild);
-    var dasar = penanda.getBoundingClientRect().top - el.getBoundingClientRect().top - parseFloat(gaya.paddingTop) - parseFloat(gaya.borderTopWidth);
-    el.removeChild(penanda);
-    var dasarPx = Math.round(dasar);
-    var garis = [
-      { y: dasarPx - Math.round(ukuran * 0.74), warna: "#e03131" },
-      { y: dasarPx - Math.round(ukuran * 0.5), warna: "#74c0fc" },
-      { y: dasarPx, warna: "#e03131" },
-      { y: dasarPx + Math.round(ukuran * 0.24), warna: "#74c0fc" }
-    ];
-    el.style.backgroundImage = garis.map(function (g) {
-      var y = ((g.y % lh) + lh) % lh;
-      return "linear-gradient(to bottom, transparent " + y + "px, " + g.warna + " " + y + "px, " + g.warna + " " + (y + 2) + "px, transparent " + (y + 2) + "px)";
-    }).join(",");
-    el.style.backgroundSize = "100% " + lh + "px";
-    el.style.backgroundPosition = "0 " + gaya.paddingTop;
-    el.style.backgroundOrigin = "padding-box";
-  }
 
   window.MH = {
     BENDA: BENDA, CIRI: CIRI, TEKS_SIMAK: TEKS_SIMAK, BACAAN: BACAAN, TULIS: TULIS, SVG_BATU: SVG_BATU,
     gambar: gambar, alasan: alasan, kalimatTebak: kalimatTebak, kapital: kapital,
-    periksaKalimat: periksaKalimat, kataKata: kataKata, garisTulis: garisTulis
+    periksaKalimat: periksaKalimat, kataKata: kataKata
   };
 })();
 

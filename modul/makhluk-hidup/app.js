@@ -25,7 +25,6 @@
       $(t.getAttribute("aria-controls")).hidden = !aktif;
     });
     try { localStorage.setItem("mh-tab", tab.id); } catch (e) { /* abaikan */ }
-    if (tab.id === "tab-tulis") requestAnimationFrame(gambarGaris);
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { bukaTab(t); GK.bunyi.klik(); });
@@ -139,10 +138,10 @@
     var t = el("button", "kartu-tebak");
     t.type = "button";
     t.setAttribute("aria-label", b.nama + ", ketuk untuk melihat jawaban");
-    t.append(MH.gambar(k), el("span", "nama", b.nama), el("span", "label-tebak", b.hidup ? "Makhluk hidup" : "Bukan makhluk hidup"));
+    t.append(MH.gambar(k), el("span", "nama", b.nama), el("span", "label-tebak", b.hidup ? "Makhluk hidup" : "Makhluk tak hidup"));
     t.addEventListener("click", function () {
       t.classList.add("terbuka", b.hidup ? "hidup" : "tidak");
-      t.setAttribute("aria-label", b.nama + ": " + (b.hidup ? "makhluk hidup" : "bukan makhluk hidup"));
+      t.setAttribute("aria-label", b.nama + ": " + (b.hidup ? "makhluk hidup" : "makhluk tak hidup"));
       $("jawabTebak").textContent = MH.kalimatTebak(k);
       if (b.hidup) GK.bunyi.benar(); else GK.bunyi.taruh();
       GK.bicara(MH.kalimatTebak(k));
@@ -259,7 +258,6 @@
     hurufBesar = false;
     $("pesanTulis").textContent = "";
     $("pesanTulis").className = "pesan";
-    $("kartuSalin").hidden = true;
     tandaiSyarat(null);
     buatKataBantu();
   }
@@ -338,7 +336,6 @@
       GK.bunyi.benar();
       GK.kembangApi(2);
       GK.bicara("Bagus! " + isian.value.trim(), 600);
-      tampilSalin(isian.value.trim());
     } else {
       isian.classList.add("gk-salah");
       GK.getar(isian);
@@ -350,7 +347,6 @@
         !hasil.C ? "Pakai kata “" + soalTulis.kunci + "” di kalimatmu." :
         "Tambah kata lagi, paling sedikit 3 kata.";
       pesan.textContent = "Hampir! " + saran;
-      $("kartuSalin").hidden = true;
     }
   }
   $("periksa").addEventListener("click", periksa);
@@ -361,18 +357,6 @@
   });
   $("gantiTulis").addEventListener("click", function () { posTulis++; tampilTulis(); GK.bunyi.klik(); });
 
-  var teksSalin = "";
-  function tampilSalin(teks) {
-    teksSalin = teks;
-    $("kartuSalin").hidden = false;
-    $("garisTulis").textContent = teks;
-    gambarGaris();
-  }
-  function gambarGaris() {
-    if (!teksSalin || $("kartuSalin").hidden || $("panel-tulis").hidden) return;
-    MH.garisTulis($("garisTulis"));
-  }
-  window.addEventListener("resize", gambarGaris);
 
   tampilTulis();
 

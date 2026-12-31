@@ -1,5 +1,5 @@
 // Game Makhluk Hidup, 3 level:
-// 1 Menyimak: dengarkan teks, kelompokkan gambar ke A (makhluk hidup) / B (bukan), pilih tempat di C.
+// 1 Menyimak: dengarkan teks, kelompokkan gambar ke A (makhluk hidup) / B (makhluk tak hidup).
 // 2 Membaca: lengkapi bacaan, seret kata ke tempat kosong A, B, C.
 // 3 Menulis: tulis kalimat dari gambar. A kapital, B titik, C kata dari gambar, D paling sedikit 3 kata.
 (function () {
@@ -28,7 +28,7 @@
   var TEMPAT = ["taman", "halaman rumah", "kebun", "halaman sekolah"];
   var POOL_HIDUP = ["kucing", "ayam", "kupu-kupu", "burung", "kelinci", "semut", "pohon", "bunga", "rumput"];
   var POOL_TIDAK = ["batu", "bola", "sepeda", "kursi", "buku", "pensil", "payung", "tas", "boneka", "jam"];
-  var simak = { tempat: "", benda: [], kalimat: [], pilihTempat: null, terpilih: null };
+  var simak = { tempat: "", benda: [], kalimat: [], terpilih: null };
   var bankSimak = $("bankSimak"), kotakA = $("kotakA"), kotakB = $("kotakB");
 
   function soalSimak() {
@@ -43,7 +43,7 @@
       "Hari ini aku bermain di " + simak.tempat + ".",
       "Di sana ada " + daftarKata(namaSemua.slice(0, 3)) + ".",
       "Ada juga " + daftarKata(namaSemua.slice(3)) + ".",
-      "Mana yang makhluk hidup?"
+      "Ayo, kelompokkan makhluk hidup dan makhluk tak hidup."
     ];
     $("teksSimak").textContent = simak.kalimat.join(" ");
     $("teksSimak").hidden = true;
@@ -73,23 +73,6 @@
       bankSimak.append(kartu);
     });
 
-    simak.pilihTempat = null;
-    var wadah = $("tempat");
-    wadah.querySelectorAll(".chip").forEach(function (c) { c.remove(); });
-    GK.kocok(TEMPAT.slice()).forEach(function (t) {
-      var c = el("button", "chip chip-tempat", MH.kapital(t));
-      c.type = "button";
-      c.setAttribute("aria-pressed", "false");
-      c.setAttribute("data-t", t);
-      c.addEventListener("click", function () {
-        if (state.sudahBenar) return;
-        simak.pilihTempat = t;
-        wadah.classList.remove("gk-salah", "gk-benar");
-        wadah.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
-        GK.bunyi.taruh();
-      });
-      wadah.append(c);
-    });
   }
 
   function taruhBenda(kartu, tujuan) {
@@ -142,8 +125,7 @@
     var semuaTidak = simak.benda.filter(function (k) { return !MH.BENDA[k].hidup; });
     var hasil = {
       A: a.length === semuaHidup.length && a.every(function (k) { return MH.BENDA[k].hidup; }),
-      B: b.length === semuaTidak.length && b.every(function (k) { return !MH.BENDA[k].hidup; }),
-      C: simak.pilihTempat === simak.tempat
+      B: b.length === semuaTidak.length && b.every(function (k) { return !MH.BENDA[k].hidup; })
     };
     // Gambar yang salah kotak ikut diberi tanda
     document.querySelectorAll(".kotak-kelompok .kartu-benda").forEach(function (k) {
@@ -154,8 +136,8 @@
     var namaHidup = daftarKata(semuaHidup.map(function (k) { return MH.BENDA[k].nama; }));
     var ok = GK.nilai({
       hasil: hasil,
-      el: { A: kotakA, B: kotakB, C: $("tempat") },
-      nama: { A: "kotak makhluk hidup", B: "kotak bukan makhluk hidup", C: "tempat" },
+      el: { A: kotakA, B: kotakB },
+      nama: { A: "kotak makhluk hidup", B: "kotak makhluk tak hidup" },
       umpan: umpan,
       pesanBenar: "🎉 Benar! Makhluk hidupnya: " + namaHidup + ".",
       ucapBenar: "Hebat! Makhluk hidupnya adalah " + namaHidup + ".",
@@ -174,7 +156,7 @@
     { judul: "Bunga di Taman", kunci: "bunga", teks: "Bunga mawar tumbuh di taman. Bunga itu [harum]. Setiap pagi Ani [menyiram] bunga. Bunga butuh air dan [cahaya] matahari.", lain: ["berlari", "bola"] },
     { judul: "Kupu-kupu", kunci: "kupu-kupu", teks: "Kupu-kupu [terbang] di taman. Kupu-kupu hinggap di [bunga]. Kupu-kupu berasal dari [ulat].", lain: ["berenang", "meja"] },
     { judul: "Kelinci Dodi", kunci: "kelinci", teks: "Kelinci Dodi berbulu putih. Kelinci suka makan [wortel]. Kelinci [melompat] ke sana kemari. Kelinci tumbuh menjadi [besar].", lain: ["batu", "terbang"] },
-    { judul: "Batu di Sungai", kunci: "batu", teks: "Di tepi sungai ada [batu] besar. Batu itu keras dan tidak [bernapas]. Batu bukan makhluk [hidup].", lain: ["kucing", "daun"] }
+    { judul: "Batu di Sungai", kunci: "batu", teks: "Di tepi sungai ada [batu] besar. Batu itu keras dan tidak [bernapas]. Batu adalah makhluk tak [hidup].", lain: ["kucing", "daun"] }
   ];
   var KODE = ["A", "B", "C", "D"];
   var baca = { soal: null, jawaban: [], isi: [], slot: [], urut: GK.kocok(RUMPANG.slice()), pos: -1 };
@@ -297,7 +279,6 @@
     document.querySelector(".kata-c").textContent = s.kunci;
     isian.value = "";
     isian.disabled = false;
-    $("kartuSalin").hidden = true;
     buatKataBantu();
   }
 
@@ -370,17 +351,9 @@
     });
     isian.classList.toggle("gk-benar", ok);
     isian.classList.toggle("gk-salah", !ok);
-    if (ok) {
-      isian.disabled = true;
-      $("kartuSalin").hidden = false;
-      $("garisTulis").textContent = teks;
-      MH.garisTulis($("garisTulis"));
-    }
+    if (ok) isian.disabled = true;
     return ok;
   }
-  window.addEventListener("resize", function () {
-    if (!$("kartuSalin").hidden && !$("lv-tulis").hidden) MH.garisTulis($("garisTulis"));
-  });
 
   // =============== Bersama ===============
   var SUB = {
@@ -422,8 +395,6 @@
     GK.hapusTanda(document.querySelector("main"), umpan);
     if (state.level === "simak") {
       document.querySelectorAll(".kotak-kelompok .kartu-benda").forEach(function (k) { k.classList.remove("salah-kotak"); bankSimak.append(k); });
-      simak.pilihTempat = null;
-      $("tempat").querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     } else if (state.level === "baca") {
       baca.isi.forEach(function (_, i) { isiRumpang(i, null); });
     } else {

@@ -296,6 +296,7 @@
       daftarKalimat.append(li);
     });
     kalimat.isi = kalimat.jawaban.map(function () { return null; });
+    tandaiSoalAktif();
 
     var lain = GK.kocok(SEMUA_KATA.filter(function (k) { return !dipakai[k]; })).slice(0, 2);
     bankKalimat.innerHTML = "";
@@ -338,6 +339,7 @@
       chip.classList.add("dipakai");
       GK.animasi(slot, [{ transform: "scale(.9)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }], { duration: 240 });
     }
+    tandaiSoalAktif();
   }
 
   function teksKalimat(denganJawaban) {
@@ -348,7 +350,21 @@
       });
     });
   }
-  $("dengarKalimat").addEventListener("click", function () { TB.bacakanUrut(teksKalimat(false)); });
+  // Soal dibacakan satu per satu: hanya kalimat pertama yang belum dijawab.
+  // Kalimat berikutnya baru dibacakan setelah kalimat ini diisi.
+  function soalAktif() { return kalimat.isi.indexOf(null); }
+  function tandaiSoalAktif() {
+    var i = soalAktif();
+    Array.prototype.forEach.call(daftarKalimat.children, function (li, j) { li.classList.toggle("aktif", j === i); });
+    $("dengarKalimat").textContent = i < 0 ? "🔊 Semua sudah diisi" : "🔊 Dengarkan soal " + KODE[i];
+  }
+  $("dengarKalimat").addEventListener("click", function () {
+    var i = soalAktif();
+    TB.hentikanBacaan();
+    if (i < 0) { GK.bicara("Semua kalimat sudah diisi. Tekan cek."); return; }
+    tandaiSoalAktif();
+    GK.bicara(teksKalimat(false)[i], 60, { rate: 0.85 });
+  });
 
   function cekKalimat() {
     var hasil = {}, elmn = {}, nama = {};
@@ -375,7 +391,7 @@
   var UCAP_SOAL = {
     tubuh: "Seret nama ke kotak A sampai E.",
     indra: "Pakai indra apa? Seret gambar ke alat indranya.",
-    kalimat: "Lengkapi kalimatnya."
+    kalimat: "Lengkapi kalimatnya. Tekan dengarkan soal untuk mendengar soal satu per satu."
   };
 
   function soalBaru() {

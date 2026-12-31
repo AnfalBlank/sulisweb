@@ -39,8 +39,6 @@
 .isi-kotak .kartu-benda { width: 80px; }
 .isi-kotak .kartu-benda .gbr { font-size: 32px; }
 
-.pilih-tempat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-radius: 16px; border: 3px solid transparent; }
-.chip-tempat[aria-pressed="true"] { background: var(--brand); border-color: var(--brand-deep); box-shadow: 0 3px 0 var(--brand-deep); }
 
 /* ---------- Level 2: bacaan rumpang ---------- */
 .teks-rumpang { line-height: 2.3; }

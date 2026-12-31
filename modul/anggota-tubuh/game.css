@@ -75,6 +75,8 @@
   counter-increment: k; position: relative; padding: 8px 10px 8px 40px; border-radius: 14px; background: var(--bg);
   font-size: clamp(19px, 5vw, 24px); font-weight: 700; line-height: 2;
 }
+.daftar-kalimat li { transition: background-color .25s, box-shadow .25s; }
+.daftar-kalimat li.aktif { background: #fff3bf; box-shadow: 0 0 0 3px #f59f00; }
 .daftar-kalimat li::before {
   content: counter(k); position: absolute; left: 10px; top: 14px;
   display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
