@@ -23,7 +23,7 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
 | *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat, ketuk untuk memperbesar |
 | *(bagian tambahan)* | Kata mereka (testimoni): tersembunyi sampai tautan form diisi, lihat di bawah |
-| Drop calendar | Daftar isi: 7 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot, Makhluk Hidup) yang langsung membuka modul |
+| Drop calendar | Daftar isi: 10 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot, Makhluk Hidup, Bangun Datar, Mengenal Jam, Anggota Tubuh & Pancaindra) yang langsung membuka modul |
 | Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |
 | Say hi | Sapa saya: nama, panggilan, bidang, WhatsApp +62 822-9897-6569, Instagram @slsstw |
 
@@ -56,6 +56,9 @@ Testimoni hanya muncul jika kolom **Tampilkan** diisi `ya`, jadi Sulis bisa memi
 | Tambang Bilangan (penjumlahan & pengurangan sampai 20) | Matematika · Kelas 1–2 SD (Fase A) | `modul/tambang-bilangan/` |
 | Tambang Huruf (membaca permulaan) | Bahasa Indonesia · Kelas 1 SD (Fase A) | `modul/tambang-huruf/` |
 | Makhluk Hidup di Sekitarku (menyimak, membaca, menulis) | Bahasa Indonesia · Kelas 1 SD (Fase A) | `modul/makhluk-hidup/` |
+| Mengenal Bangun Datar | Matematika · Kelas 1–2 SD (Fase A) | `modul/bangun-datar/` |
+| Mengenal Jam (jam tepat dan setengah) | Matematika · Kelas 1–2 SD (Fase A) | `modul/mengenal-jam/` |
+| Anggota Tubuh & Pancaindra | IPAS · Kelas 1 SD (Fase A) | `modul/anggota-tubuh/` |
 | Jelajah Tata Surya | IPAS · Kelas 5–6 SD (Fase C) | `modul/tata-surya/` |
 
 ## Modul Bandingkan Bilangan
@@ -151,6 +154,9 @@ Setiap modul punya game sendiri, dibuka dari tombol **🎮 Main Game** di sampul
 | Tambang Huruf | Susun balok huruf menjadi suku kata atau kata bergambar, lalu isi banyak suku katanya. Ada tombol "Lihat tulisan" untuk perangkat tanpa suara. | A, B, ... per huruf, lalu banyak suku kata | suku kata · kata 2 suku · kata 3 suku |
 | Jelajah Tata Surya | Susun planet dari yang terdekat dengan Matahari (planet digambar dengan CSS, jalan offline). Level 3 ditambah 2 pertanyaan (mis. planet terbesar). | A–H urutan, I–J pertanyaan | 4 planet dalam · 8 planet · 8 planet + 2 pertanyaan |
 | Makhluk Hidup | Level 1: dengarkan teks, seret gambar ke kotak makhluk hidup / bukan, pilih tempat yang disebut. Level 2: lengkapi bacaan dengan kata (ada 2 kata pengecoh). Level 3: tulis kalimat dari gambar (ada kata bantu, tombol huruf besar, dan titik), lalu salin di garis tulis. | Level 1: A, B kotak, C tempat · Level 2: A–C tempat kosong · Level 3: A kapital, B titik, C kata, D paling sedikit 3 kata | Menyimak · Membaca · Menulis |
+| Mengenal Bangun Datar | Level 1: seret 8 bangun (satu warna, ukuran dan putaran acak) ke kotaknya. Level 2: nama bangun, banyak sisi, banyak sudut. Level 3: hitung bangun dalam gambar (rumah, kereta, robot, …). | Level 1: A persegi, B persegi panjang, C segitiga, D lingkaran · Level 2: A nama, B sisi, C sudut · Level 3: A–D banyak tiap bangun | Kelompokkan · Sisi dan sudut · Gambar bangun |
+| Mengenal Jam | Level 1: baca jam tepat (tulis jamnya, pilih jam digital). Level 2: atur jarum pendek dan panjang ke waktu yang diminta (jam tepat dan setengah). Level 3: seret 3 kalimat kegiatan ke jam yang cocok. | Level 1: A jam, B digital · Level 2: A jarum pendek, B jarum panjang · Level 3: A–C jam | Baca jam tepat · Atur jarum · Kegiatan |
+| Anggota Tubuh & Pancaindra | Level 1: seret nama ke bagian tubuh bertanda pada gambar anak. Level 2: seret benda ke indra yang dipakai. Level 3: lengkapi kalimat ("Aku mendengar bunyi bel dengan …"). | Level 1: A–E bagian tubuh · Level 2: A mata, B telinga, C hidung, D lidah, E kulit · Level 3: A–C tempat kosong | Nama tubuh · Pancaindra · Kalimat |
 
 ## Modul Makhluk Hidup di Sekitarku
 
@@ -213,6 +219,10 @@ modul/makhluk-hidup/belajar.html   Isi modul (menyimak, membaca, menulis)
 modul/makhluk-hidup/bersama.js     Teks, gambar, pemeriksa kalimat, garis tulis
 modul/makhluk-hidup/app.js         Halaman belajar
 modul/makhluk-hidup/game.*         Game 3 level
+
+modul/bangun-datar/                Bangun datar: sampul, belajar (Kenali, Di sekitarku, Susun), game, bersama.js
+modul/mengenal-jam/                Mengenal jam: sampul, belajar (jam besar, cerita hari Rina), game, bersama.js
+modul/anggota-tubuh/               Anggota tubuh & pancaindra: sampul, belajar (tubuh, pancaindra, merawat), game, bersama.js
 
 modul/tata-surya/index.html        Sampul modul
 modul/tata-surya/belajar.html      Isi modul (simulasi 3D, satu file)

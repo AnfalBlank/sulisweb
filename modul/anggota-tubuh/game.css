@@ -1,0 +1,109 @@
+/* Game Anggota Tubuh & Pancaindra. Memakai style.css modul dan game-kit.css. */
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--ink-soft); opacity: 1; }
+.saklar { margin-left: auto; }
+
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.soal-teks { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+
+.bank {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  min-height: 64px; padding: 10px; border-radius: 14px; background: var(--bg); border: 2px dashed var(--line);
+}
+.bank-kata { margin-top: 12px; }
+.kartu-kata { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.kartu-kata.dipakai { opacity: .35; transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); cursor: default; }
+.kartu-kata.terpilih { background: var(--sorot); border-color: #f59f00; box-shadow: 0 3px 0 #f59f00; transform: translateY(-3px); }
+.kartu-kata.gk-hantu { opacity: 1; transform: none; }
+
+/* ---------- Level 1: gambar dengan huruf ---------- */
+.papan-game { display: grid; gap: 12px; align-items: start; }
+.papan-game .wadah-tubuh { max-width: 300px; }
+.tanda-tubuh {
+  position: absolute; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border-radius: 50%; border: 3px solid #fff; background: var(--ink); color: #fff;
+  font-size: 17px; font-weight: 900; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+  transition: background-color .2s, transform .2s;
+}
+.tanda-tubuh.terisi { background: var(--brand-deep); }
+.tanda-tubuh.gk-siap { transform: translate(-50%, -50%) scale(1.25); background: #f59f00 !important; }
+.tanda-tubuh.gk-benar { background: var(--benar) !important; border-color: #fff !important; }
+.tanda-tubuh.gk-salah { background: var(--salah) !important; border-color: #fff !important; }
+
+.slot-daftar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slot-nama {
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px; padding: 6px 8px;
+  border: 3px dashed var(--brand-deep); border-radius: 14px; background: #fff;
+  font: inherit; font-size: 18px; font-weight: 800; color: var(--ink-soft); text-align: left; cursor: pointer;
+}
+.slot-nama .isi-slot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-nama.terisi { border-style: solid; border-color: var(--ink); color: var(--ink); }
+.slot-nama.gk-siap { background: var(--sorot); }
+
+/* ---------- Level 2: kotak alat indra ---------- */
+.kartu-benda {
+  display: grid; justify-items: center; gap: 0; width: 96px; padding: 6px 4px;
+  border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+  font-size: 13px; font-weight: 800; line-height: 1.15; text-align: center;
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+}
+.kartu-benda .em { font-size: 34px; line-height: 1.2; }
+.kartu-benda.terpilih { background: var(--sorot); border-color: #f59f00; box-shadow: 0 3px 0 #f59f00; transform: translateY(-3px); }
+.kartu-benda.salah-kotak { border-color: var(--salah); background: var(--salah-bg); box-shadow: 0 3px 0 var(--salah); }
+.kartu-benda.gk-hantu { opacity: 1; transform: none; }
+
+.kotak-indra { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin-top: 12px; }
+.kotak-alat {
+  min-width: 0; min-height: 150px; padding: 8px 6px; border-radius: 16px;
+  border: 3px dashed var(--brand-deep); background: #fffaf4; cursor: pointer;
+}
+.kotak-alat.gk-siap { background: var(--sorot); border-style: solid; }
+.kepala-alat { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; font-weight: 900; font-size: 16px; line-height: 1.15; flex-wrap: wrap; }
+.kepala-alat .em { font-size: 28px; line-height: 1; }
+.kepala-alat small { display: block; width: 100%; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.isi-alat { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.isi-alat .kartu-benda { width: 84px; }
+.isi-alat .kartu-benda .em { font-size: 28px; }
+
+/* ---------- Level 3: kalimat rumpang ---------- */
+.daftar-kalimat { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: k; }
+.daftar-kalimat li {
+  counter-increment: k; position: relative; padding: 8px 10px 8px 40px; border-radius: 14px; background: var(--bg);
+  font-size: clamp(19px, 5vw, 24px); font-weight: 700; line-height: 2;
+}
+.daftar-kalimat li::before {
+  content: counter(k); position: absolute; left: 10px; top: 14px;
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--brand); font-size: 14px; font-weight: 900; line-height: 1;
+}
+.rumpang {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 5.5em; padding: 0 10px; margin: 2px 0;
+  vertical-align: middle; line-height: 1.6;
+  font: inherit; font-weight: 800; color: var(--ink-soft);
+  border: 3px dashed var(--brand-deep); border-radius: 12px; background: #fff; cursor: default;
+}
+.rumpang .gk-kode { font-size: 13px; min-width: 22px; height: 22px; }
+.rumpang.terisi { border-style: solid; border-color: var(--ink); color: var(--ink); cursor: pointer; }
+.rumpang.gk-siap { background: var(--sorot); }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tombol-cek, .tombol-lanjut { min-height: 54px; padding: 0 32px; font-size: 20px; }
+.tombol-ulang { font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+
+@media (min-width: 700px) {
+  .papan-game { grid-template-columns: 300px 1fr; }
+}
+@media (max-width: 420px) {
+  .saklar { margin-left: 0; }
+  .kartu-benda { width: 88px; }
+  .isi-alat .kartu-benda { width: 76px; }
+  .slot-nama { font-size: 17px; padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tanda-tubuh, .tanda-tubuh.gk-siap { transition: none; }
+}

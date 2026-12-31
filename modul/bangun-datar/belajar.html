@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mengenal Bangun Datar</title>
+  <meta name="description" content="Bahan ajar Matematika kelas 1–2: mengenal persegi, persegi panjang, segitiga, dan lingkaran.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Bangun <span>Datar</span></h1>
+    <p class="sub">Kenali, cari, lalu susun. Sudah paham? <a href="game.html">🎮 Main game</a></p>
+  </header>
+
+  <main>
+    <section class="card kendali">
+      <div class="tab" role="tablist" aria-label="Bagian">
+        <button type="button" role="tab" id="tab-kenali" aria-controls="panel-kenali" aria-selected="true">🔷 Kenali</button>
+        <button type="button" role="tab" id="tab-sekitar" aria-controls="panel-sekitar" aria-selected="false">🏠 Di sekitarku</button>
+        <button type="button" role="tab" id="tab-susun" aria-controls="panel-susun" aria-selected="false">🧩 Susun</button>
+      </div>
+      <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+    </section>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi nama bangun tidak dibacakan. Sisi dan sudut tetap disorot satu per satu agar guru bisa menghitung bersama murid. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ================= KENALI ================= -->
+    <div class="panel" id="panel-kenali" role="tabpanel" aria-labelledby="tab-kenali">
+      <section class="card">
+        <h2><span class="no">1</span> Ketuk satu bangun datar</h2>
+        <div class="pilih-bangun" id="pilihBangun" role="radiogroup" aria-label="Pilih bangun datar"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="judul-panggung" id="judulPanggung" aria-live="polite">Persegi</h2>
+        <div class="panggung" id="panggung"></div>
+        <p class="hitungan" id="hitungan" aria-live="polite"></p>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="hitungSisi">📏 Hitung sisi</button>
+          <button type="button" class="go" id="hitungSudut">📐 Hitung sudut</button>
+        </div>
+        <div class="tombol-baris">
+          <button type="button" class="pil" id="dengarNama">🔊 Dengar namanya</button>
+          <button type="button" class="pil" id="putar">🔄 Putar</button>
+          <button type="button" class="pil" id="ukuran">↕ Ubah ukuran</button>
+        </div>
+        <p class="ciri-teks" id="ciriTeks"></p>
+        <p class="tip">Diputar atau diubah ukurannya, namanya tetap sama. Bentuknya yang menentukan nama.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Ingat ya</h2>
+        <div class="tabel-ringkas" id="tabelRingkas"></div>
+      </section>
+    </div>
+
+    <!-- ================= DI SEKITARKU ================= -->
+    <div class="panel" id="panel-sekitar" role="tabpanel" aria-labelledby="tab-sekitar" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Cari bentuk di sekitarmu</h2>
+        <p class="tip kiri">Tebak dulu bentuknya dalam hati, lalu ketuk gambarnya. Garis bentuknya akan muncul.</p>
+        <div class="benda-grid" id="bendaGrid"></div>
+        <p class="jawab-benda" id="jawabBenda" aria-live="polite"></p>
+        <div class="tombol-baris"><button type="button" class="pil" id="tutupBenda">↺ Tutup lagi semua</button></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Coba di kelasmu</h2>
+        <ul class="tugas-kelas">
+          <li><span class="gbr-mini" data-bentuk="persegi"></span><span>Cari benda berbentuk <b>persegi</b>.</span></li>
+          <li><span class="gbr-mini" data-bentuk="panjang"></span><span>Cari benda berbentuk <b>persegi panjang</b>.</span></li>
+          <li><span class="gbr-mini" data-bentuk="segitiga"></span><span>Cari benda berbentuk <b>segitiga</b>.</span></li>
+          <li><span class="gbr-mini" data-bentuk="lingkaran"></span><span>Cari benda berbentuk <b>lingkaran</b>.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ================= SUSUN ================= -->
+    <div class="panel" id="panel-susun" role="tabpanel" aria-labelledby="tab-susun" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Pilih gambar</h2>
+        <div class="pilih-gambar" id="pilihGambar" role="radiogroup" aria-label="Pilih gambar"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Susun gambarnya</h2>
+        <div class="papan-susun" id="papanSusun"></div>
+        <div class="baki" id="baki" aria-label="Bangun yang belum dipasang"></div>
+        <p class="gk-pesan" id="pesanSusun" role="status" hidden></p>
+        <p class="tip">Seret bangun ke tempat yang bentuknya sama. Bisa juga: ketuk bangunnya, nanti bangun itu pindah sendiri.</p>
+        <div class="gk-umpan" id="umpanSusun" role="status" hidden></div>
+        <div class="tombol-baris"><button type="button" class="pil" id="ulangSusun">↺ Susun ulang</button></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="app.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

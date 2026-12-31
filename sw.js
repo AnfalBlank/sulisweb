@@ -4,7 +4,7 @@
 // - Three.js dan gambar planet (CDN jsdelivr) untuk modul Tata Surya: disimpan saat pertama kali dimuat.
 //   (Font portofolio disimpan di assets/font, jadi ikut daftar FILES.)
 // Naikkan VERSI bila daftar FILES berubah.
-var VERSI = "v32";
+var VERSI = "v33";
 var CACHE = "bahan-ajar-" + VERSI;
 var CACHE_CDN = "bahan-ajar-cdn-v1";
 var HOST_CDN = ["cdn.jsdelivr.net"];
@@ -68,6 +68,30 @@ var FILES = [
   "modul/makhluk-hidup/game.html",
   "modul/makhluk-hidup/game.css",
   "modul/makhluk-hidup/game.js",
+  "modul/bangun-datar/index.html",
+  "modul/bangun-datar/belajar.html",
+  "modul/bangun-datar/style.css",
+  "modul/bangun-datar/bersama.js",
+  "modul/bangun-datar/app.js",
+  "modul/bangun-datar/game.html",
+  "modul/bangun-datar/game.css",
+  "modul/bangun-datar/game.js",
+  "modul/mengenal-jam/index.html",
+  "modul/mengenal-jam/belajar.html",
+  "modul/mengenal-jam/style.css",
+  "modul/mengenal-jam/bersama.js",
+  "modul/mengenal-jam/app.js",
+  "modul/mengenal-jam/game.html",
+  "modul/mengenal-jam/game.css",
+  "modul/mengenal-jam/game.js",
+  "modul/anggota-tubuh/index.html",
+  "modul/anggota-tubuh/belajar.html",
+  "modul/anggota-tubuh/style.css",
+  "modul/anggota-tubuh/bersama.js",
+  "modul/anggota-tubuh/app.js",
+  "modul/anggota-tubuh/game.html",
+  "modul/anggota-tubuh/game.css",
+  "modul/anggota-tubuh/game.js",
   "modul/tata-surya/index.html",
   "modul/tata-surya/belajar.html",
   "modul/tata-surya/game.html",

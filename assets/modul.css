@@ -21,6 +21,9 @@
 .modul-tambang { --sampul: #8fd3ff; --sampul-gelap: #3c7a1e; --sampul-teks: #0d2a30; }
 .modul-huruf { --sampul: #ffd98a; --sampul-gelap: #3c7a1e; --sampul-teks: #0d2a30; }
 .modul-makhluk { --sampul: #bdf0a8; --sampul-gelap: #3f9d3a; --sampul-teks: #0d2a30; }
+.modul-bangun { --sampul: #ffd6e7; --sampul-gelap: #d6336c; --sampul-teks: #0d2a30; }
+.modul-jam { --sampul: #d0bfff; --sampul-gelap: #6741d9; --sampul-teks: #0d2a30; }
+.modul-tubuh { --sampul: #ffe8cc; --sampul-gelap: #e8590c; --sampul-teks: #0d2a30; }
 .modul-ipas { --sampul: #1b1f4b; --sampul-gelap: #0b0e2a; --sampul-teks: #ffffff; }
 
 * { box-sizing: border-box; }

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Bangun Datar</title>
+  <meta name="description" content="Game Matematika kelas 1–2: kelompokkan bangun datar, hitung sisi dan sudut, dan hitung bangun pada gambar.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Bangun <span>Datar</span></h1>
+    <p class="sub" id="subJudul">Kelompokkan, hitung, dan temukan.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="kelompok" checked><span>1: Kelompokkan</span></label>
+        <label><input type="radio" name="level" value="hitung"><span>2: Sisi dan sudut</span></label>
+        <label><input type="radio" name="level" value="gambar"><span>3: Gambar bangun</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="pil saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Minta guru membacakan soalnya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ========== LEVEL 1: KELOMPOKKAN ========== -->
+    <div class="level-isi" id="lv-kelompok">
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Kelompokkan</p>
+        <p class="soal-teks">Seret setiap bangun ke kotak yang namanya sama</p>
+      </section>
+
+      <section class="card">
+        <div class="bank" id="bankBentuk" aria-label="Bangun yang belum ditaruh"></div>
+        <div class="empat-kotak" id="empatKotak"></div>
+        <p class="tip">Seret bangun ke kotak <b>A</b>, <b>B</b>, <b>C</b>, atau <b>D</b>. Bisa juga: ketuk bangun, lalu ketuk kotaknya. Ketuk bangun di kotak untuk mengembalikannya.</p>
+        <p class="gk-pesan" id="pesanKelompok" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 2: SISI DAN SUDUT ========== -->
+    <div class="level-isi" id="lv-hitung" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Sisi dan sudut</p>
+        <p class="soal-teks">Bangun apa ini? Berapa sisi dan sudutnya?</p>
+      </section>
+
+      <section class="card">
+        <div class="gambar-soal" id="gambarHitung"></div>
+        <p class="tip">Ketuk bangunnya untuk menandai sisi satu per satu sambil menghitung.</p>
+      </section>
+
+      <section class="card jawab-hitung">
+        <div class="baris-jawab">
+          <p class="label-jawab"><span class="gk-kode">A</span> Nama bangun</p>
+          <div class="pilih-nama gk-isian" id="pilihNama" role="radiogroup" aria-label="A, nama bangun"></div>
+        </div>
+        <div class="baris-isian">
+          <label class="gk-isian"><span class="gk-kode">B</span> Banyak sisi
+            <input id="inSisi" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="B, banyak sisi">
+          </label>
+          <label class="gk-isian"><span class="gk-kode">C</span> Banyak sudut
+            <input id="inSudut" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="C, banyak sudut">
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 3: GAMBAR BANGUN ========== -->
+    <div class="level-isi" id="lv-gambar" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Gambar bangun</p>
+        <p class="soal-teks">Hitung bangun datar pada gambar <span id="namaGambar"></span></p>
+      </section>
+
+      <section class="card">
+        <div class="papan-gambar" id="papanGambar"></div>
+        <p class="tip">Ketuk bangun yang sudah kamu hitung agar tidak terhitung dua kali.</p>
+      </section>
+
+      <section class="card">
+        <div class="isian-gambar" id="isianGambar">
+          <label class="gk-isian baris-hitung" data-j="persegi"><span class="gk-kode">A</span><span class="gbr-mini" data-bentuk="persegi"></span><span class="nama-hitung">Persegi</span>
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="A, banyak persegi">
+          </label>
+          <label class="gk-isian baris-hitung" data-j="panjang"><span class="gk-kode">B</span><span class="gbr-mini" data-bentuk="panjang"></span><span class="nama-hitung">Persegi panjang</span>
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="B, banyak persegi panjang">
+          </label>
+          <label class="gk-isian baris-hitung" data-j="segitiga"><span class="gk-kode">C</span><span class="gbr-mini" data-bentuk="segitiga"></span><span class="nama-hitung">Segitiga</span>
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="C, banyak segitiga">
+          </label>
+          <label class="gk-isian baris-hitung" data-j="lingkaran"><span class="gk-kode">D</span><span class="gbr-mini" data-bentuk="lingkaran"></span><span class="nama-hitung">Lingkaran</span>
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="D, banyak lingkaran">
+          </label>
+        </div>
+        <p class="tip">Kalau tidak ada, tulis <b>0</b>.</p>
+      </section>
+    </div>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

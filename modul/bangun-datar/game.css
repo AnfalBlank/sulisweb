@@ -1,0 +1,84 @@
+/* Game Bangun Datar. Memakai style.css modul dan game-kit.css. */
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--ink-soft); opacity: 1; }
+.saklar { margin-left: auto; }
+
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.soal-teks { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+
+/* ---------- Level 1: bank dan empat kotak ---------- */
+.bank {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  min-height: 88px; padding: 10px; border-radius: 14px; background: var(--bg); border: 2px dashed var(--line);
+}
+.kartu-bentuk {
+  display: grid; place-items: center; width: 76px; height: 76px; padding: 6px;
+  border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+  transition: transform .12s ease, background-color .2s;
+}
+.kartu-bentuk .bentuk-svg { width: 100%; height: 100%; pointer-events: none; }
+.kartu-bentuk.terpilih { background: var(--sorot); border-color: #f59f00; box-shadow: 0 3px 0 #f59f00; transform: translateY(-3px); }
+.kartu-bentuk.salah-kotak { border-color: var(--salah); background: var(--salah-bg); box-shadow: 0 3px 0 var(--salah); }
+.kartu-bentuk.gk-hantu { opacity: 1; }
+
+.empat-kotak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.kotak-bangun {
+  min-width: 0; min-height: 150px; padding: 8px; border-radius: 16px;
+  border: 3px dashed var(--brand-deep); background: #fffafc; cursor: default;
+}
+.kotak-bangun.gk-siap { background: var(--sorot); border-style: solid; }
+.kepala-kotak { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-weight: 900; font-size: 16px; line-height: 1.15; }
+.kepala-kotak .gbr-mini { width: 28px; height: 28px; }
+.isi-kotak { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.isi-kotak .kartu-bentuk { width: 62px; height: 62px; padding: 4px; }
+
+/* ---------- Level 2: sisi dan sudut ---------- */
+.gambar-soal { display: grid; place-items: center; padding: 22px; border-radius: 18px; background: var(--bg); }
+.bentuk-soal { width: min(220px, 56vw); height: min(220px, 56vw); cursor: pointer; }
+.bentuk-soal .bentuk-isi { stroke-width: 4; }
+.bentuk-soal:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
+.jawab-hitung { display: grid; gap: 12px; }
+.label-jawab { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 900; font-size: 17px; }
+.pilih-nama { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; padding: 6px; }
+.chip-nama { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 17px; line-height: 1.15; min-width: 0; }
+.chip-nama .gbr-mini { width: 30px; height: 30px; }
+.chip-nama[aria-checked="true"] { background: var(--brand); border-color: var(--brand-deep); box-shadow: 0 3px 0 var(--brand-deep); }
+.baris-isian { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 18px; }
+.baris-isian .gk-isian input { width: 64px; }
+
+/* ---------- Level 3: gambar bangun ---------- */
+.papan-gambar { padding: 8px; border-radius: 16px; background: #f1f8ff; border: 2px solid #d0ebff; }
+.gambar-l3 { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; overflow: visible; }
+.bangun-l3 { cursor: pointer; transition: fill .2s; }
+.bangun-l3.ditandai { fill: var(--bentuk-muda); stroke: var(--brand-deep); stroke-dasharray: 6 4; }
+.isian-gambar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.baris-hitung { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border-color: var(--line); background: #fff; }
+.baris-hitung .gbr-mini { width: 30px; height: 30px; }
+.nama-hitung { flex: 1; min-width: 0; font-size: 16px; line-height: 1.15; }
+.baris-hitung input { width: 58px; font-size: 26px; flex: none; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tombol-cek, .tombol-lanjut { min-height: 54px; padding: 0 32px; font-size: 20px; }
+.tombol-ulang { font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+
+@media (max-width: 560px) {
+  .isian-gambar { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .saklar { margin-left: 0; }
+  .kartu-bentuk { width: 66px; height: 66px; }
+  .isi-kotak .kartu-bentuk { width: 54px; height: 54px; }
+  .kepala-kotak { font-size: 14px; }
+  .kepala-kotak .gbr-mini { width: 22px; height: 22px; }
+  .empat-kotak { gap: 8px; }
+  .kotak-bangun { padding: 6px; }
+  .chip-nama { font-size: 15px; padding: 6px 8px; }
+  .chip-nama .gbr-mini { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-bentuk { transition: none; }
+}

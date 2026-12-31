@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mengenal Jam</title>
+  <meta name="description" content="Bahan ajar Matematika kelas 1–2: mengenal jarum jam, membaca jam tepat dan jam setengah.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Mengenal <span>Jam</span></h1>
+    <p class="sub">Putar jarumnya, lalu baca jamnya. Sudah paham? <a href="game.html">🎮 Main game</a></p>
+  </header>
+
+  <main>
+    <section class="card kendali">
+      <p class="kendali-teks">Jam punya dua jarum: <b class="warna-pendek">jarum pendek</b> dan <b class="warna-panjang">jarum panjang</b>.</p>
+      <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+    </section>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi bacaan jam tidak dibacakan. Tulisan tetap muncul agar guru bisa membacakannya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ========== 1. JAM BESAR ========== -->
+    <section class="card">
+      <h2><span class="no">1</span> Putar jarum jam</h2>
+      <div class="jam-utama">
+        <div class="wadah-jam" id="wadahJamBesar"></div>
+        <div class="panel-baca">
+          <div class="bacaan" id="bacaanBesar" aria-live="polite">
+            <p class="bacaan-angka" id="bacaAngka">Pukul 7</p>
+            <p class="bacaan-kata" id="bacaKata">pukul tujuh tepat</p>
+            <p class="bacaan-digital"><span class="lcd" id="bacaDigital">07.00</span></p>
+          </div>
+          <p class="posisi" id="bacaPosisi"></p>
+          <ul class="legenda">
+            <li><span class="garis-legenda pendek"></span><span><b>Jarum pendek</b> menunjuk <b>jam</b>.</span></li>
+            <li><span class="garis-legenda panjang"></span><span><b>Jarum panjang</b> menunjuk <b>menit</b>.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tombol-baris tombol-jarum">
+        <button type="button" class="pil" id="kurangJam">◀ 1 jam</button>
+        <button type="button" class="pil" id="kurangSetengah">◀ 30 menit</button>
+        <button type="button" class="pil" id="tambahSetengah">30 menit ▶</button>
+        <button type="button" class="pil" id="tambahJam">1 jam ▶</button>
+      </div>
+      <div class="tombol-baris">
+        <button type="button" class="go" id="bacakanBesar">🔊 Bacakan jam</button>
+      </div>
+      <p class="tip">Seret <b class="warna-panjang">jarum panjang</b> berputar. Lihat: <b class="warna-pendek">jarum pendek</b> ikut bergerak pelan. Jarum panjang berputar satu kali penuh = <b>1 jam</b>.</p>
+    </section>
+
+    <!-- ========== 2. TEPAT DAN SETENGAH ========== -->
+    <section class="card">
+      <h2><span class="no">2</span> Jam tepat dan jam setengah</h2>
+      <div class="dua-jenis">
+        <div class="jenis">
+          <div class="jam-kecil" id="contohTepat"></div>
+          <div>
+            <p class="jenis-judul">Pukul 7 <span class="lcd kecil">07.00</span></p>
+            <ul class="aturan">
+              <li><b class="warna-panjang">Jarum panjang</b> di angka <b>12</b>.</li>
+              <li><b class="warna-pendek">Jarum pendek</b> di angka <b>7</b>.</li>
+              <li>Dibaca: <b>pukul tujuh tepat</b>.</li>
+            </ul>
+            <button type="button" class="pil coba" data-jam="7" data-menit="0">Coba di jam besar ↑</button>
+          </div>
+        </div>
+        <div class="jenis">
+          <div class="jam-kecil" id="contohSetengah"></div>
+          <div>
+            <p class="jenis-judul">Pukul setengah 8 <span class="lcd kecil">07.30</span></p>
+            <ul class="aturan">
+              <li><b class="warna-panjang">Jarum panjang</b> di angka <b>6</b>.</li>
+              <li><b class="warna-pendek">Jarum pendek</b> di <b>antara 7 dan 8</b>.</li>
+              <li>Dibaca: <b>pukul setengah delapan</b>.</li>
+            </ul>
+            <button type="button" class="pil coba" data-jam="7" data-menit="30">Coba di jam besar ↑</button>
+          </div>
+        </div>
+      </div>
+      <p class="catatan-setengah">💡 Pukul 07.30 sudah <b>setengah jalan</b> menuju pukul 8. Karena itu dibaca <b>setengah 8</b>, bukan setengah 7.</p>
+    </section>
+
+    <!-- ========== 3. CERITA HARI RINA ========== -->
+    <section class="card">
+      <h2><span class="no">3</span> Cerita hari Rina</h2>
+      <p class="tip kiri">Ketuk kegiatan Rina. Jarum jam berputar ke jam kegiatan itu.</p>
+      <div class="cerita">
+        <div class="cerita-jam">
+          <div class="wadah-jam sedang" id="wadahJamCerita"></div>
+          <p class="cerita-kalimat" id="ceritaKalimat" aria-live="polite">Ketuk satu kegiatan.</p>
+        </div>
+        <ol class="garis-waktu" id="garisWaktu"></ol>
+      </div>
+      <div class="tombol-baris">
+        <button type="button" class="go" id="putarCerita">▶ Putar cerita</button>
+        <button type="button" class="pil" id="berhentiCerita" hidden>⏹ Berhenti</button>
+      </div>
+      <p class="tip">Pukul 7 pagi dan pukul 7 malam, jarum jamnya sama. Kata <b>pagi</b>, <b>siang</b>, <b>sore</b>, atau <b>malam</b> membantu kita tahu bedanya.</p>
+    </section>
+
+    <!-- ========== 4. JAM JARUM DAN JAM DIGITAL ========== -->
+    <section class="card">
+      <h2><span class="no">4</span> Jam jarum dan jam digital</h2>
+      <div class="banding">
+        <figure class="banding-isi">
+          <div class="jam-kecil sedang" id="jamBanding"></div>
+          <figcaption>Jam jarum</figcaption>
+        </figure>
+        <span class="sama" aria-hidden="true">=</span>
+        <figure class="banding-isi">
+          <div class="layar-digital"><span class="lcd besar" id="digitalBanding">07.00</span></div>
+          <figcaption>Jam digital</figcaption>
+        </figure>
+      </div>
+      <p class="bacaan-banding" id="bacaanBanding" aria-live="polite">Tebak dulu dalam hati, lalu ketuk <b>Lihat bacaan</b>.</p>
+      <div class="tombol-baris">
+        <button type="button" class="go" id="lihatBanding">👀 Lihat bacaan</button>
+        <button type="button" class="pil" id="gantiBanding">🔀 Jam lain</button>
+      </div>
+      <ul class="aturan aturan-digital">
+        <li>Angka <b>sebelum titik</b> menunjukkan <b>jam</b>.</li>
+        <li>Angka <b>sesudah titik</b> menunjukkan <b>menit</b>.</li>
+        <li><b>.00</b> berarti jam tepat. <b>.30</b> berarti lewat 30 menit, atau setengah jam.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="app.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

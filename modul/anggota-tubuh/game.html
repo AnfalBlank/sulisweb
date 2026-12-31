@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Anggota Tubuh &amp; Pancaindra</title>
+  <meta name="description" content="Game IPAS kelas 1: beri nama anggota tubuh, cocokkan benda dengan pancaindra, dan lengkapi kalimat.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game Tubuh &amp; <span>Indra</span></h1>
+    <p class="sub" id="subJudul">Kenali tubuhmu!</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="tubuh" checked><span>1: Nama tubuh</span></label>
+        <label><input type="radio" name="level" value="indra"><span>2: Pancaindra</span></label>
+        <label><input type="radio" name="level" value="kalimat"><span>3: Kalimat</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="pil saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi tulisan tidak dibacakan. Minta guru membacakan soalnya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ========== LEVEL 1: NAMA ANGGOTA TUBUH ========== -->
+    <div class="level-isi" id="lv-tubuh">
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Anggota tubuh</p>
+        <p class="soal-teks">Seret nama ke kotak <b>A</b> sampai <b>E</b></p>
+      </section>
+
+      <section class="card">
+        <div class="papan-game">
+          <div class="wadah-tubuh" id="tubuhGame"></div>
+          <div>
+            <div class="slot-daftar" id="slotDaftar"></div>
+            <div class="bank bank-kata" id="bankNama" aria-label="Pilihan nama"></div>
+          </div>
+        </div>
+        <p class="tip">Huruf <b>A</b>–<b>E</b> di gambar menunjuk bagian tubuh. Seret nama ke kotaknya, atau ke huruf di gambar. Bisa juga: ketuk nama, lalu ketuk kotaknya. Ketuk kotak yang terisi untuk mengosongkannya.</p>
+        <p class="gk-pesan" id="pesanTubuh" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 2: PANCAINDRA ========== -->
+    <div class="level-isi" id="lv-indra" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Pancaindra</p>
+        <p class="soal-teks">Pakai indra apa? Seret gambar ke alat indranya</p>
+      </section>
+
+      <section class="card">
+        <div class="bank" id="bankBenda" aria-label="Gambar yang belum ditaruh"></div>
+        <div class="kotak-indra" id="kotakIndra"></div>
+        <p class="tip">Seret gambar ke kotak <b>A</b>–<b>E</b>. Bisa juga: ketuk gambar, lalu ketuk kotaknya. Ketuk gambar di kotak untuk mengembalikannya.</p>
+        <p class="gk-pesan" id="pesanIndra" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 3: LENGKAPI KALIMAT ========== -->
+    <div class="level-isi" id="lv-kalimat" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Kalimat</p>
+        <p class="soal-teks">Lengkapi kalimat dengan nama bagian tubuh</p>
+        <div class="tombol-baris">
+          <button type="button" class="pil" id="dengarKalimat">🔊 Dengarkan kalimat</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <ol class="daftar-kalimat" id="daftarKalimat"></ol>
+        <div class="bank bank-kata" id="bankKalimat" aria-label="Pilihan kata"></div>
+        <p class="tip">Seret kata ke tempat kosong <b>A</b>, <b>B</b>, <b>C</b>. Bisa juga ketuk kata. Ketuk tempat yang sudah terisi untuk mengosongkannya.</p>
+        <p class="gk-pesan" id="pesanKalimat" role="status" hidden></p>
+      </section>
+    </div>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

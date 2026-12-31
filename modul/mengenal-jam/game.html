@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Mengenal Jam</title>
+  <meta name="description" content="Game Matematika kelas 1–2: baca jam tepat, atur jarum jam tepat dan setengah, lalu cocokkan jam dengan kegiatan.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body class="game">
+  <header class="top">
+    <nav class="nav-game">
+      <a class="kembali" href="index.html">← Sampul modul</a>
+      <a class="kembali" href="belajar.html">Belajar dulu</a>
+    </nav>
+    <h1>Game <span>Jam</span></h1>
+    <p class="sub" id="subJudul">Baca jam, atur jarum, cocokkan kegiatan.</p>
+  </header>
+
+  <main>
+    <div class="bilah card gk-bilah">
+      <div class="gk-pilih" role="radiogroup" aria-label="Pilih level">
+        <span class="gk-label">Level:</span>
+        <label><input type="radio" name="level" value="baca" checked><span>1: Baca jam</span></label>
+        <label><input type="radio" name="level" value="atur"><span>2: Atur jarum</span></label>
+        <label><input type="radio" name="level" value="cocok"><span>3: Kegiatan</span></label>
+      </div>
+      <p class="gk-skor" aria-live="polite">⭐ <b id="skor">0</b> benar</p>
+      <button type="button" id="saklarSuara" class="pil saklar" aria-pressed="true">🔊 Suara nyala</button>
+    </div>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi soal tidak dibacakan. Minta guru membacakan soalnya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ========== LEVEL 1: BACA JAM TEPAT ========== -->
+    <div class="level-isi" id="lv-baca">
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Jam tepat</p>
+        <p class="soal-teks">Pukul berapa sekarang?</p>
+        <div class="wadah-jam soal-jam" id="jamBaca"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">1</span> Tulis jamnya</h2>
+        <div class="baris-isian">
+          <label class="gk-isian" id="isianA">
+            <span class="gk-kode">A</span>
+            <span class="kata-pukul">Pukul</span>
+            <input type="text" id="jawabA" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Jawaban A, pukul berapa">
+          </label>
+        </div>
+        <p class="tip">Lihat <b class="warna-pendek">jarum pendek</b>. Angka yang ditunjuk = jamnya.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Pilih jam digital yang sama</h2>
+        <div class="pilih-digital" id="pilihB">
+          <span class="gk-kode">B</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 2: ATUR JARUM ========== -->
+    <div class="level-isi" id="lv-atur" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Jam tepat dan setengah</p>
+        <p class="soal-teks">Atur jarum jam menjadi</p>
+        <p class="target"><span id="targetTeks">Pukul 7</span> <span class="lcd" id="targetDigital">07.00</span></p>
+        <div class="tombol-baris"><button type="button" class="pil" id="dengarAtur">🔊 Dengarkan</button></div>
+      </section>
+
+      <section class="card">
+        <div class="wadah-jam soal-jam" id="jamAtur"></div>
+        <div class="kendali-jarum" id="kendaliA">
+          <span class="gk-kode">A</span>
+          <span class="nama-jarum"><span class="garis-legenda pendek"></span> Jarum pendek</span>
+          <button type="button" class="putar" data-jarum="pendek" data-arah="-1" aria-label="Putar jarum pendek ke kiri">↺</button>
+          <button type="button" class="putar" data-jarum="pendek" data-arah="1" aria-label="Putar jarum pendek ke kanan">↻</button>
+        </div>
+        <div class="kendali-jarum" id="kendaliB">
+          <span class="gk-kode">B</span>
+          <span class="nama-jarum"><span class="garis-legenda panjang"></span> Jarum panjang</span>
+          <button type="button" class="putar" data-jarum="panjang" data-arah="-1" aria-label="Putar jarum panjang ke kiri">↺</button>
+          <button type="button" class="putar" data-jarum="panjang" data-arah="1" aria-label="Putar jarum panjang ke kanan">↻</button>
+        </div>
+        <p class="tip">Seret ujung jarum untuk memutarnya, atau ketuk tombol ↺ ↻. Jarum berhenti tepat di angka atau di tengah dua angka.</p>
+      </section>
+    </div>
+
+    <!-- ========== LEVEL 3: COCOKKAN KEGIATAN ========== -->
+    <div class="level-isi" id="lv-cocok" hidden>
+      <section class="card soal">
+        <p class="soal-ke">Soal <b class="nomor">1</b> · Kegiatan sehari-hari</p>
+        <p class="soal-teks">Cocokkan kalimat dengan jamnya</p>
+        <div class="tombol-baris"><button type="button" class="pil" id="dengarCocok">🔊 Dengarkan kalimat</button></div>
+      </section>
+
+      <section class="card">
+        <div class="tiga-jam" id="tigaJam"></div>
+        <div class="bank bank-kalimat" id="bankKalimat" aria-label="Kalimat yang belum ditaruh"></div>
+        <p class="tip">Seret kalimat ke kotak di bawah jam <b>A</b>, <b>B</b>, atau <b>C</b>. Bisa juga: ketuk kalimat, lalu ketuk kotaknya. Ketuk kalimat di kotak untuk mengembalikannya.</p>
+        <p class="gk-pesan" id="pesanCocok" role="status" hidden></p>
+      </section>
+    </div>
+
+    <div class="aksi">
+      <button type="button" id="ulang" class="tombol-ulang">↺ Kosongkan</button>
+      <button type="button" id="cek" class="go tombol-cek">Cek ✓</button>
+      <button type="button" id="lanjut" class="go tombol-lanjut" hidden>Soal berikutnya →</button>
+    </div>
+    <div class="gk-umpan" id="umpan" role="alert" hidden></div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="game.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

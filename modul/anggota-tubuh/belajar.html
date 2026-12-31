@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anggota Tubuh &amp; Pancaindra</title>
+  <meta name="description" content="Bahan ajar IPAS kelas 1: mengenal anggota tubuh, kegunaannya, pancaindra, dan cara merawatnya.">
+  <meta name="theme-color" content="#24ecf0">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/ikon/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/ikon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/game-kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/watermark.css">
+</head>
+<body>
+  <header class="top">
+    <a class="kembali" href="index.html">← Sampul modul</a>
+    <h1>Anggota Tubuh &amp; <span>Pancaindra</span></h1>
+    <p class="sub">Ketuk, dengar, lalu coba. Sudah paham? <a href="game.html">🎮 Main game</a></p>
+  </header>
+
+  <main>
+    <section class="card kendali">
+      <div class="tab" role="tablist" aria-label="Bagian">
+        <button type="button" role="tab" id="tab-tubuh" aria-controls="panel-tubuh" aria-selected="true">🧒 Anggota Tubuh</button>
+        <button type="button" role="tab" id="tab-indra" aria-controls="panel-indra" aria-selected="false">👀 Pancaindra</button>
+        <button type="button" role="tab" id="tab-rawat" aria-controls="panel-rawat" aria-selected="false">🧼 Merawat</button>
+      </div>
+      <button type="button" id="saklarSuara" class="pil" aria-pressed="true">🔊 Suara nyala</button>
+    </section>
+    <p class="info-suara" id="infoSuara" hidden>Perangkat ini belum punya suara bahasa Indonesia, jadi tulisan tidak dibacakan. Nama dan kegunaan bagian tubuh tetap muncul agar guru bisa membacakannya. Pasang suara “Bahasa Indonesia” di pengaturan Text-to-Speech perangkat, atau buka di Chrome/Edge yang tersambung internet.</p>
+
+    <!-- ================= ANGGOTA TUBUH ================= -->
+    <div class="panel" id="panel-tubuh" role="tabpanel" aria-labelledby="tab-tubuh">
+      <section class="card">
+        <h2><span class="no">1</span> Ketuk bagian tubuh</h2>
+        <div class="papan-tubuh">
+          <div class="wadah-tubuh" id="tubuhKenal"></div>
+          <div>
+            <div class="info-bagian awal" id="infoBagian" aria-live="polite">
+              <p class="nama-bagian" id="namaBagian">Halo! 👋</p>
+              <p class="guna-bagian" id="gunaBagian">Ketuk bagian tubuh anak ini untuk mengenal namanya.</p>
+            </div>
+            <p class="tip">Atau pilih namanya di bawah ini.</p>
+            <div class="daftar-bagian" id="daftarBagian"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Tunjuk!</h2>
+        <p class="perintah" id="perintah">Siap bermain?</p>
+        <div class="bintang-tunjuk" id="bintangTunjuk" aria-hidden="true"></div>
+        <div class="wadah-tubuh" id="tubuhTunjuk"></div>
+        <p class="hasil-tunjuk" id="hasilTunjuk" role="status" aria-live="polite"></p>
+        <div class="tombol-baris">
+          <button type="button" class="go" id="mulaiTunjuk">▶ Mulai Tunjuk!</button>
+          <button type="button" class="pil" id="ulangPerintah" hidden>🔊 Ulangi perintah</button>
+        </div>
+        <p class="tip">Dengarkan perintahnya, lalu ketuk bagian tubuh yang disebut. Ada 5 soal.</p>
+      </section>
+    </div>
+
+    <!-- ================= PANCAINDRA ================= -->
+    <div class="panel" id="panel-indra" role="tabpanel" aria-labelledby="tab-indra" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Lima pancaindra</h2>
+        <p class="tip kiri">Kita punya lima alat indra. Ketuk kartu untuk mendengar kegunaannya.</p>
+        <div class="indra" id="indra"></div>
+        <p class="keterangan" id="keteranganIndra" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Pakai indra apa?</h2>
+        <p class="tip kiri">Ketuk gambar. Alat indra yang dipakai akan menyala.</p>
+        <div class="papan-indra">
+          <div class="contoh" id="contoh"></div>
+          <div class="wadah-tubuh" id="tubuhIndra"></div>
+        </div>
+        <p class="keterangan" id="keteranganContoh" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <!-- ================= MERAWAT ================= -->
+    <div class="panel" id="panel-rawat" role="tabpanel" aria-labelledby="tab-rawat" hidden>
+      <section class="card">
+        <h2><span class="no">1</span> Ayo merawat tubuh</h2>
+        <p class="tip kiri">Ketuk kartu untuk mendengar cara merawatnya.</p>
+        <div class="rawat" id="rawat"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span> Benar atau salah?</h2>
+        <p class="bs-soal" id="bsSoal"></p>
+        <div class="bs-tombol">
+          <button type="button" class="go" id="bsBenar">👍 Benar</button>
+          <button type="button" class="go tidak" id="bsSalah">👎 Salah</button>
+        </div>
+        <p class="bs-hasil" id="bsHasil" role="status" aria-live="polite"></p>
+        <div class="tombol-baris">
+          <button type="button" class="pil" id="bsLanjut">Pernyataan berikutnya →</button>
+          <button type="button" class="pil" id="bsDengar">🔊 Dengarkan</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/game-kit.js"></script>
+  <script src="bersama.js"></script>
+  <script src="app.js"></script>
+  <div class="tanda-air" aria-hidden="true"><span>© Sulis · Sulistyowati</span></div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Game Mengenal Jam. Memakai style.css modul dan game-kit.css. */
+.nav-game { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.bilah { padding: 12px 14px; }
+.gk-pilih .gk-label { color: var(--ink-soft); opacity: 1; }
+.saklar { margin-left: auto; }
+
+.soal { text-align: center; }
+.soal-ke { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.soal-teks { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+.soal-jam { margin: 12px auto 0; width: min(100%, 280px); }
+#jamAtur { margin-top: 0; width: min(100%, 300px); }
+
+.chip {
+  min-height: 48px; padding: 6px 16px; border: 3px solid var(--ink); border-radius: 12px; background: #fff;
+  box-shadow: 0 3px 0 var(--ink); font-size: 18px; font-weight: 800; cursor: pointer;
+}
+.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand-deep); box-shadow: 0 3px 0 var(--brand-deep); }
+
+/* ---------- Level 1 ---------- */
+.baris-isian { display: flex; justify-content: center; }
+.kata-pukul { font-size: 26px; font-weight: 900; }
+.pilih-digital { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 8px; border-radius: 16px; border: 3px solid transparent; }
+.pilih-digital .gk-kode { margin-right: 4px; }
+.chip-digital {
+  font-family: "Consolas", "Courier New", ui-monospace, monospace; font-size: 24px; letter-spacing: 1px;
+  background: #1e1b3a; color: #b2f2bb; border-color: var(--ink);
+}
+.chip-digital[aria-pressed="true"] { background: #1e1b3a; color: #fff3bf; border-color: #f59f00; box-shadow: 0 3px 0 #f59f00, 0 0 0 4px #ffe8a1; }
+
+/* ---------- Level 2 ---------- */
+.target { margin: 8px 0 0; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: clamp(26px, 7vw, 34px); font-weight: 900; color: var(--brand-deep); }
+.kendali-jarum {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 10px;
+  border-radius: 16px; border: 3px solid var(--line); background: #fff;
+}
+.nama-jarum { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; margin-right: auto; }
+.putar {
+  display: grid; place-items: center; width: 52px; height: 48px; flex: none;
+  border: 3px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+  font-size: 24px; font-weight: 900; cursor: pointer; line-height: 1;
+}
+.putar:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+/* ---------- Level 3 ---------- */
+.tiga-jam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kolom-jam { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; }
+.kepala-jam { margin: 0; }
+.kolom-jam .jam-kecil { width: min(100%, 140px); }
+.slot {
+  width: 100%; min-height: 96px; padding: 6px; display: grid; place-items: center;
+  border: 3px dashed var(--brand-deep); border-radius: 14px; background: #fbf9ff;
+}
+.slot.gk-siap { background: var(--sorot); border-style: solid; }
+.slot.terisi { border-style: solid; }
+.slot-kosong { font-size: 13px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.slot.terisi .slot-kosong { display: none; }
+.bank-kalimat {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px;
+  min-height: 72px; margin-top: 14px; padding: 10px; border-radius: 14px; background: var(--bg); border: 2px dashed var(--line);
+}
+.kartu-kalimat {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; text-align: left;
+  border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+  font-size: 16px; font-weight: 800; line-height: 1.25;
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+}
+.kartu-ikon { font-size: 28px; line-height: 1; flex: none; }
+.kartu-teks { min-width: 0; overflow-wrap: anywhere; }
+.kartu-kalimat.terpilih { background: var(--sorot); border-color: #f59f00; box-shadow: 0 3px 0 #f59f00; transform: translateY(-3px); }
+.kartu-kalimat.gk-hantu { opacity: 1; }
+.slot .kartu-kalimat { flex-direction: column; align-items: center; text-align: center; padding: 6px; font-size: 14px; gap: 2px; }
+.slot .kartu-ikon { font-size: 22px; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tombol-cek, .tombol-lanjut { min-height: 54px; padding: 0 32px; font-size: 20px; }
+.tombol-ulang { font: inherit; font-weight: 800; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+
+@media (max-width: 420px) {
+  .saklar { margin-left: 0; }
+  .tiga-jam { gap: 6px; }
+  .slot { min-height: 110px; padding: 4px; }
+  .slot .kartu-kalimat { font-size: 13px; padding: 4px; }
+  .nama-jarum { font-size: 15px; }
+  .putar { width: 46px; }
+}
+.nama-jarum { white-space: nowrap; }
+.kendali-jarum .garis-legenda.pendek { width: 24px; }
+.kendali-jarum .garis-legenda.panjang { width: 36px; }
