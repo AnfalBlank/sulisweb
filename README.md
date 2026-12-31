@@ -16,11 +16,12 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 |---|---|
 | Sketch to stitch (strip 4 langkah) | "Halo, saya Sulis" + 4 langkah membuat bahan ajar |
 | *(bagian tambahan)* | Tentang saya: foto, teks perkenalan dari Sulis, pita Pendidikan (UNJ, PG-PAUD, 2015–2019), Sekarang, Fokus |
-| *(bagian tambahan)* | Pengalaman: SD IT Al-Izhar (2023–sekarang), TriRatna School (tahun belum diisi), Diginusa, Robologee |
+| *(bagian tambahan)* | Pengalaman: SDI Al-Izhar Pondok Labu (2023–sekarang), TriRatna School (tahun belum diisi), Diginusa, Robologee |
 | The crew wall (6 stiker) | Rak karya: Puluhan & Satuan, Tambang Huruf, Bandingkan Bilangan, Jelajah Tata Surya, Tambang Bilangan, Kereta Bilangan — tiap stiker membuka modulnya |
 | Made heavy (tur zoom 4 titik) | Lihat lebih dekat: kotak Keping, Puluhan, Satuan, Kesimpulan untuk angka 23 |
 | The brighter fund | Belajar di mana saja (tanpa akun, bisa offline) |
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
+| *(bagian tambahan)* | Pelatihan & pagelaran (`#pagelaran`): video Pagelaran Sabang Merauke yang berputar sendiri tanpa suara saat setengahnya terlihat dan berhenti saat digulir lewat (tombol suara dan putar/jeda; tidak berputar sendiri bila "kurangi gerakan" aktif), plus foto di depan poster |
 | *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat, ketuk untuk memperbesar |
 | *(bagian tambahan)* | Kata mereka (testimoni): tersembunyi sampai tautan form diisi, lihat di bawah |
 | Drop calendar | Daftar isi: 10 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot, Makhluk Hidup, Bangun Datar, Mengenal Jam, Anggota Tubuh & Pancaindra) yang langsung membuka modul |
@@ -29,7 +30,7 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 
 Kontak juga ada di splash "Tanya saja" (Chat WhatsApp) dan di footer (Instagram, WhatsApp). Tidak ada alamat email.
 
-Gambar `kegiatan-*.jpg` di `assets/portofolio/` adalah foto dokumentasi dari Sulis (diperkecil ke 1400 px). Gambar lainnya adalah screenshot modul asli. Untuk membuat ulang setelah modul berubah, buka modul dengan `?foto=1` (hanya ilustrasi dan kesimpulan), misalnya `modul/puluhan-satuan/belajar.html?angka=23&gambar=balok&langsung=1&foto=1`.
+Video `pagelaran-sabang-merauke.mp4` (540×960, ±4,4 MB, dengan poster) dan foto `pagelaran-hikayat-mahadewi.jpg` dibuat dari berkas asli di `assets/pelatihan/` (tidak ikut di-commit, lihat `.gitignore`). Gambar `kegiatan-*.jpg` di `assets/portofolio/` adalah foto dokumentasi dari Sulis (diperkecil ke 1400 px). Gambar lainnya adalah screenshot modul asli. Untuk membuat ulang setelah modul berubah, buka modul dengan `?foto=1` (hanya ilustrasi dan kesimpulan), misalnya `modul/puluhan-satuan/belajar.html?angka=23&gambar=balok&langsung=1&foto=1`.
 
 ### Sertifikat
 

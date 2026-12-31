@@ -334,6 +334,44 @@ button, input { font: inherit; color: inherit; }
   #dokumentasi .dk-item:nth-child(1) .m-sticker { aspect-ratio: 4 / 5; }
 }
 }
+
+/* pagelaran: video panggung yang berputar sendiri saat terlihat, dan foto di sampingnya */
+#pagelaran { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#pagelaran .pg2-head { display: grid; gap: 22px; justify-items: start; }
+#pagelaran .pg2-head .m-text-2 { font-size: clamp(36px, 3.9vw, 58px); transform: rotate(-3deg); }
+#pagelaran .pg2-head svg { width: 72%; height: 14px; margin-top: -10px; fill: none; stroke: var(--color-3); stroke-width: 4; stroke-linecap: round; }
+#pagelaran .pg2-head .m-text-4 { transform: rotate(-4deg); }
+#pagelaran .pg2-fakta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#pagelaran .pg2-fakta li { transform: rotate(var(--r, -2deg)); box-shadow: var(--shadow-1); }
+#pagelaran .pg2-panggung { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: center; }
+#pagelaran .pg2-item { position: relative; margin: 0; }
+#pagelaran .pg2-item .m-sticker { aspect-ratio: 9 / 16; rotate: var(--slap-rotate-to, 0deg); }
+#pagelaran .pg2-item .m-sticker :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--color-2); }
+#pagelaran .pg2-foto { margin-top: 18%; }
+#pagelaran .pg2-foto .m-sticker img { object-position: 50% 45%; }
+#pagelaran .pg2-item .m-tape { position: absolute; left: 8%; bottom: -16px; max-width: 92%; transform: rotate(-3deg); box-shadow: var(--shadow-1); }
+#pagelaran .pg2-foto .m-tape { left: auto; right: 6%; transform: rotate(3deg); }
+#pagelaran .pg2-item .m-tape .m-text-5 { display: block; }
+#pagelaran .pg2-video { transition: scale .6s cubic-bezier(.3, 1.4, .5, 1); }
+#pagelaran .pg2-video.sedang-main { scale: 1.03; }
+#pagelaran .pg2-suara { position: absolute; top: 18px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--color-4); color: var(--color-2); font-family: var(--font-2); font-weight: 700; font-size: 14px; line-height: 1.2; cursor: pointer; box-shadow: var(--shadow-1); rotate: 3deg; }
+#pagelaran .pg2-suara:focus-visible { outline: 3px solid var(--color-2); outline-offset: 3px; }
+#pagelaran .pg2-putar { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+#pagelaran .pg2-putar span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: color-mix(in srgb, var(--color-6) 88%, transparent); box-shadow: var(--shadow-1); font-size: 26px; padding-left: 5px; }
+#pagelaran .pg2-video.sedang-main .pg2-putar { opacity: 0; }
+#pagelaran .pg2-video.sedang-main .pg2-putar:focus-visible { opacity: 1; }
+#pagelaran .pg2-bar { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--color-6) 40%, transparent); overflow: hidden; pointer-events: none; }
+#pagelaran .pg2-bar i { display: block; height: 100%; width: 100%; background: var(--color-4); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 899px) {
+  #pagelaran { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  #pagelaran .pg2-panggung { gap: 14px; }
+}
+@media (max-width: 520px) {
+  #pagelaran .pg2-panggung { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  #pagelaran .pg2-video { width: min(100%, 340px); justify-self: center; }
+  #pagelaran .pg2-foto { width: 78%; margin-top: 0; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { #pagelaran .pg2-video.sedang-main { scale: 1; } }
 </style>
 <style data-8b-part="section:profil">
 @layer sections {
@@ -664,6 +702,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-text-2" href="#tentang">Tentang</a>
     <a class="m-text-2" href="#crew">Karya</a>
     <a class="m-text-2" href="#dokumentasi">Kegiatan</a>
+    <a class="m-text-2" href="#pagelaran">Pagelaran</a>
     <a class="m-text-2" href="#sertifikat">Sertifikat</a>
     <a class="m-text-2" href="#drops">Daftar isi</a>
     <a class="m-text-2" href="#contact">Kontak</a>
@@ -720,7 +759,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <figure class="tt-photo m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -14deg; --slap-rotate-to: -3deg; --slap-delay: 0s"><img src="assets/portofolio/foto-sulis.jpg" alt="Foto Sulistyowati, tersenyum, memakai blazer hitam" width="512" height="512" loading="lazy"></figure>
     <ul class="tt-tapes">
       <li class="m-tape"><span class="m-text-5">Pendidikan · 2015–2019</span><span class="m-text-6">Universitas Negeri Jakarta</span><span class="m-text-5">Pendidikan Guru Pendidikan Anak Usia Dini</span></li>
-      <li class="m-tape"><span class="m-text-5">Sekarang</span><span class="m-text-6">SD IT Al-Izhar Pondok Labu</span></li>
+      <li class="m-tape"><span class="m-text-5">Sekarang</span><span class="m-text-6">SDI Al-Izhar Pondok Labu</span></li>
       <li class="m-tape"><span class="m-text-5">Fokus</span><span class="m-text-6">Murid SD usia 6–7 tahun</span></li>
     </ul>
   </div>
@@ -744,7 +783,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <ol class="pg-list">
     <li class="pg-row" data-now>
       <p class="pg-year m-text-3">2023–sekarang</p>
-      <div class="pg-body"><h3 class="m-text-6">SD IT Al-Izhar Pondok Labu</h3><span class="m-badge">Sekarang</span></div>
+      <div class="pg-body"><h3 class="m-text-6">SDI Al-Izhar Pondok Labu</h3><span class="m-badge">Sekarang</span></div>
     </li>
     <li class="pg-row">
       <p class="pg-year m-text-3">—</p>
@@ -843,6 +882,35 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 14deg; --slap-rotate-to: 3deg; --slap-delay: .08s"><img src="assets/portofolio/kegiatan-kostum.jpg" alt="Foto bersama puluhan orang memakai kostum dan aksesori lucu di depan gedung sekolah" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Foto bersama</span><span class="m-text-5">berkostum seru</span></p></li>
     <li class="dk-item"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -10deg; --slap-rotate-to: -1deg; --slap-delay: .16s"><img src="assets/portofolio/kegiatan-foto-bersama.jpg" alt="Foto bersama puluhan orang berpose ceria di depan gedung sekolah" width="1400" height="788" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Foto bersama</span><span class="m-text-5">penuh tawa</span></p></li>
   </ul>
+</section>
+
+<!-- pagelaran: dokumentasi pelatihan dan Pagelaran Sabang Merauke. Video berputar sendiri (tanpa suara) saat terlihat dan berhenti saat digulir lewat; tombol untuk menyalakan suara. -->
+<section id="pagelaran" data-8b-section="pelatihan dan pagelaran">
+  <div class="pg2-head">
+    <h2 class="m-text-2">Pelatihan &amp;<br>pagelaran</h2>
+    <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg>
+    <p class="m-text-7">Dokumentasi pelatihan dan Pagelaran Sabang Merauke, <i>Hikayat Srikandi Nusantara</i>, di Indonesia Arena Senayan.</p>
+    <ul class="pg2-fakta">
+      <li class="m-tape" style="--r:-3deg"><span class="m-text-5">21–23 Agustus 2026</span></li>
+      <li class="m-tape" style="--r:2deg"><span class="m-text-5">Indonesia Arena Senayan</span></li>
+    </ul>
+    <p class="m-text-4">tari &amp; budaya Nusantara</p>
+  </div>
+  <div class="pg2-panggung">
+    <figure class="pg2-item pg2-video">
+      <div class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s">
+        <video src="assets/portofolio/pagelaran-sabang-merauke.mp4" poster="assets/portofolio/pagelaran-sabang-merauke-poster.jpg" muted loop playsinline preload="metadata" width="540" height="960" aria-label="Video Pagelaran Sabang Merauke: penari berkostum adat menari di panggung Indonesia Arena"></video>
+        <button class="pg2-putar" type="button" aria-label="Putar video"><span aria-hidden="true">▶</span></button>
+        <span class="pg2-bar" aria-hidden="true"><i></i></span>
+      </div>
+      <button class="pg2-suara" type="button" aria-pressed="false">🔇 Suara mati</button>
+      <figcaption class="m-tape"><span class="m-text-6">Pagelaran Sabang Merauke</span><span class="m-text-5">tari Nusantara di atas panggung</span></figcaption>
+    </figure>
+    <figure class="pg2-item pg2-foto">
+      <div class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 14deg; --slap-rotate-to: 3deg; --slap-delay: .12s"><img src="assets/portofolio/pagelaran-hikayat-mahadewi.jpg" alt="Sulis berpose di depan dua poster Pagelaran Sabang Merauke, Hikayat Srikandi Nusantara" width="900" height="1600" loading="lazy"></div>
+      <figcaption class="m-tape"><span class="m-text-6">Hikayat Srikandi Nusantara</span><span class="m-text-5">di depan poster pagelaran</span></figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- sertifikat: heading and note above a wall of certificate stickers with taped captions; tap one to see it large in a dialog. Signatures, NIP/NIM and registration numbers are blurred in the images. -->
@@ -982,6 +1050,44 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   dlg.querySelector('.sf-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { window.motionKit?.wheel?.start(); asal?.focus(); });
+})();
+</script>
+<script data-8b-part="section-script:pagelaran">
+// Video pagelaran: berputar tanpa suara saat setengahnya terlihat, berhenti saat digulir lewat.
+// Bila pengguna memilih "kurangi gerakan", video tidak berputar sendiri; ketuk tombol putar.
+(() => {
+  const bagian = document.getElementById('pagelaran');
+  if (!bagian) return;
+  const wadah = bagian.querySelector('.pg2-video');
+  const video = wadah.querySelector('video');
+  const putar = wadah.querySelector('.pg2-putar');
+  const suara = wadah.querySelector('.pg2-suara');
+  const bar = wadah.querySelector('.pg2-bar i');
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let terlihat = false, dijeda = false;
+
+  const mainkan = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  video.addEventListener('play', () => wadah.classList.add('sedang-main'));
+  video.addEventListener('pause', () => wadah.classList.remove('sedang-main'));
+  video.addEventListener('timeupdate', () => { if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`; });
+
+  putar.addEventListener('click', () => {
+    if (video.paused) { dijeda = false; mainkan(); putar.setAttribute('aria-label', 'Jeda video'); }
+    else { dijeda = true; video.pause(); putar.setAttribute('aria-label', 'Putar video'); }
+  });
+  suara.addEventListener('click', () => {
+    video.muted = !video.muted;
+    suara.setAttribute('aria-pressed', String(!video.muted));
+    suara.textContent = video.muted ? '🔇 Suara mati' : '🔊 Suara nyala';
+    if (!video.muted && video.paused) { dijeda = false; mainkan(); }
+  });
+
+  if (!('IntersectionObserver' in window)) { video.controls = true; return; }
+  new IntersectionObserver(([e]) => {
+    terlihat = e.isIntersecting && e.intersectionRatio >= 0.5;
+    if (terlihat && !tenang && !dijeda) mainkan();
+    if (!terlihat && !video.paused) video.pause();
+  }, { threshold: [0, 0.5, 1] }).observe(video);
 })();
 </script>
 <script data-8b-part="section-script:testimoni">

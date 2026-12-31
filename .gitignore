@@ -5,3 +5,6 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Berkas asli (besar) dari HP; versi web ada di assets/portofolio/
+assets/pelatihan/
