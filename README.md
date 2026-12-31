@@ -22,7 +22,7 @@ Dibangun dari template *Scrawl* karya 8B (MIT): satu file HTML, animasi scroll C
 | The brighter fund | Belajar di mana saja (tanpa akun, bisa offline) |
 | *(bagian tambahan)* | Dokumentasi kegiatan: 5 foto kegiatan di Perguruan Islam Al-Izhar Pondok Labu, dengan animasi "slap" bawaan template |
 | *(bagian tambahan)* | Pelatihan & pagelaran (`#pagelaran`): video Pagelaran Sabang Merauke yang berputar sendiri tanpa suara saat setengahnya terlihat dan berhenti saat digulir lewat (tombol suara dan putar/jeda; tidak berputar sendiri bila "kurangi gerakan" aktif), plus foto di depan poster |
-| *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat, ketuk untuk memperbesar |
+| *(bagian tambahan)* | Sertifikat & pelatihan: 7 sertifikat sebagai kartu bertumpuk (sticky stacking): saat digulir, kartu berikutnya naik menutupi kartu sebelumnya yang mengecil dan meredup; nomor 1–7 di samping judul (layar lebar) untuk lompat; ketuk untuk memperbesar |
 | *(bagian tambahan)* | Kata mereka (testimoni): tersembunyi sampai tautan form diisi, lihat di bawah |
 | Drop calendar | Daftar isi: 10 baris (Puluhan & Satuan, Bandingkan Bilangan, Kereta Bilangan, Tambang Bilangan, Tambang Huruf, Jelajah Tata Surya & mode pilot, Makhluk Hidup, Bangun Datar, Mengenal Jam, Anggota Tubuh & Pancaindra) yang langsung membuka modul |
 | Ask us anything | Tanya saja: 5 pertanyaan seputar pemakaian |

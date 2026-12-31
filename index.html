@@ -422,20 +422,32 @@ button, input { font: inherit; color: inherit; }
 }
 
 /* sertifikat */
-#sertifikat { display: grid; gap: 48px; padding: var(--space-2) var(--space-1); overflow-x: clip; }
-#sertifikat .sf-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; }
+#sertifikat { --sf-atas: 104px; --sf-langkah: 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#sertifikat .sf-head { position: sticky; top: var(--sf-atas); display: grid; gap: 20px; align-content: start; }
 #sertifikat .sf-head .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
 #sertifikat .sf-head .m-text-4 { transform: rotate(-3deg); }
-#sertifikat .sf-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 52px 26px; }
-#sertifikat .sf-item { position: relative; }
-#sertifikat .sf-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
-#sertifikat .sf-open .m-sticker { aspect-ratio: 4 / 3; rotate: var(--slap-rotate-to, 0deg); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
-#sertifikat .sf-open .m-sticker img { object-fit: contain; object-position: 50% 50%; background: var(--color-6); }
-#sertifikat .sf-item .m-tape { position: absolute; left: 6%; bottom: -22px; max-width: 92%; transform: rotate(-2deg); box-shadow: var(--shadow-1); }
-#sertifikat .sf-item:nth-child(even) .m-tape { left: auto; right: 6%; transform: rotate(2deg); }
+/* Kartu bertumpuk: tiap kartu menempel (sticky) sedikit lebih rendah dari kartu sebelumnya, lalu kartu berikutnya naik menutupinya */
+#sertifikat .sf-wall { display: grid; gap: 32vh; margin: 0; padding: 0 0 12vh; list-style: none; }
+#sertifikat .sf-item { position: sticky; top: calc(var(--sf-atas) + var(--i, 0) * var(--sf-langkah)); }
+#sertifikat .sf-kartu { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; height: min(68vh, 540px); padding: 16px 18px 20px; border-radius: 26px; background: var(--kartu, var(--color-4)); box-shadow: 0 -10px 30px -18px color-mix(in srgb, var(--color-2) 60%, transparent), var(--shadow-1); transform-origin: 50% 0; rotate: var(--miring, -1deg); will-change: transform; }
+#sertifikat .sf-item:nth-child(3n+1) .sf-kartu { --kartu: var(--color-4); --miring: -1deg; }
+#sertifikat .sf-item:nth-child(3n+2) .sf-kartu { --kartu: #9fb2ff; --miring: 1deg; }
+#sertifikat .sf-item:nth-child(3n) .sf-kartu { --kartu: #ffad85; --miring: -.6deg; }
+#sertifikat .sf-no { display: flex; justify-content: space-between; align-items: center; color: var(--color-2); }
+#sertifikat .sf-no b { font-family: var(--font-1); font-size: 28px; line-height: 1; }
+#sertifikat .sf-no span { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--color-6) 70%, transparent); font-size: 13px; font-weight: 700; }
+#sertifikat .sf-open { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+#sertifikat .sf-open .m-sticker { width: 100%; height: 100%; transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+#sertifikat .sf-open .m-sticker img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; background: var(--color-6); }
+#sertifikat .sf-item .m-tape { justify-self: start; max-width: 100%; transform: rotate(-1.5deg); box-shadow: var(--shadow-1); }
+#sertifikat .sf-item:nth-child(even) .m-tape { justify-self: end; transform: rotate(1.5deg); }
 #sertifikat .sf-item .m-tape span { display: block; }
 #sertifikat .sf-item .m-tape .m-text-5 { color: var(--color-8); }
-@media (hover: hover) { #sertifikat .sf-open:hover .m-sticker { transform: scale(1.04) rotate(1deg); } }
+@media (hover: hover) { #sertifikat .sf-open:hover .m-sticker { transform: scale(1.02) rotate(.5deg); } }
+#sertifikat .sf-titik { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+#sertifikat .sf-titik button { width: 34px; height: 34px; border: 2px solid var(--color-2); border-radius: 50%; background: var(--color-6); color: var(--color-2); font: 700 13px/1 var(--font-2); cursor: pointer; transition: background-color .25s, transform .25s; }
+#sertifikat .sf-titik button[aria-current="true"] { background: var(--color-4); transform: scale(1.15) rotate(-6deg); }
+#sertifikat .sf-titik button:focus-visible { outline: 3px solid var(--color-3); outline-offset: 2px; }
 #sertifikat .sf-note { max-width: 70ch; color: var(--color-8); }
 .sf-dialog { width: min(96vw, 1100px); max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
 .sf-dialog::backdrop { background: color-mix(in srgb, var(--color-2) 82%, transparent); }
@@ -445,7 +457,11 @@ button, input { font: inherit; color: inherit; }
 .sf-dialog .sf-close { position: absolute; top: -18px; right: -6px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--color-4); cursor: pointer; box-shadow: var(--shadow-1); }
 .sf-dialog .sf-close svg { width: 20px; height: 20px; fill: none; stroke: var(--color-2); stroke-width: 2.4; stroke-linecap: round; }
 @media (max-width: 899px) {
-  #sertifikat .sf-head { grid-template-columns: minmax(0, 1fr); }
+  #sertifikat { --sf-atas: 76px; --sf-langkah: 12px; grid-template-columns: minmax(0, 1fr); }
+  #sertifikat .sf-head { position: static; }
+  #sertifikat .sf-titik { display: none; }
+  #sertifikat .sf-wall { gap: 22vh; }
+  #sertifikat .sf-kartu { height: min(62vh, 470px); padding: 12px 12px 16px; border-radius: 22px; }
   .sf-dialog .sf-close { top: -54px; right: 0; }
 }
 
@@ -920,18 +936,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-2">Sertifikat &amp;<br>pelatihan</h2>
     </div>
     <div>
-      <p class="m-text-7">Pelatihan, workshop, dan seminar yang pernah saya ikuti. Ketuk sertifikat untuk melihatnya lebih besar.</p>
+      <p class="m-text-7">Pelatihan, workshop, dan seminar yang pernah saya ikuti. Gulir ke bawah, sertifikat muncul satu per satu dan bertumpuk. Ketuk sertifikat untuk melihatnya lebih besar.</p>
       <p class="m-text-4">terus belajar</p>
+      <ol class="sf-titik" aria-label="Lompat ke sertifikat"></ol>
     </div>
   </div>
   <ul class="sf-wall">
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2020-itpln-data-science.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2020-itpln-data-science.jpg" alt="Sertifikat webinar Skill Pemrograman dan Peran Data Science di Era Revolusi Industri 4.0 dari Institut Teknologi PLN" width="560" height="433" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Skill Pemrograman &amp; Data Science</span><span class="m-text-5">Institut Teknologi PLN · 2020</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2020-acer-new-learning-norm.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 12deg; --slap-rotate-to: 2deg; --slap-delay: .08s"><img src="assets/sertifikat/kecil-2020-acer-new-learning-norm.jpg" alt="Sertifikat seminar online New Learning Norm: Menjadi Siswa Unggulan dari Acer Indonesia" width="560" height="315" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">New Learning Norm</span><span class="m-text-5">Acer Indonesia · 2020</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2018-unj-microteaching.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -10deg; --slap-rotate-to: -1deg; --slap-delay: .16s"><img src="assets/sertifikat/kecil-2018-unj-microteaching.jpg" alt="Sertifikat lulus pelatihan microteaching dengan nilai B+ dari Pusat Sumber Belajar Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Microteaching, nilai B+</span><span class="m-text-5">Universitas Negeri Jakarta · 2018</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2016-pmi-pertolongan-pertama.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 12deg; --slap-rotate-to: 2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2016-pmi-pertolongan-pertama.jpg" alt="Surat keterangan pelatihan pertolongan pertama dan mitigasi dari Palang Merah Indonesia Kota Jakarta Timur" width="560" height="792" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Pertolongan Pertama &amp; Mitigasi</span><span class="m-text-5">PMI Jakarta Timur · 2016</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2015-early-language-workshop.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: .08s"><img src="assets/sertifikat/kecil-2015-early-language-workshop.jpg" alt="Sertifikat Early Language Intelligence Workshop, Learn How Our Children Learn, oleh Dr. Robert C. Titzer" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Early Language Intelligence Workshop</span><span class="m-text-5">Dr. Robert C. Titzer · UNJ · 2015</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2015-unj-mpa-pgpaud.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: 10deg; --slap-rotate-to: 1deg; --slap-delay: .16s"><img src="assets/sertifikat/kecil-2015-unj-mpa-pgpaud.jpg" alt="Sertifikat peserta Masa Pengenalan Akademik Jurusan Pendidikan Guru PAUD Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Masa Pengenalan Akademik PG-PAUD</span><span class="m-text-5">Universitas Negeri Jakarta · 2015</span></p></li>
-    <li class="sf-item"><button class="sf-open" type="button" data-full="assets/sertifikat/2013-bpbd-penanggulangan-bencana.jpg"><figure class="m-sticker" data-8b-motion="slap" style="--slap-rotate-from: -12deg; --slap-rotate-to: -2deg; --slap-delay: 0s"><img src="assets/sertifikat/kecil-2013-bpbd-penanggulangan-bencana.jpg" alt="Surat keterangan Peningkatan Kapasitas Penanggulangan Bencana dari BPBD Provinsi DKI Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Penanggulangan Bencana</span><span class="m-text-5">BPBD DKI Jakarta · 2013</span></p></li>
+    <li class="sf-item" style="--i:0"><div class="sf-kartu"><p class="sf-no m-text-5"><b>01</b><span>1 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2020-itpln-data-science.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2020-itpln-data-science.jpg" alt="Sertifikat webinar Skill Pemrograman dan Peran Data Science di Era Revolusi Industri 4.0 dari Institut Teknologi PLN" width="560" height="433" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Skill Pemrograman &amp; Data Science</span><span class="m-text-5">Institut Teknologi PLN · 2020</span></p></div></li>
+    <li class="sf-item" style="--i:1"><div class="sf-kartu"><p class="sf-no m-text-5"><b>02</b><span>2 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2020-acer-new-learning-norm.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2020-acer-new-learning-norm.jpg" alt="Sertifikat seminar online New Learning Norm: Menjadi Siswa Unggulan dari Acer Indonesia" width="560" height="315" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">New Learning Norm</span><span class="m-text-5">Acer Indonesia · 2020</span></p></div></li>
+    <li class="sf-item" style="--i:2"><div class="sf-kartu"><p class="sf-no m-text-5"><b>03</b><span>3 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2018-unj-microteaching.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2018-unj-microteaching.jpg" alt="Sertifikat lulus pelatihan microteaching dengan nilai B+ dari Pusat Sumber Belajar Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Microteaching, nilai B+</span><span class="m-text-5">Universitas Negeri Jakarta · 2018</span></p></div></li>
+    <li class="sf-item" style="--i:3"><div class="sf-kartu"><p class="sf-no m-text-5"><b>04</b><span>4 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2016-pmi-pertolongan-pertama.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2016-pmi-pertolongan-pertama.jpg" alt="Surat keterangan pelatihan pertolongan pertama dan mitigasi dari Palang Merah Indonesia Kota Jakarta Timur" width="560" height="792" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Pertolongan Pertama &amp; Mitigasi</span><span class="m-text-5">PMI Jakarta Timur · 2016</span></p></div></li>
+    <li class="sf-item" style="--i:4"><div class="sf-kartu"><p class="sf-no m-text-5"><b>05</b><span>5 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2015-early-language-workshop.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2015-early-language-workshop.jpg" alt="Sertifikat Early Language Intelligence Workshop, Learn How Our Children Learn, oleh Dr. Robert C. Titzer" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Early Language Intelligence Workshop</span><span class="m-text-5">Dr. Robert C. Titzer · UNJ · 2015</span></p></div></li>
+    <li class="sf-item" style="--i:5"><div class="sf-kartu"><p class="sf-no m-text-5"><b>06</b><span>6 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2015-unj-mpa-pgpaud.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2015-unj-mpa-pgpaud.jpg" alt="Sertifikat peserta Masa Pengenalan Akademik Jurusan Pendidikan Guru PAUD Universitas Negeri Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Masa Pengenalan Akademik PG-PAUD</span><span class="m-text-5">Universitas Negeri Jakarta · 2015</span></p></div></li>
+    <li class="sf-item" style="--i:6"><div class="sf-kartu"><p class="sf-no m-text-5"><b>07</b><span>7 dari 7</span></p><button class="sf-open" type="button" data-full="assets/sertifikat/2013-bpbd-penanggulangan-bencana.jpg"><figure class="m-sticker"><img src="assets/sertifikat/kecil-2013-bpbd-penanggulangan-bencana.jpg" alt="Surat keterangan Peningkatan Kapasitas Penanggulangan Bencana dari BPBD Provinsi DKI Jakarta" width="560" height="396" loading="lazy"></figure></button><p class="m-tape"><span class="m-text-6">Penanggulangan Bencana</span><span class="m-text-5">BPBD DKI Jakarta · 2013</span></p></div></li>
   </ul>
   <dialog class="sf-dialog" aria-label="Sertifikat">
     <button class="sf-close" type="button" aria-label="Tutup"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
@@ -1050,6 +1067,55 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   dlg.querySelector('.sf-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { window.motionKit?.wheel?.start(); asal?.focus(); });
+})();
+(() => {
+  // Kartu bertumpuk: kartu yang sudah tertutup kartu berikutnya mengecil dan sedikit meredup.
+  // Titik nomor di samping judul (layar lebar) menunjukkan sertifikat yang sedang tampil dan bisa diketuk.
+  const sec = document.getElementById('sertifikat');
+  if (!sec) return;
+  const item = [...sec.querySelectorAll('.sf-item')];
+  const kartu = item.map(li => li.querySelector('.sf-kartu'));
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const titik = sec.querySelector('.sf-titik');
+  const tombol = item.map((li, i) => {
+    const t = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = i + 1;
+    b.setAttribute('aria-label', 'Sertifikat ' + (i + 1) + ': ' + (li.querySelector('.m-tape .m-text-6')?.textContent || ''));
+    b.addEventListener('click', () => {
+      // Posisi asli kartu ke-i di halaman (dinding tidak sticky), dikurangi jarak tempelnya
+      const dinding = li.parentElement, jarak = parseFloat(getComputedStyle(dinding).rowGap) || 0;
+      const y = scrollY + dinding.getBoundingClientRect().top + i * (li.offsetHeight + jarak) - (parseFloat(getComputedStyle(li).top) || 0) + 2;
+      scrollTo({ top: y, behavior: tenang ? 'auto' : 'smooth' });
+    });
+    t.append(b); titik?.append(t); return b;
+  });
+  let antre = false, aktif = -1;
+  const hitung = () => {
+    antre = false;
+    const kotak = item.map(li => li.getBoundingClientRect());
+    const atas = item.map(li => parseFloat(getComputedStyle(li).top) || 0);
+    let sekarang = 0;
+    item.forEach((li, i) => {
+      if (kotak[i].top <= atas[i] + kotak[i].height * 0.5) sekarang = i;
+      if (tenang) return;
+      // Seberapa jauh kartu-kartu sesudahnya sudah menutupi kartu ini (0 sampai 1 per kartu)
+      let tutup = 0;
+      for (let j = i + 1; j < item.length; j++) {
+        const p = 1 - (kotak[j].top - atas[j]) / kotak[i].height;
+        tutup += Math.max(0, Math.min(1, p));
+      }
+      kartu[i].style.transform = tutup ? `scale(${1 - Math.min(tutup, 4) * 0.045})` : '';
+      kartu[i].style.filter = tutup ? `brightness(${1 - Math.min(tutup, 3) * 0.08})` : '';
+    });
+    if (sekarang !== aktif) {
+      aktif = sekarang;
+      tombol.forEach((b, i) => b.setAttribute('aria-current', String(i === aktif)));
+    }
+  };
+  const minta = () => { if (!antre) { antre = true; requestAnimationFrame(hitung); } };
+  addEventListener('scroll', minta, { passive: true });
+  addEventListener('resize', minta);
+  hitung();
 })();
 </script>
 <script data-8b-part="section-script:pagelaran">
