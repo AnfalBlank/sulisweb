@@ -472,7 +472,17 @@ button, input { font: inherit; color: inherit; }
 #testimoni .ts-head .m-text-2 { font-size: clamp(40px, 4.4vw, 66px); transform: rotate(-3deg); }
 #testimoni .ts-head > div { display: grid; gap: 26px; justify-items: start; }
 #testimoni .ts-head .m-text-7 { max-width: 52ch; }
-#testimoni .ts-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 28px; align-items: start; }
+/* Marquee: deretan kartu berjalan terus ke kiri; isinya digandakan supaya sambungannya tidak terlihat. Berhenti saat disentuh/diarahkan. */
+#testimoni .ts-wall { --ts-jalan: 40s; margin-inline: calc(var(--space-1) * -1); padding: 18px 0 26px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+#testimoni .ts-track { display: flex; width: max-content; gap: 28px; padding-inline: 14px; align-items: flex-start; animation: ts-marquee var(--ts-jalan) linear infinite; }
+#testimoni .ts-wall:hover .ts-track, #testimoni .ts-wall:focus-within .ts-track, #testimoni .ts-wall.ts-tahan .ts-track { animation-play-state: paused; }
+#testimoni .ts-track .ts-card { flex: none; width: min(78vw, 340px); }
+@keyframes ts-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
+@media (prefers-reduced-motion: reduce) {
+  #testimoni .ts-wall { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  #testimoni .ts-track { animation: none; }
+  #testimoni .ts-track [data-salinan] { display: none; }
+}
 #testimoni .ts-card { display: grid; gap: 14px; padding: 26px 24px 22px; background: var(--color-6); box-shadow: var(--shadow-1); clip-path: polygon(1% 2%, 30% 0, 70% 2%, 99% 0, 100% 40%, 98% 98%, 60% 100%, 20% 98%, 0 100%, 2% 50%); }
 #testimoni .ts-card:nth-child(3n+1) { rotate: -1.5deg; }
 #testimoni .ts-card:nth-child(3n+2) { rotate: 1.2deg; background: var(--color-4); }
@@ -1192,6 +1202,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     const iNama = cari(h, ['nama']), iPeran = cari(h, ['sebagai', 'peran', 'hubungan']);
     const iPesan = cari(h, ['testimoni', 'pesan', 'cerita', 'ulasan']), iTampil = cari(h, ['tampil']);
     const tampil = isi.filter(r => iPesan >= 0 && (r[iPesan] || '').trim() && iTampil >= 0 && /^(ya|y|yes|true|1)$/i.test((r[iTampil] || '').trim())).reverse();
+    const kartuAsli = [];
     tampil.slice(0, 24).forEach(r => {
       const kartu = document.createElement('figure'); kartu.className = 'ts-card';
       const q = document.createElement('blockquote'); q.textContent = r[iPesan].trim();
@@ -1199,9 +1210,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       const n = document.createElement('span'); n.className = 'm-text-6'; n.textContent = (iNama >= 0 && r[iNama].trim()) || 'Tanpa nama';
       cap.append(n);
       if (iPeran >= 0 && (r[iPeran] || '').trim()) { const p = document.createElement('span'); p.className = 'm-text-5'; p.textContent = ' · ' + r[iPeran].trim(); cap.append(p); }
-      kartu.append(q, cap); wall.append(kartu);
+      kartu.append(q, cap); kartuAsli.push(kartu);
     });
     kosong.hidden = tampil.length > 0;
+    if (!kartuAsli.length) return;
+    // Marquee: satu set kartu diulang sampai lebih lebar dari layar, lalu set itu digandakan
+    // (salinan disembunyikan dari pembaca layar) dan digeser -50% terus-menerus.
+    const track = document.createElement('div'); track.className = 'ts-track';
+    kartuAsli.forEach(k => track.append(k));
+    wall.append(track);
+    const lebarSet = () => track.scrollWidth;
+    let ulang = 0;
+    while (lebarSet() < innerWidth * 1.2 && ulang++ < 8) kartuAsli.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.dataset.salinan = ''; track.append(c); });
+    const satuSet = [...track.children];
+    const lebar = lebarSet();
+    satuSet.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.dataset.salinan = ''; track.append(c); });
+    wall.style.setProperty('--ts-jalan', Math.max(20, Math.round(lebar / 45)) + 's');
+    // Di layar sentuh: tahan saat jari menempel, jalan lagi saat dilepas
+    wall.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') wall.classList.add('ts-tahan'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => wall.addEventListener(n, () => wall.classList.remove('ts-tahan')));
   }).catch(() => { kosong.hidden = false; });
 })();
 </script>
